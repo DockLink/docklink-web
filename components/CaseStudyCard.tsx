@@ -4,11 +4,17 @@ import { Section } from "@/components/ui/Section";
 import type { CaseStudySummary } from "@/lib/cms/types";
 
 /** One related case study as a single wide link card with a cursor spotlight. */
-export default function CaseStudyCard({ study }: { study: CaseStudySummary }) {
+export default function CaseStudyCard({
+  study,
+  tone = "surface",
+}: {
+  study: CaseStudySummary;
+  tone?: "surface" | "white";
+}) {
   const stats = study.stats.slice(0, 2);
 
   return (
-    <Section tone="surface" space="compact" aria-label="Related case study">
+    <Section tone={tone} space="compact" aria-label="Related case study">
       <Link
         href={`/case-studies/${study.slug}`}
         className="spotlight group scroll-rise block rounded-surface border border-line bg-white p-6 transition-colors duration-(--dur-fast) hover:border-line-strong sm:p-10"

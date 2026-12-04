@@ -22,17 +22,19 @@ export default function ProcessTimeline({
   headline,
   sub,
   steps,
+  tone = "surface",
 }: {
   eyebrow: string;
   headline: string;
   sub: string;
   steps: ServiceProcessStep[];
+  tone?: "surface" | "white";
 }) {
   if (!steps.length) return null;
   const n = steps.length;
 
   return (
-    <Section tone="surface" aria-labelledby="process-title">
+    <Section tone={tone} aria-labelledby="process-title">
       <div className="scroll-rise grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-7">
           {eyebrow && <p className="text-sm font-medium text-brand">{eyebrow}</p>}

@@ -183,3 +183,26 @@ export const listingFaq: FaqItem[] = [
     a: "Yes. Custom software is our core work: we design and build systems around the way your business already runs.",
   },
 ];
+
+/* ── ERP ──────────────────────────────────────────────────────────── */
+
+/** The ERP's statement beat: the old tools are struck through as it scrolls */
+export const erpStatement = {
+  problem: "Quotes in ~Word~. Invoices in ~Excel~. Payroll on a ~calculator~.",
+  answer: "DocLink ERP keeps all of it in one set of books.",
+};
+
+/**
+ * One job through the ERP, start to finish. A real sequence, so it's numbered.
+ * Each step restates what the CMS module write-ups already say.
+ */
+export const erpFlow = {
+  headline: "One job, start to finish",
+  sub: "Nothing is typed in twice. Each step picks up where the last one left off.",
+  steps: [
+    { id: "estimate", title: "Estimate", sub: "Quote the customer from the CRM record, with your own items and prices.", sortOrder: 1 },
+    { id: "invoice", title: "Invoice", sub: "The approved estimate becomes a tax invoice in one click, with client, tax and bank details filled in.", sortOrder: 2 },
+    { id: "ledger", title: "Books", sub: "The invoice posts to the ledger on its own, and the stock it sold comes off the count.", sortOrder: 3 },
+    { id: "payroll", title: "Payroll", sub: "At month end, salaries, EPF, ETF and payslips are worked out from the same records.", sortOrder: 4 },
+  ],
+};
