@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServiceSoftware from "@/components/pages/ServiceSoftware";
 import { serviceExtras } from "@/data/servicePages";
+import { getPublishedServiceCaseStudies } from "@/lib/cms/caseStudies";
 import { getServiceBySlug } from "@/lib/cms/services";
 import { ServiceJsonLd, serviceMetadata } from "@/lib/seo/services";
 
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const service = await getServiceBySlug("software");
+  const [service, cases] = await Promise.all([getServiceBySlug("software"), getPublishedServiceCaseStudies()]);
   return (
     <>
       <ServiceJsonLd
@@ -19,7 +20,7 @@ export default async function Page() {
         path="/services/software"
         faq={serviceExtras.software.faq}
       />
-      <ServiceSoftware data={service} />
+      <ServiceSoftware data={service} cases={cases} />
     </>
   );
 }

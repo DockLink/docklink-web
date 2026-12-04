@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Services from "@/components/pages/Services";
 import { listingFaq } from "@/data/servicePages";
+import { getPublishedServiceCaseStudies } from "@/lib/cms/caseStudies";
 import { getPublishedServiceSummaries, getServiceListing } from "@/lib/cms/services";
 import { ServiceJsonLd, serviceMetadata } from "@/lib/seo/services";
 
@@ -10,11 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [listing, services] = await Promise.all([getServiceListing(), getPublishedServiceSummaries()]);
+  const [listing, services, cases] = await Promise.all([
+    getServiceListing(),
+    getPublishedServiceSummaries(),
+    getPublishedServiceCaseStudies(),
+  ]);
   return (
     <>
       <ServiceJsonLd description={listing.seoDescription} path="/services" faq={listingFaq} />
-      <Services listing={listing} services={services} />
+      <Services listing={listing} services={services} cases={cases} />
     </>
   );
 }

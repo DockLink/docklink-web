@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudyDetail from "@/components/pages/CaseStudyDetail";
-import { getCaseStudyBySlug, getCaseStudyListing, getPublishedCaseStudySummaries } from "@/lib/cms/caseStudies";
+import { getCaseStudyBySlug, getCaseStudyListing, getPublishedCaseStudySummaries, nextStudy } from "@/lib/cms/caseStudies";
+import { CaseStudyJsonLd, caseStudyMetadata } from "@/lib/seo/caseStudies";
 
 export const dynamicParams = true;
 
@@ -15,18 +16,28 @@ export async function generateMetadata({
 }: PageProps<"/case-studies/[id]">): Promise<Metadata> {
   const { id } = await params;
   const cs = await getCaseStudyBySlug(id);
-  if (!cs) return { title: "Case Study" };
-  return {
+  if (!cs) return { title: "Case study" };
+  return caseStudyMetadata({
     title: cs.seoTitle || cs.client,
     description: cs.seoDescription || cs.subhead,
-  };
+    path: `/case-studies/${cs.slug}`,
+  });
 }
 
 export default async function Page({
   params,
 }: PageProps<"/case-studies/[id]">) {
   const { id } = await params;
-  const [cs, listing] = await Promise.all([getCaseStudyBySlug(id), getCaseStudyListing()]);
+  const [cs, listing, studies] = await Promise.all([
+    getCaseStudyBySlug(id),
+    getCaseStudyListing(),
+    getPublishedCaseStudySummaries(),
+  ]);
   if (!cs) notFound();
-  return <CaseStudyDetail data={cs} cta={listing.cta} />;
+  return (
+    <>
+      <CaseStudyJsonLd study={cs} />
+      <CaseStudyDetail data={cs} cta={listing.cta} next={nextStudy(studies, cs.slug)} />
+    </>
+  );
 }

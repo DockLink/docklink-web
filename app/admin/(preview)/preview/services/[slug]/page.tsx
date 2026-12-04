@@ -5,6 +5,7 @@ import ServiceMobile from "@/components/pages/ServiceMobile";
 import ServiceSoftware from "@/components/pages/ServiceSoftware";
 import ServiceWeb from "@/components/pages/ServiceWeb";
 import { cmsEditorPath, cmsLivePath } from "@/lib/cms/preview";
+import { getPublishedServiceCaseStudies } from "@/lib/cms/caseStudies";
 import { getServiceBySlugForAdmin } from "@/lib/cms/services";
 import { isServiceSlug } from "@/lib/cms/types";
 
@@ -22,7 +23,7 @@ export default async function ServicePreviewPage({ params }: { params: Promise<{
   const { slug } = await params;
   if (!isServiceSlug(slug)) notFound();
 
-  const service = await getServiceBySlugForAdmin(slug);
+  const [service, cases] = await Promise.all([getServiceBySlugForAdmin(slug), getPublishedServiceCaseStudies()]);
 
   return (
     <PreviewPage
@@ -31,7 +32,7 @@ export default async function ServicePreviewPage({ params }: { params: Promise<{
       published={service.published}
     >
       {slug === "software" ? (
-        <ServiceSoftware data={service} />
+        <ServiceSoftware data={service} cases={cases} />
       ) : slug === "web" ? (
         <ServiceWeb data={service} />
       ) : (

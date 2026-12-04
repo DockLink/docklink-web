@@ -4,6 +4,7 @@ import { Check, ChevronRight } from "lucide-react";
 import ProductIcon from "@/components/icons/ProductIcon";
 import Button from "@/components/ui/Button";
 import HeroStage from "@/components/ui/HeroStage";
+import NavyHeroBackdrop from "@/components/ui/NavyHeroBackdrop";
 import { Container } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Typography";
 import { cn } from "@/components/ui/cn";
@@ -120,26 +121,9 @@ export default function ProductHero({
     <section aria-labelledby="product-title" className="relative isolate overflow-hidden bg-white">
       {/* The navy band: the hero gradient, ending partway down the screenshot so the shot
           sits across its edge. Phone shots are tall, so their band ends higher up the shot. */}
-      <div
-        aria-hidden
-        className={cn(
-          "absolute inset-x-0 top-0 -z-10 overflow-hidden bg-gradient-hero",
-          shot.phone ? "bottom-[38%] lg:bottom-[34%]" : "bottom-[22%] sm:bottom-[26%] lg:bottom-[30%]",
-        )}
-      >
-        {/* Spreadsheet grid, faint, like the closing band */}
-        <div className="bg-grid-ledger absolute inset-0 text-white opacity-[0.06] [mask-image:radial-gradient(70%_80%_at_85%_20%,black,transparent)]" />
-        {/* The DocLink gear, large and faint at the edge: the home hero's mark */}
-        {/* eslint-disable-next-line @next/next/no-img-element -- decorative, CSS-sized; next/image adds nothing */}
-        <img
-          src="/hero/doclink-mark.png"
-          alt=""
-          width={1280}
-          height={1160}
-          decoding="async"
-          className="absolute -right-40 -top-24 w-[34rem] max-w-none opacity-[0.07] lg:-right-24 lg:w-[40rem]"
-        />
-      </div>
+      <NavyHeroBackdrop
+        className={shot.phone ? "bottom-[38%] lg:bottom-[34%]" : "bottom-[22%] sm:bottom-[26%] lg:bottom-[30%]"}
+      />
 
       <Container className="pb-12 pt-10 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-20">
         <Breadcrumb icon={icon} name={name} parent={parent} badge={badge} onNavy />

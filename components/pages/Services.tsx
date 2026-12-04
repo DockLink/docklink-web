@@ -21,11 +21,10 @@ import {
   listingFacts,
   listingFaq,
   quoteCta,
-  serviceCases,
   serviceExtras,
   stackGroups,
 } from "@/data/servicePages";
-import type { ServiceListing, ServiceSlug, ServiceSummary } from "@/lib/cms/types";
+import type { CaseStudySummary, ServiceListing, ServiceSlug, ServiceSummary } from "@/lib/cms/types";
 
 const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
@@ -103,7 +102,16 @@ function Discipline({ service, wide }: { service: ServiceSummary; wide?: boolean
  * bold moment (product or custom?); then the three disciplines, how every
  * project runs, what we build with, proof, questions and the close.
  */
-export default function Services({ listing, services }: { listing: ServiceListing; services: ServiceSummary[] }) {
+export default function Services({
+  listing,
+  services,
+  cases,
+}: {
+  listing: ServiceListing;
+  services: ServiceSummary[];
+  /** Published case studies built as custom work */
+  cases: CaseStudySummary[];
+}) {
   const flagship = services.find((s) => s.flagship) ?? null;
   const rest = services.filter((s) => s.id !== flagship?.id);
 
@@ -280,7 +288,7 @@ export default function Services({ listing, services }: { listing: ServiceListin
         </section>
       )}
 
-      <ServiceCaseCards title="What we've built for clients" cases={serviceCases} />
+      <ServiceCaseCards title="What we've built for clients" cases={cases} />
 
       <FAQ
         items={listingFaq}

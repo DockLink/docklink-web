@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PreviewPage from "@/components/preview/PreviewPage";
 import CaseStudyDetail from "@/components/pages/CaseStudyDetail";
-import { getCaseStudyBySlugForAdmin, getCaseStudyListing } from "@/lib/cms/caseStudies";
+import { getAllCaseStudySummaries, getCaseStudyBySlugForAdmin, getCaseStudyListing, nextStudy } from "@/lib/cms/caseStudies";
 import { cmsEditorPath, cmsLivePath } from "@/lib/cms/preview";
 import { isValidCaseStudySlug } from "@/lib/cms/types";
 
@@ -21,7 +21,11 @@ export default async function CaseStudyPreviewPage({ params }: { params: Promise
   const { slug } = await params;
   if (!isValidCaseStudySlug(slug)) notFound();
 
-  const [study, listing] = await Promise.all([getCaseStudyBySlugForAdmin(slug), getCaseStudyListing()]);
+  const [study, listing, all] = await Promise.all([
+    getCaseStudyBySlugForAdmin(slug),
+    getCaseStudyListing(),
+    getAllCaseStudySummaries(),
+  ]);
   if (!study) notFound();
 
   return (
@@ -30,7 +34,7 @@ export default async function CaseStudyPreviewPage({ params }: { params: Promise
       liveHref={cmsLivePath("case-studies", slug)}
       published={study.published}
     >
-      <CaseStudyDetail data={study} cta={listing.cta} />
+      <CaseStudyDetail data={study} cta={listing.cta} next={nextStudy(all.filter((s) => s.published), study.slug)} />
     </PreviewPage>
   );
 }

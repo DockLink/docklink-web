@@ -17,6 +17,7 @@ import {
   type CaseStudyListingRow,
   type CaseStudyRow,
 } from "./caseStudyMappers";
+import { builtWithInfo } from "./caseStudyBuiltWith";
 import type { CaseStudyDocument, CaseStudyListing, CaseStudySummary } from "./types";
 import { createPublicSupabaseClient, createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -67,6 +68,19 @@ export async function getPublishedCaseStudySummaries(): Promise<CaseStudySummary
     logCmsError("getPublishedCaseStudySummaries", error);
     return defaultCaseStudySummaries().filter((study) => study.published);
   }
+}
+
+/** Published case studies built as custom work (not on one of our products): proof for the service pages */
+export async function getPublishedServiceCaseStudies(): Promise<CaseStudySummary[]> {
+  const studies = await getPublishedCaseStudySummaries();
+  return studies.filter((study) => builtWithInfo(study.builtWith)?.kind === "service");
+}
+
+/** The story after this one in listing order, wrapping round; null when it's the only one */
+export function nextStudy(studies: CaseStudySummary[], slug: string): CaseStudySummary | null {
+  const i = studies.findIndex((study) => study.slug === slug);
+  if (studies.length < 2) return null;
+  return studies[(i + 1) % studies.length] ?? null;
 }
 
 export async function getAllCaseStudySummaries(): Promise<CaseStudySummary[]> {
@@ -130,6 +144,9 @@ function toSummary(study: CaseStudyDocument): CaseStudySummary {
     published: study.published,
     sortOrder: study.sortOrder,
     stats: study.stats,
+    builtWith: study.builtWith,
+    beforeItems: study.beforeItems,
+    afterLine: study.afterLine,
   };
 }
 

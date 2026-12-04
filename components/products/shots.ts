@@ -56,6 +56,8 @@ const AVAILABLE = new Set([
   "mobile-offline",
   "mobile-cross-platform",
   "mobile-app-stores",
+  // Case studies: real screenshots only, never mock-ups of a real client's system.
+  // Add "case-<slug>" here with its PNG and it replaces that study's before/after diagram.
 ]);
 
 /** Address in the browser frame for each desktop mock screen */

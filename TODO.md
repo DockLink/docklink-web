@@ -87,3 +87,15 @@ Drafted for the new pages and marked `[TBC]` in `data/servicePages.ts`. Tick eac
 - [ ] Example screens: `public/screens/{software,web,mobile}-*.png` are **designed examples for made-up businesses** (Ceylon Freight & Supply, Lakeview Dental, CoolAir), tagged "Example" on the site. Source: `scripts/mock-screens/services/`. Replace with real client work you're allowed to show, same names and sizes, and drop the tag (`isExample` in `components/products/shots.ts`)
 - [ ] GRID and A-Design have no screenshots on the service pages until real ones exist (`case-grid.png`, `case-a-design.png`)
 - [ ] Open Graph images for the four service pages (1200×630): waiting on the same approval as the item under "Assets needed"
+
+## Case studies (rebuilt 4 Dec 2026, see CASE-STUDIES-PLAN.md)
+Migration `4_case_study_story` and the copy script (`scripts/cms/apply-case-study-copy.ts`) have both been run on the live database. Every fact below is editable in the admin (case study → Facts tab).
+- [ ] **Facts drawn from the story text, per study** (`lib/cms/caseStudyDefaults.ts`, marked `[TBC]`): "built with", modules, "before" tools, "now" line, timeline steps, size. Check each in the admin
+- [ ] **Street82 location**: was "Colombo & Kandy", but the story names three branches (Colombo 07, Kandy, Galle). Now "Colombo, Kandy and Galle". Which is right?
+- [ ] **GRID team size**: the story says "28-person team" in one place and "28 of 30 staff" in another. Size now shows "30 staff"
+- [ ] **A-Design size**: left empty (the story only says "a small core team"), so it's hidden
+- [ ] **Headlines rewritten** to one idea each (e.g. Emaar: "Payroll for 300 people, done in 20 minutes"). The figures in them are the same unverified ones as the stats
+- [ ] **Listing FAQ answers** (`data/caseStudyPages.ts`, `listingFaq`): "Can I speak to one of these clients?" (are any willing?), and the rest drawn from the stories
+- [ ] **Two quotes**: em dashes replaced with a comma (Emaar) and a full stop (A-Design), words unchanged. Fine to publish that way, or should they be exactly as the client said them?
+- [ ] **Real screenshots** replace the before/after diagram on a study: add `public/screens/case-<slug>.png` (16:10) and the name to `AVAILABLE` in `components/products/shots.ts`
+- [ ] `photoCaption`, `gradient`, `visualKey` (case studies): no longer shown or edited; the database columns are kept. Drop them later?

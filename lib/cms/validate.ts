@@ -1,5 +1,6 @@
 import {
   CONTENT_SIDES,
+  isCaseStudyBuiltWith,
   isProductSlug,
   isServiceSlug,
   isValidCaseStudySlug,
@@ -18,6 +19,17 @@ function required(value: unknown, field: string, errors: string[]) {
   if (typeof value !== "string" || !value.trim()) {
     errors.push(`${field} is required.`);
   }
+}
+
+/** A list of short text items: trimmed, empties dropped, capped so a bad payload can't bloat a row */
+function textItems(value: unknown, max = 12) {
+  return Array.isArray(value)
+    ? value
+        .filter((item): item is string => typeof item === "string")
+        .map((item) => item.trim())
+        .filter(Boolean)
+        .slice(0, max)
+    : [];
 }
 
 function optionalUrlPath(value: unknown, field: string, errors: string[]) {
@@ -464,17 +476,28 @@ export function validateCaseStudy(
   required(input.industry, "Industry", errors);
   required(input.location, "Location", errors);
   required(input.date, "Date", errors);
-  required(input.gradient, "Gradient", errors);
   required(input.headline, "Headline", errors);
   required(input.subhead, "Subhead", errors);
   required(input.seoTitle, "SEO title", errors);
   required(input.seoDescription, "SEO description", errors);
-  required(input.quoteText, "Quote", errors);
-  required(input.quoteName, "Quote name", errors);
-  required(input.quoteTitle, "Quote title", errors);
-  required(input.avatarInitials, "Avatar initials", errors);
-  required(input.avatarColor, "Avatar color", errors);
-  required(input.photoCaption, "Photo caption", errors);
+  // The quote is optional (the page hides it when empty), but a quote needs a name
+  if (typeof input.quoteText === "string" && input.quoteText.trim()) {
+    required(input.quoteName, "Quote name", errors);
+  }
+  const builtWith = typeof input.builtWith === "string" ? input.builtWith.trim() : "";
+  if (!isCaseStudyBuiltWith(builtWith)) {
+    errors.push("Built with must be one of our products or services.");
+  }
+  const timeline = (Array.isArray(input.timeline) ? input.timeline : [])
+    .slice(0, 6)
+    .map((step) => ({
+      label: typeof step?.label === "string" ? step.label.trim() : "",
+      when: typeof step?.when === "string" ? step.when.trim() : "",
+    }))
+    .filter((step) => step.label || step.when);
+  if (timeline.some((step) => !step.label)) {
+    errors.push("Every timeline step needs a label.");
+  }
 
   const stats = Array.isArray(input.stats) ? input.stats : [];
   const sections = Array.isArray(input.sections) ? input.sections : [];
@@ -501,20 +524,27 @@ export function validateCaseStudy(
       industry: String(input.industry).trim(),
       location: String(input.location).trim(),
       date: String(input.date).trim(),
-      gradient: String(input.gradient).trim(),
+      // No longer edited or shown; kept so existing rows keep their value
+      gradient: String(input.gradient ?? "").trim(),
       headline: String(input.headline).trim(),
       subhead: String(input.subhead).trim(),
       published: Boolean(input.published),
       sortOrder: Number(input.sortOrder) || 0,
       seoTitle: String(input.seoTitle).trim(),
       seoDescription: String(input.seoDescription).trim(),
-      quoteText: String(input.quoteText).trim(),
-      quoteName: String(input.quoteName).trim(),
-      quoteTitle: String(input.quoteTitle).trim(),
+      quoteText: String(input.quoteText ?? "").trim(),
+      quoteName: String(input.quoteName ?? "").trim(),
+      quoteTitle: String(input.quoteTitle ?? "").trim(),
       visualKey: String(input.visualKey ?? "").trim(),
-      avatarInitials: String(input.avatarInitials).trim(),
-      avatarColor: String(input.avatarColor).trim(),
-      photoCaption: String(input.photoCaption).trim(),
+      avatarInitials: String(input.avatarInitials ?? "").trim(),
+      avatarColor: String(input.avatarColor ?? "").trim(),
+      photoCaption: String(input.photoCaption ?? "").trim(),
+      builtWith: builtWith as CaseStudyDocument["builtWith"],
+      modules: textItems(input.modules),
+      beforeItems: textItems(input.beforeItems, 6),
+      afterLine: String(input.afterLine ?? "").trim(),
+      timeline,
+      teamSize: String(input.teamSize ?? "").trim(),
       stats: stats.map((stat, index) => ({
         id: stat.id,
         number: stat.number.trim(),

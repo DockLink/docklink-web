@@ -315,29 +315,4 @@ export const storeChecklist = [
   "Testing on each new iOS and Android version",
 ];
 
-/* ── Case studies shown on the service pages ─────────────────────── */
-
-// [TBC] Case-study figures are unverified (see TODO.md). No screenshots: real client
-// systems are shown only once real screenshots exist (decision, 4 Dec 2026).
-export const serviceCases = [
-  {
-    id: "grid",
-    client: "GRID",
-    industry: "Technology",
-    headline: "How GRID replaced 6 internal tools with one custom platform",
-    stats: [
-      { number: "6", label: "legacy tools replaced" },
-      { number: "4 mo", label: "full delivery timeline" },
-    ],
-  },
-  {
-    id: "a-design",
-    client: "A-Design",
-    industry: "Interior design",
-    headline: "How A-Design tracks every project, invoice and client in one place",
-    stats: [
-      { number: "100%", label: "projects tracked digitally" },
-      { number: "LKR 0", label: "invoices lost since launch" },
-    ],
-  },
-];
+// Case studies on the service pages come from the CMS (getPublishedServiceCaseStudies)

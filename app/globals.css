@@ -627,6 +627,22 @@
   }
 }
 
+/* ═══ Before and after (components/case-studies/BeforeAfter.tsx) ═════
+   The old tools sit as slightly tilted paper slips, struck through in brand
+   blue. Resting state: tilted and struck. Reveal motion is in "Reveal once". */
+.ba-slip {
+  transform: rotate(var(--tilt, 0deg));
+}
+.ba-strike {
+  text-decoration-line: line-through;
+  text-decoration-color: var(--color-brand);
+  text-decoration-thickness: 2px;
+}
+.ba-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
 /* ═══ Reveal once ═════════════════════════════════════════════════════
    components/motion/RevealOnce.tsx sets data-reveal="armed" on marked
    elements that start below the fold, then "shown" as they enter the screen.
@@ -674,6 +690,37 @@
   [data-reveal="armed"] .together-tag {
     opacity: 0;
     transform: scale(0.9);
+  }
+
+  /* Before and after: each old tool is struck in turn, the lines draw into the
+     card, then the card settles. ~1.4s end to end. */
+  [data-reveal] .ba-strike {
+    transition: text-decoration-color 300ms var(--ease-standard) calc(200ms + var(--i, 0) * 160ms);
+  }
+  [data-reveal="armed"] .ba-strike {
+    text-decoration-color: transparent;
+  }
+  [data-reveal] .ba-line {
+    transition: stroke-dashoffset 700ms var(--ease-standard) calc(500ms + var(--i, 0) * 70ms);
+  }
+  [data-reveal="armed"] .ba-line {
+    stroke-dashoffset: 1;
+  }
+  [data-reveal] .ba-drop {
+    transform-origin: top;
+    transition: transform 400ms var(--ease-standard) 600ms;
+  }
+  [data-reveal="armed"] .ba-drop {
+    transform: scaleY(0);
+  }
+  [data-reveal] .ba-card {
+    transition:
+      opacity 500ms var(--ease-standard) 1000ms,
+      transform 500ms var(--ease-standard) 1000ms;
+  }
+  [data-reveal="armed"] .ba-card {
+    opacity: 0.35;
+    transform: translateX(-8px);
   }
 }
 

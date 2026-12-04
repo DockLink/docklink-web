@@ -10,8 +10,8 @@ import ProcessToSoftware from "@/components/services/ProcessToSoftware";
 import ServiceCaseCards from "@/components/services/ServiceCaseCards";
 import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
-import { integrations, processToSoftware, quoteCta, serviceCases, serviceExtras, softwareStatement } from "@/data/servicePages";
-import type { ServiceDocument } from "@/lib/cms/types";
+import { integrations, processToSoftware, quoteCta, serviceExtras, softwareStatement } from "@/data/servicePages";
+import type { CaseStudySummary, ServiceDocument } from "@/lib/cms/types";
 
 /**
  * Software development (the flagship): the problem struck through, then one
@@ -19,7 +19,7 @@ import type { ServiceDocument } from "@/lib/cms/types";
  * signature), what every system includes, what it connects to, how the
  * project runs, proof and the close.
  */
-export default function ServiceSoftware({ data }: { data: ServiceDocument }) {
+export default function ServiceSoftware({ data, cases }: { data: ServiceDocument; cases: CaseStudySummary[] }) {
   const extras = serviceExtras.software;
   const workflowShot = shotForVisual("software-workflow");
   const integrationFeature = data.features.find((f) => f.visualKey === "software-integrations");
@@ -74,7 +74,7 @@ export default function ServiceSoftware({ data }: { data: ServiceDocument }) {
 
       <ProcessTimeline eyebrow={data.processEyebrow} headline={data.processHeadline} sub={data.processSub} steps={data.processSteps} />
 
-      <ServiceCaseCards title="What we've built for clients like you" cases={serviceCases} />
+      <ServiceCaseCards title="What we've built for clients like you" cases={cases} />
 
       <FAQ items={extras.faq} title="Questions about custom software" intro="Something else on your mind? Ask us on a call." cta={quoteCta} />
 

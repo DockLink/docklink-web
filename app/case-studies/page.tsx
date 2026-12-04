@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import CaseStudies from "@/components/pages/CaseStudies";
-import { getCaseStudyListing, getPublishedCaseStudySummaries } from "@/lib/cms/caseStudies";
+import { listingFaq } from "@/data/caseStudyPages";
+import { getCaseStudyBySlug, getCaseStudyListing, getPublishedCaseStudySummaries } from "@/lib/cms/caseStudies";
+import { CaseStudyListingJsonLd, caseStudyMetadata } from "@/lib/seo/caseStudies";
 
 export async function generateMetadata(): Promise<Metadata> {
   const listing = await getCaseStudyListing();
-  return {
-    title: listing.seoTitle,
-    description: listing.seoDescription,
-  };
+  return caseStudyMetadata({ title: listing.seoTitle, description: listing.seoDescription, path: "/case-studies" });
 }
 
 export default async function Page() {
   const [listing, studies] = await Promise.all([getCaseStudyListing(), getPublishedCaseStudySummaries()]);
-  return <CaseStudies listing={listing} studies={studies} />;
+  // The featured story shows a line of its quote, which only the full document carries
+  const lead = studies[0] ? await getCaseStudyBySlug(studies[0].slug) : null;
+  return (
+    <>
+      <CaseStudyListingJsonLd faq={listingFaq} />
+      <CaseStudies listing={listing} studies={studies} lead={lead} />
+    </>
+  );
 }
