@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "inverse" | "inverseOutline";
 export type ButtonSize = "md" | "lg";
 
 const base =
@@ -18,6 +18,9 @@ const variants: Record<ButtonVariant, string> = {
   ghost: "text-brand hover:bg-brand-soft hover:text-brand-hover active:bg-brand-soft active:text-brand-hover",
   // For use on navy bands
   inverse: "bg-white text-navy hover:bg-white/90 active:bg-white/90",
+  // Secondary action on navy bands and over the hero video
+  inverseOutline:
+    "border border-white/35 bg-white/5 text-white backdrop-blur-sm hover:border-white/60 hover:bg-white/10 active:bg-white/10",
 };
 
 const sizes: Record<ButtonSize, string> = {
