@@ -3,9 +3,17 @@ import { Container } from "@/components/ui/Section";
 
 // The problem, then the answer. Built from the brief: SMEs moving off paper, Excel and WhatsApp.
 // `strike` marks the old tool in each problem sentence; `tail` is punctuation kept outside the strike.
-type Word = { word: string; strike?: true; tail?: string };
+export type Word = { word: string; strike?: true; tail?: string };
 
-const problem: Word[] = [
+/** "Quotes in ~Word~." → words, with ~marked~ words struck and trailing punctuation kept outside the strike */
+export function strikeWords(text: string): Word[] {
+  return text.split(" ").map((token) => {
+    const m = token.match(/^~(.+)~([^\w]*)$/);
+    return m ? { word: m[1], strike: true, tail: m[2] || undefined } : { word: token };
+  });
+}
+
+const homeProblem: Word[] = [
   { word: "Orders" },
   { word: "on" },
   { word: "paper", strike: true, tail: "." },
@@ -17,9 +25,7 @@ const problem: Word[] = [
   { word: "WhatsApp", strike: true, tail: "." },
 ];
 
-const answer: Word[] = "DocLink brings the whole business into one system your team can work from."
-  .split(" ")
-  .map((word) => ({ word }));
+const HOME_ANSWER = "DocLink brings the whole business into one system your team can work from.";
 
 /*
   The beat, as % of the section's journey through the screen (view timeline "cover"):
@@ -38,9 +44,6 @@ function rangeFor(i: number, n: number, [from, to]: number[]) {
   return { "--a": a.toFixed(2), "--b": (a + WORD_SPAN).toFixed(2) } as CSSProperties;
 }
 
-const strikeCount = problem.filter((w) => w.strike).length;
-const strikeStep = (STRIKES[1] - STRIKES[0]) / strikeCount;
-
 /**
  * One statement that plays out as it scrolls through the screen (after
  * codemagic.global's heading reveal): the problem fills in, its old tools are
@@ -50,12 +53,25 @@ const strikeStep = (STRIKES[1] - STRIKES[0]) / strikeCount;
  * plain ink and the strikes are drawn, so it reads normally and keeps its meaning.
  * Styles: globals.css, "Statement".
  */
-export default function Statement() {
+export default function Statement({
+  problem = homeProblem,
+  answer: answerText = HOME_ANSWER,
+  label = "Why DocLink",
+}: {
+  /** The problem sentence(s), word by word; `strike` marks each old tool */
+  problem?: Word[];
+  /** The answer, as plain text */
+  answer?: string;
+  label?: string;
+} = {}) {
+  const answer: Word[] = answerText.split(" ").map((word) => ({ word }));
+  const strikeCount = Math.max(1, problem.filter((w) => w.strike).length);
+  const strikeStep = (STRIKES[1] - STRIKES[0]) / strikeCount;
   let strikeIndex = 0;
   const all = [...problem, ...answer];
 
   return (
-    <section aria-label="Why DocLink" className="statement relative overflow-hidden bg-white pb-section-sm pt-section">
+    <section aria-label={label} className="statement relative overflow-hidden bg-white pb-section-sm pt-section">
       {/* The spreadsheet the sentence is about, faint and fading out at the edges */}
       <div
         aria-hidden

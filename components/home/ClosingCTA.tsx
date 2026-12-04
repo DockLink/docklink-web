@@ -10,8 +10,17 @@ import { primaryCta } from "@/data/navigation";
  * It bookends the hero: the DocLink gear returns, large and faint, turning as the band scrolls
  * through; the spreadsheet grid draws out from behind it; on desktop a soft light follows the
  * cursor (SpotlightTracker). All three are decorative; styles in globals.css, "Closing CTA".
+ * Product pages reuse it with their own words; the defaults are the homepage's.
  */
-export default function ClosingCTA() {
+export default function ClosingCTA({
+  headline = "Still running the business on spreadsheets?",
+  sub = "A 20-minute call is all it takes to work out what you need.",
+  cta = primaryCta,
+}: {
+  headline?: string;
+  sub?: string;
+  cta?: { label: string; href: string };
+} = {}) {
   return (
     <Section
       id="contact"
@@ -32,15 +41,15 @@ export default function ClosingCTA() {
       <div className="scroll-rise relative grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
         <div className="lg:col-span-8">
           <Heading level={2} size="1" id="cta-title" onNavy className="max-w-[20ch]">
-            Still running the business on spreadsheets?
+            {headline}
           </Heading>
           <Text variant="lead" onNavy className="mt-4">
-            A 20-minute call is all it takes to work out what you need.
+            {sub}
           </Text>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:col-span-4 lg:flex-col lg:items-start">
-          <Button href={primaryCta.href} variant="inverse" size="lg">
-            {primaryCta.label}
+          <Button href={cta.href} variant="inverse" size="lg">
+            {cta.label}
           </Button>
           <a
             href={`mailto:${company.email}`}
