@@ -5,15 +5,21 @@ import PreviewButton from "@/components/admin/PreviewButton";
 import Button from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/Field";
 import { cn } from "@/components/ui/cn";
+import { BUILT_WITH_OPTIONS } from "@/lib/cms/caseStudyBuiltWith";
 import { cmsPreviewPath } from "@/lib/cms/preview";
-import type { CaseStudyDocument, CaseStudySection, CaseStudyStat } from "@/lib/cms/types";
 import {
-  CASE_STUDY_GRADIENTS,
-  CASE_STUDY_VISUAL_KEY_LABELS,
-  CASE_STUDY_VISUAL_KEYS,
-} from "@/lib/cms/visuals";
+  isCaseStudyBuiltWith,
+  type CaseStudyDocument,
+  type CaseStudySection,
+  type CaseStudyStat,
+  type CaseStudyTimelineStep,
+} from "@/lib/cms/types";
 
-type Tab = "page" | "stats" | "story";
+type Tab = "page" | "facts" | "stats" | "story";
+
+/** One item per line. Kept unfiltered while typing so a new empty line can be started; the server trims */
+const toLines = (items: string[]) => items.join("\n");
+const fromLines = (value: string) => value.split("\n");
 
 function newId() {
   return crypto.randomUUID();
@@ -28,6 +34,7 @@ export default function CaseStudyEditor({ initial }: { initial: CaseStudyDocumen
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "page", label: "Page" },
+    { id: "facts", label: "Facts" },
     { id: "stats", label: "Stats" },
     { id: "story", label: "Story" },
   ];
@@ -103,6 +110,7 @@ export default function CaseStudyEditor({ initial }: { initial: CaseStudyDocumen
       </div>
 
       {tab === "page" ? <PageFields form={form} setForm={setForm} /> : null}
+      {tab === "facts" ? <FactsFields form={form} setForm={setForm} /> : null}
       {tab === "stats" ? <StatsFields form={form} setForm={setForm} /> : null}
       {tab === "story" ? <StoryFields form={form} setForm={setForm} /> : null}
     </div>
@@ -116,10 +124,6 @@ function PageFields({
   form: CaseStudyDocument;
   setForm: React.Dispatch<React.SetStateAction<CaseStudyDocument>>;
 }) {
-  const gradientOptions = CASE_STUDY_GRADIENTS.some((item) => item.value === form.gradient)
-    ? CASE_STUDY_GRADIENTS
-    : [{ value: form.gradient, label: "Custom" }, ...CASE_STUDY_GRADIENTS];
-
   return (
     <div className="space-y-6">
       <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
@@ -131,33 +135,6 @@ function PageFields({
         <div className="grid gap-4 sm:grid-cols-2">
           <Input id="location" label="Location" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
           <Input id="date" label="Date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Select
-            id="gradient"
-            label="Card gradient"
-            value={form.gradient}
-            onChange={(e) => setForm({ ...form, gradient: e.target.value, avatarColor: e.target.value })}
-          >
-            {gradientOptions.map((item) => (
-              <option key={item.value} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </Select>
-          <Select
-            id="visualKey"
-            label="Platform mockup"
-            value={form.visualKey}
-            onChange={(e) => setForm({ ...form, visualKey: e.target.value })}
-          >
-            <option value="">Placeholder</option>
-            {CASE_STUDY_VISUAL_KEYS.map((key) => (
-              <option key={key} value={key}>
-                {CASE_STUDY_VISUAL_KEY_LABELS[key]}
-              </option>
-            ))}
-          </Select>
         </div>
         <Input
           id="sortOrder"
@@ -196,25 +173,157 @@ function PageFields({
 
       <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
         <h2 className="font-display text-lg font-bold text-ink">Quote</h2>
-        <Textarea id="quoteText" label="Quote" rows={4} value={form.quoteText} onChange={(e) => setForm({ ...form, quoteText: e.target.value })} />
+        <Textarea
+          id="quoteText"
+          label="Quote"
+          optional
+          hint="Leave empty to hide the quote section."
+          rows={4}
+          value={form.quoteText}
+          onChange={(e) => setForm({ ...form, quoteText: e.target.value })}
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <Input id="quoteName" label="Name" value={form.quoteName} onChange={(e) => setForm({ ...form, quoteName: e.target.value })} />
           <Input id="quoteTitle" label="Title" value={form.quoteTitle} onChange={(e) => setForm({ ...form, quoteTitle: e.target.value })} />
         </div>
+        <Input
+          id="avatarInitials"
+          label="Avatar initials"
+          hint="Shown beside the quote until there's a real photo."
+          value={form.avatarInitials}
+          onChange={(e) => setForm({ ...form, avatarInitials: e.target.value })}
+        />
+      </section>
+    </div>
+  );
+}
+
+function FactsFields({
+  form,
+  setForm,
+}: {
+  form: CaseStudyDocument;
+  setForm: React.Dispatch<React.SetStateAction<CaseStudyDocument>>;
+}) {
+  function updateTimeline(timeline: CaseStudyTimelineStep[]) {
+    setForm({ ...form, timeline });
+  }
+
+  return (
+    <div className="space-y-6">
+      <p className="text-sm text-muted">
+        Short facts the page builds its sections from. Every field is optional: leave one empty and its section is hidden.
+      </p>
+
+      <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
+        <h2 className="font-display text-lg font-bold text-ink">What we built</h2>
         <div className="grid gap-4 sm:grid-cols-2">
+          <Select
+            id="builtWith"
+            label="Built with"
+            hint="Adds a link to that product or service, and sets the closing button."
+            value={form.builtWith}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (isCaseStudyBuiltWith(value)) setForm({ ...form, builtWith: value });
+            }}
+          >
+            <option value="">Not set</option>
+            <optgroup label="Our products">
+              {BUILT_WITH_OPTIONS.products.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Custom work">
+              {BUILT_WITH_OPTIONS.services.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </optgroup>
+          </Select>
           <Input
-            id="avatarInitials"
-            label="Avatar initials"
-            value={form.avatarInitials}
-            onChange={(e) => setForm({ ...form, avatarInitials: e.target.value })}
-          />
-          <Input
-            id="photoCaption"
-            label="Photo caption"
-            value={form.photoCaption}
-            onChange={(e) => setForm({ ...form, photoCaption: e.target.value })}
+            id="teamSize"
+            label="Size"
+            optional
+            hint={'e.g. "300 staff" or "3 branches"'}
+            value={form.teamSize}
+            onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
           />
         </div>
+        <Textarea
+          id="modules"
+          label="Modules or features"
+          optional
+          hint="One per line, e.g. Payroll. Up to 12."
+          rows={5}
+          value={toLines(form.modules)}
+          onChange={(e) => setForm({ ...form, modules: fromLines(e.target.value) })}
+        />
+      </section>
+
+      <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
+        <h2 className="font-display text-lg font-bold text-ink">Before and after</h2>
+        <Textarea
+          id="beforeItems"
+          label="What they ran on before"
+          optional
+          hint='One per line, up to 6, written to follow "on", e.g. "a spreadsheet per branch". They are shown struck through.'
+          rows={4}
+          value={toLines(form.beforeItems)}
+          onChange={(e) => setForm({ ...form, beforeItems: fromLines(e.target.value) })}
+        />
+        <Input
+          id="afterLine"
+          label="What they run on now"
+          optional
+          hint="One sentence, e.g. Every sale now updates stock across all three branches."
+          value={form.afterLine}
+          onChange={(e) => setForm({ ...form, afterLine: e.target.value })}
+        />
+      </section>
+
+      <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
+        <h2 className="font-display text-lg font-bold text-ink">Project timeline</h2>
+        <p className="text-sm text-muted">Up to 6 steps, in order. Relative times are fine, e.g. Week 3 or Month 6.</p>
+        {form.timeline.map((step, index) => (
+          <div key={index} className="grid gap-4 sm:grid-cols-[1fr_12rem_auto] sm:items-end">
+            <Input
+              id={`timeline-${index}-label`}
+              label={`Step ${index + 1}`}
+              value={step.label}
+              onChange={(e) =>
+                updateTimeline(form.timeline.map((item, i) => (i === index ? { ...item, label: e.target.value } : item)))
+              }
+            />
+            <Input
+              id={`timeline-${index}-when`}
+              label="When"
+              value={step.when}
+              onChange={(e) =>
+                updateTimeline(form.timeline.map((item, i) => (i === index ? { ...item, when: e.target.value } : item)))
+              }
+            />
+            <button
+              type="button"
+              className="h-11 text-sm text-danger hover:underline"
+              onClick={() => updateTimeline(form.timeline.filter((_, i) => i !== index))}
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+        {form.timeline.length < 6 ? (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => updateTimeline([...form.timeline, { label: "", when: "" }])}
+          >
+            Add step
+          </Button>
+        ) : null}
       </section>
     </div>
   );

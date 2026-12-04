@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Mock screen: POS branch overview. Sample data only; replace public/screens/pos-branches.png with a real screenshot when one exists.
+     Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_kit.css"><style>.tchip{height:30px;padding:0 12px;border-radius:8px;background:rgb(255 255 255/.08);display:flex;align-items:center;gap:8px}.gdot{width:7px;height:7px;border-radius:50%;background:#4ade80}.br{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}.bc .t{display:flex;justify-content:space-between;align-items:center}.bc .v{font-size:24px;font-weight:650;color:var(--ink)}.mini{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}.mini b{display:block;color:var(--ink);font-size:13px}</style></head>
+<body class="col">
+<header class="top" style="height:56px;flex-shrink:0;background:var(--navy);color:#b9c6e0;display:flex;align-items:center;gap:18px;padding:0 22px;border:0"><div class="brand" style="padding:0"><div class="logo">D</div>DocLink POS</div>
+<div class="tchip">Head office</div><div style="margin-left:auto" class="tchip">Today · 14 Oct 2026</div><div class="avatar">DP</div></header>
+<div class="content">
+  <div class="head"><div><h1>All branches, today</h1><div class="sub">One catalogue and price list · transfers logged as they happen</div></div><div class="btns"><div class="btn">Price list</div><div class="btn p">Compare branches</div></div></div>
+  <div class="br">
+    <div class="bc"><div class="t"><h2>Kandy City Centre</h2><span class="pill ok">3 registers open</span></div><div class="v">LKR 486,200</div><div class="mini"><div>Bills<b>312</b></div><div>Avg. bill<b>LKR 1,558</b></div><div>Top seller<b>Ceylon tea</b></div></div></div>
+    <div class="bc"><div class="t"><h2>Colombo 07</h2><span class="pill ok">2 registers open</span></div><div class="v">LKR 402,750</div><div class="mini"><div>Bills<b>228</b></div><div>Avg. bill<b>LKR 1,766</b></div><div>Top seller<b>Milk powder</b></div></div></div>
+    <div class="bc"><div class="t"><h2>Galle Fort</h2><span class="pill warn">1 register open</span></div><div class="v">LKR 198,400</div><div class="mini"><div>Bills<b>141</b></div><div>Avg. bill<b>LKR 1,407</b></div><div>Top seller<b>King coconut</b></div></div></div>
+  </div>
+  <div class="row grow">
+    <div class="card pad grow"><div style="display:flex;justify-content:space-between"><h2>Sales by hour, all branches</h2><span class="muted">LKR</span></div>
+      <div class="bars"><div><span style="height:18%"></span><small>8</small></div><div><span style="height:34%"></span><small>9</small></div><div><span style="height:52%"></span><small>10</small></div><div><span style="height:61%"></span><small>11</small></div><div><span style="height:86%"></span><small>12</small></div><div><span style="height:78%"></span><small>1</small></div><div><span style="height:55%"></span><small>2</small></div><div><span style="height:49%"></span><small>3</small></div><div><span class="on" style="height:70%"></span><small>4</small></div><div><span style="height:8%"></span><small>5</small></div></div></div>
+    <div class="card grow"><div class="ch"><h2>Stock transfers</h2><span class="muted">Today</span></div>
+      <table><tbody>
+        <tr><td><b>Kandy → Colombo 07</b><div class="muted">24 × Milk powder 400g</div></td><td class="n"><span class="pill info">In transit</span></td></tr>
+        <tr><td><b>Colombo 07 → Galle</b><div class="muted">12 × Curd, buffalo 1L</div></td><td class="n"><span class="pill ok">Received</span></td></tr>
+        <tr><td><b>Kandy → Galle</b><div class="muted">40 × Soap bar, herbal</div></td><td class="n"><span class="pill ok">Received</span></td></tr>
+      </tbody></table></div>
+  </div>
+</div>
+</body></html>

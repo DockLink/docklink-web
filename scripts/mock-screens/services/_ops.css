@@ -1,0 +1,7 @@
+/* Software-service mock screens: a fictional client's custom system ("Ceylon Freight & Supply").
+   Reuses the product kit but with its own teal accent, so it never reads as DocLink ERP. */
+@import url("../products/_kit.css");
+:root { --navy: #0f2a2c; --brand: #0f766e; --brand-soft: #e7f4f2; }
+.side .logo { background: linear-gradient(135deg, #115e59, #14b8a6); }
+.nav.on i { background: #5eead4; border-color: #5eead4; }
+.avatar { background: #0f766e; }

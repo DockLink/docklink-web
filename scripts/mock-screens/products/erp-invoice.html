@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- Mock screen: ERP invoice. Sample data only; replace public/screens/erp-invoice.png with a real screenshot when one exists.
+     Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_kit.css"><style>.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 30px;flex:1.5;display:flex;flex-direction:column;gap:16px}.dh{display:flex;justify-content:space-between}.dh h2{font-size:20px}.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12px}.meta b{display:block;color:var(--ink);font-size:13px}.tot{margin-left:auto;width:300px;display:flex;flex-direction:column;gap:6px}.tot div{display:flex;justify-content:space-between}.tot .g{border-top:1px solid var(--line);padding-top:8px;font-size:17px;color:var(--ink);font-weight:700}.doc table td,.doc table th{padding:9px 10px}</style></head>
+<body>
+<aside class="side" data-on="Invoices" data-user="Dilani Perera|Finance director|DP"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Sales &amp; money / Invoices / <b>INV-2026-0438</b></div><div class="search">Search invoices…</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Tax invoice from EST-0188</h1><div class="sub">Client, line items, tax and bank details filled in from the approved estimate</div></div><div class="btns"><div class="btn">Download PDF</div><div class="btn p">Send to client</div></div></div>
+    <div class="row grow">
+      <div class="doc">
+        <div class="dh"><div><h2>Tax invoice</h2><div class="mono">INV-2026-0438</div></div><div style="text-align:right"><b style="color:var(--ink)">Your Company (Pvt) Ltd</b><div class="muted">VAT reg. 1234•••••-7000</div></div></div>
+        <div class="meta"><div>Bill to<b>Hill Country Hotels</b>Nuwara Eliya</div><div>Issued<b>14 Oct 2026</b>Due 13 Nov 2026</div><div>From estimate<b>EST-0188</b>Accepted 13 Oct</div></div>
+        <table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>
+          <tr><td>Staff uniform set, front office</td><td class="n">60</td><td class="n">LKR 14,500</td><td class="n">LKR 870,000</td></tr>
+          <tr><td>Staff uniform set, kitchen</td><td class="n">45</td><td class="n">LKR 11,200</td><td class="n">LKR 504,000</td></tr>
+          <tr><td>Embroidery, logo</td><td class="n">105</td><td class="n">LKR 1,800</td><td class="n">LKR 189,000</td></tr>
+          <tr><td>Delivery, 3 sites</td><td class="n">1</td><td class="n">LKR 36,000</td><td class="n">LKR 36,000</td></tr>
+        </tbody></table>
+        <div class="tot"><div><span>Subtotal</span><span>LKR 1,599,000</span></div><div><span>VAT 18%</span><span>LKR 287,820</span></div><div class="g"><span>Total</span><span>LKR 1,886,820</span></div></div>
+      </div>
+      <div class="card grow">
+        <div class="ch"><h2>Status</h2><span class="pill info">Ready to send</span></div>
+        <table><tbody>
+          <tr><td>Estimate approved</td><td class="n"><span class="pill ok">13 Oct</span></td></tr>
+          <tr><td>Invoice created</td><td class="n"><span class="pill ok">14 Oct</span></td></tr>
+          <tr><td>Posted to ledger</td><td class="n"><span class="pill ok">Auto</span></td></tr>
+          <tr><td>Sent to client</td><td class="n"><span class="muted">—</span></td></tr>
+          <tr><td>Payment received</td><td class="n"><span class="muted">—</span></td></tr>
+        </tbody></table>
+        <div style="padding:14px 18px;border-top:1px solid var(--line)" class="muted">Bank: Commercial Bank · A/C ••••4410</div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="_erp-side.js"></script>
+</body></html>

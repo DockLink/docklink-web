@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Mock screen, web service: an EXAMPLE website for a fictional clinic ("Lakeview Dental, Kandy"). Not a real client.
+     Responsive: web-responsive.html shows it at tablet and phone widths. Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>
+:root{--ink:#14302b;--muted:#56706a;--accent:#1f7a5c;--soft:#eaf4ef;--sand:#f7f4ee;--line:#e3e8e4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--muted);background:#fff;-webkit-font-smoothing:antialiased}
+nav{display:flex;align-items:center;gap:28px;padding:18px 56px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:17px}
+.logo i{width:30px;height:30px;border-radius:50% 50% 50% 8px;background:var(--accent);display:block}
+.links{display:flex;gap:26px;margin-left:auto;color:var(--ink);font-size:14px}
+.call{height:40px;padding:0 18px;border-radius:20px;background:var(--accent);color:#fff;display:flex;align-items:center;font-weight:600;font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding:56px 56px 40px;align-items:center}
+.k{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--accent);font-weight:600;background:var(--soft);padding:5px 12px;border-radius:20px}
+h1{font-size:50px;line-height:1.06;color:var(--ink);letter-spacing:-.02em;margin-top:18px;font-weight:700}
+.lead{font-size:18px;margin-top:18px;max-width:30em}
+.acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b1{height:50px;padding:0 24px;border-radius:25px;background:var(--accent);color:#fff;display:flex;align-items:center;font-weight:600}
+.b2{height:50px;padding:0 22px;border-radius:25px;border:1.5px solid #25a35a;color:#1b7f44;display:flex;align-items:center;gap:8px;font-weight:600}
+.b2 i{width:18px;height:18px;border-radius:50%;background:#25d366;display:block;flex-shrink:0}
+.proof{display:flex;gap:28px;margin-top:32px;font-size:13px}.proof b{display:block;color:var(--ink);font-size:20px}
+.pic{position:relative;height:440px;border-radius:28px;background:linear-gradient(160deg,#cfe6dc,#9cc9b6 55%,#6aa88f);overflow:hidden}
+.pic::before{content:"";position:absolute;left:-60px;bottom:-80px;width:360px;height:360px;border-radius:50%;background:rgb(255 255 255/.25)}
+.pic::after{content:"";position:absolute;right:40px;top:40px;width:180px;height:220px;border-radius:90px 90px 20px 20px;background:rgb(255 255 255/.35)}
+.slot{position:absolute;left:28px;bottom:28px;right:28px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -18px rgb(20 48 43/.45);z-index:1}
+.slot b{color:var(--ink)}.times{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.times span{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--ink)}.times span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:900px){nav{padding:16px 28px}.links{display:none}.hero{grid-template-columns:1fr;padding:36px 28px;gap:32px}h1{font-size:40px}.pic{height:300px}.call{margin-left:auto}}
+@media (max-width:500px){nav{padding:14px 18px}.call{padding:0 14px;font-size:13px;height:36px}.hero{padding:26px 18px}h1{font-size:32px}.lead{font-size:16px}.proof{gap:18px}.b1,.b2{height:46px;flex:1;justify-content:center}.pic{height:250px}}
+</style></head>
+<body>
+<nav><div class="logo"><i></i>Lakeview Dental</div><div class="links"><span>Treatments</span><span>Our dentists</span><span>Prices</span><span>Find us</span></div><div class="call">Book a visit</div></nav>
+<section class="hero">
+  <div>
+    <span class="k">Open today until 8 pm · Kandy</span>
+    <h1>Gentle dental care, right by Kandy Lake</h1>
+    <p class="lead">Check-ups, cleaning, braces and implants for the whole family. Book a time online in under a minute.</p>
+    <div class="acts"><span class="b1">Book a visit</span><span class="b2"><i></i>Message us on WhatsApp</span></div>
+    <div class="proof"><div><b>3 dentists</b>on duty daily</div><div><b>Since 2009</b>in Kandy town</div><div><b>Free parking</b>on Dalada Veediya</div></div>
+  </div>
+  <div class="pic"><div class="slot"><b>Next free times, Thursday</b><div class="times"><span>4:30 pm</span><span class="on">5:00 pm</span><span>6:15 pm</span><span>7:00 pm</span></div></div></div>
+</section>
+</body></html>

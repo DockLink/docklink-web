@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import RevealOnce from "@/components/motion/RevealOnce";
 import ScrollRiseFallback from "@/components/motion/ScrollRiseFallback";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import SpotlightTracker from "@/components/motion/SpotlightTracker";
@@ -29,6 +30,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <SmoothScroll />
       <SpotlightTracker />
       <ScrollRiseFallback />
+      <RevealOnce />
       <Navbar />
       <main id="main" className="flex-1">
         {children}

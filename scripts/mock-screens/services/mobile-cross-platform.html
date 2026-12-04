@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Mock screen, mobile service: the same EXAMPLE app on iPhone and Android, from one codebase. -->
+<html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1280px;height:736px;overflow:hidden}
+body{background:linear-gradient(160deg,#faf6f3,#f1e7df);font:14px -apple-system,BlinkMacSystemFont,sans-serif;color:#44403c;position:relative}
+.ph{position:absolute;top:46px;width:302px;height:654px;border-radius:46px;background:#1c1917;padding:10px;box-shadow:0 40px 70px -35px rgb(28 25 23/.6)}
+.ph .clip{width:282px;height:634px;border-radius:37px;overflow:hidden;position:relative}
+.ph iframe{border:0;width:390px;height:845px;transform:scale(.723);transform-origin:0 0}
+.ios{left:250px}.and{right:250px;border-radius:30px}.and .clip{border-radius:22px}
+.ios .clip::after{content:"";position:absolute;top:9px;left:50%;width:96px;height:26px;margin-left:-48px;background:#1c1917;border-radius:14px}
+.and .clip::after{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;background:#1c1917;border-radius:50%}
+.lab{position:absolute;top:706px;width:302px;text-align:center;font-weight:600;color:#1c1917;font-size:14px}
+.code{position:absolute;left:50%;top:250px;width:200px;margin-left:-100px;background:#1c1917;color:#e7e5e4;border-radius:14px;padding:14px 16px;font:12px/1.6 ui-monospace,Menlo,monospace;box-shadow:0 20px 40px -20px rgb(0 0 0/.5);z-index:2}
+.code b{color:#fdba74;font-weight:500}.code s{text-decoration:none;color:#a8a29e}
+.code .h{font:600 12px -apple-system,sans-serif;color:#fff;margin-bottom:8px}
+</style></head><body>
+<div class="ph ios"><div class="clip"><iframe src="mobile-hero.html" scrolling="no"></iframe></div></div>
+<div class="ph and"><div class="clip"><iframe src="mobile-hero.html?android" scrolling="no"></iframe></div></div>
+<div class="code"><div class="h">One codebase</div><s>// jobs_screen.dart</s><br><b>JobsScreen</b>(<br>&nbsp;&nbsp;day: today,<br>&nbsp;&nbsp;offline: true,<br>)</div>
+<div class="lab" style="left:250px">iPhone</div><div class="lab" style="right:250px">Android</div>
+</body></html>

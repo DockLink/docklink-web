@@ -4,6 +4,7 @@
 --   prisma/migrations/1_services/migration.sql
 --   prisma/migrations/2_case_studies/migration.sql
 --   prisma/migrations/3_users/migration.sql
+--   prisma/migrations/4_case_study_story/migration.sql
 -- Paste this into the Supabase SQL editor only if you are not using Prisma migrate.
 
 create extension if not exists pgcrypto;
@@ -1052,6 +1053,14 @@ create table if not exists public.case_studies (
   avatar_initials text not null,
   avatar_color text not null,
   photo_caption text not null,
+  built_with text not null default ''
+    check (built_with in ('', 'erp', 'pos', 'doctor', 'software', 'web', 'mobile')),
+  modules text[] not null default '{}',
+  before_items text[] not null default '{}',
+  after_line text not null default '',
+  timeline jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(timeline) = 'array'),
+  team_size text not null default '',
   published boolean not null default true,
   sort_order integer not null default 0,
   updated_at timestamptz not null default now()

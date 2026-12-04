@@ -1,11 +1,19 @@
 import CaseStudyCard from "@/components/CaseStudyCard";
-import ProductCTA from "@/components/ProductCTA";
-import TrustStrip from "@/components/TrustStrip";
-import FeatureRows from "@/components/products/FeatureRows";
+import ClosingCTA from "@/components/home/ClosingCTA";
+import FAQ from "@/components/home/FAQ";
+import ScrollStory, { type StoryStep } from "@/components/motion/ScrollStory";
 import ProductHero from "@/components/products/ProductHero";
-import { heroShotFor } from "@/components/products/shots";
+import WorksTogether from "@/components/products/WorksTogether";
+import { heroShotFor, shotForVisual } from "@/components/products/shots";
+import { Heading, Text } from "@/components/ui/Typography";
+import { demoCta, productExtras } from "@/data/productPages";
 import type { CaseStudySummary, ProductDocument } from "@/lib/cms/types";
 
+/**
+ * POS: one sale followed from the counter to the day's close (the page's
+ * signature: a numbered scroll story, because it really is a sequence),
+ * then how the day's takings reach the ERP, proof and the close.
+ */
 export default function ProductPOS({
   data,
   relatedCaseStudy,
@@ -13,21 +21,58 @@ export default function ProductPOS({
   data: ProductDocument;
   relatedCaseStudy: CaseStudySummary | null;
 }) {
+  const extras = productExtras.pos;
+  const steps: StoryStep[] = data.features.map((f, i) => ({
+    id: f.id,
+    // The CMS label is the short name of the step; its title and body explain it
+    title: f.label || f.title,
+    body: f.label ? `${f.title} ${f.body}` : f.body,
+    marker: i + 1,
+    shot: shotForVisual(f.visualKey),
+  }));
+
   return (
     <>
       <ProductHero
+        tone="navy"
         icon={data.icon}
         name={data.name}
         headline={data.headline}
         subhead={data.subhead}
-        ctaLabel={data.primaryCtaLabel}
-        ctaHref={data.primaryCtaHref}
+        ctaLabel={demoCta.label}
+        ctaHref={data.primaryCtaHref || demoCta.href}
         shot={heroShotFor(data.slug, data.name)}
+        facts={extras.facts}
       />
-      <FeatureRows features={data.features} />
-      <TrustStrip securityFocus={data.trustVariant === "security"} />
-      {relatedCaseStudy ? <CaseStudyCard study={relatedCaseStudy} /> : null}
-      <ProductCTA headline={data.cta.headline} sub={data.cta.sub} buttonLabel={data.cta.buttonLabel} href={data.cta.href} />
+
+      {steps.length > 0 && (
+        <ScrollStory
+          label="One sale, followed through"
+          steps={steps}
+          header={
+            <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <Heading level={2} className="max-w-[18ch] lg:col-span-7">
+                One sale, followed through
+              </Heading>
+              <Text className="text-muted lg:col-span-5">
+                From the scan at the counter to the report at closing time, without anyone re-typing a thing.
+              </Text>
+            </div>
+          }
+        />
+      )}
+
+      <WorksTogether
+        title="The day's takings, straight into the books"
+        body="Pair DocLink POS with DocLink ERP and each shift's sales, payments and stock movements post to the ledger when the day closes. Your accountant sees them the next morning."
+        link={{ href: "/products/erp", label: "See the ERP" }}
+      />
+
+      {relatedCaseStudy ? <CaseStudyCard study={relatedCaseStudy} tone="white" /> : null}
+
+      <FAQ items={extras.faq} title="Questions about the POS" intro="Something else on your mind? Ask us in a demo." cta={demoCta} />
+
+      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={demoCta} />
     </>
   );
 }

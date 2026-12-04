@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service: security overview and audit log in an example custom system. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"></head>
+<body>
+<aside class="side" data-on="Audit log"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Admin / <b>Audit log</b></div><div class="search">Search by person, record or action…</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Who did what, and when</h1><div class="sub">Every change is recorded and can't be edited or deleted</div></div><div class="btns"><div class="btn">Export</div></div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Last backup</div><div class="v">02:00</div><div class="d up">Daily, kept 30 days</div></div>
+      <div class="kpi"><div class="l">Two-step sign-in</div><div class="v">46 of 46</div><div class="d">Required for every role</div></div>
+      <div class="kpi"><div class="l">Data encrypted</div><div class="v">Yes</div><div class="d">Stored and in transit</div></div>
+      <div class="kpi"><div class="l">Failed sign-ins</div><div class="v">3</div><div class="d">Last 7 days, none blocked</div></div>
+    </div>
+    <div class="card grow">
+      <table><thead><tr><th>Time</th><th>Person</th><th>Action</th><th>Record</th><th>From</th></tr></thead><tbody>
+        <tr><td class="mono">09:41</td><td><div class="who"><span class="avatar">DP</span>Dilani Perera</div></td><td>Approved</td><td><b>PO-3384</b>, LKR 128,000</td><td class="muted">Office</td></tr>
+        <tr><td class="mono">09:36</td><td><div class="who"><span class="avatar">KS</span>Kasun Silva</div></td><td>Marked delivered</td><td><b>DL-11820</b>, Colombo 05</td><td class="muted">Phone</td></tr>
+        <tr><td class="mono">09:20</td><td><div class="who"><span class="avatar">RF</span>Ruwan Fernando</div></td><td>Changed role</td><td><b>Nuwan Perera</b>, Warehouse to Drivers</td><td class="muted">Office</td></tr>
+        <tr><td class="mono">09:05</td><td><div class="who"><span class="avatar">AB</span>Asanka Bandara</div></td><td>Stock write-off</td><td><b>Crates, 12</b>, damaged</td><td class="muted">Warehouse</td></tr>
+        <tr><td class="mono">08:58</td><td><div class="who"><span class="avatar">DP</span>Dilani Perera</div></td><td>Released payment</td><td><b>Bank file 0412</b>, 9 suppliers</td><td class="muted">Office</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

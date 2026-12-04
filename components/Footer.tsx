@@ -30,9 +30,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-surface">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] lg:gap-8">
-        <div className="sm:col-span-2 lg:col-span-1">
+    <footer className="overflow-hidden border-t border-line bg-surface">
+      {/* Phones: link columns in pairs. Tablet: three across. Desktop: one row of five. */}
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-16 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] lg:gap-10 lg:py-20">
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <Link href="/" aria-label="DocLink Technologies home" className="-ml-1 inline-flex rounded-control p-1">
             <Logo height={32} />
           </Link>
@@ -56,7 +57,7 @@ export default function Footer() {
         <Column title="Services" links={serviceLinks} />
         <Column title="Company" links={companyLinks} />
 
-        <div>
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
           <h2 className="text-sm font-medium text-ink">Get in touch</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
@@ -106,6 +107,14 @@ export default function Footer() {
               ))}
             </ul>
           )}
+        </Container>
+      </div>
+
+      {/* Oversized wordmark cut off by the bottom edge: the page signs off with the name.
+          Drawn as generated content (not text) because it's pure decoration at 1.1:1 contrast. */}
+      <div aria-hidden className="pointer-events-none select-none">
+        <Container>
+          <div className="-mt-[0.06em] translate-y-[16%] text-center text-[clamp(4.5rem,21vw,17.5rem)] font-semibold leading-[0.78] tracking-[-0.045em] text-ink/[0.05] before:content-['DOCLINK']" />
         </Container>
       </div>
     </footer>

@@ -201,6 +201,21 @@ export type CaseStudySection = {
   sortOrder: number;
 };
 
+/** What a case-study client runs on: one of our products or services, or "" when not set */
+export const CASE_STUDY_BUILT_WITH = [...PRODUCT_SLUGS, ...SERVICE_SLUGS] as const;
+export type CaseStudyBuiltWith = (typeof CASE_STUDY_BUILT_WITH)[number] | "";
+
+export function isCaseStudyBuiltWith(value: string): value is CaseStudyBuiltWith {
+  return value === "" || (CASE_STUDY_BUILT_WITH as readonly string[]).includes(value);
+}
+
+export type CaseStudyTimelineStep = {
+  /** What happened, e.g. "Kickoff", "Go-live", "Phase 2" */
+  label: string;
+  /** When, as written, e.g. "Feb 2024" */
+  when: string;
+};
+
 export type CaseStudySummary = {
   id: string;
   slug: string;
@@ -214,10 +229,18 @@ export type CaseStudySummary = {
   published: boolean;
   sortOrder: number;
   stats: CaseStudyStat[];
+  builtWith: CaseStudyBuiltWith;
+  /** The tools the client ran on before, e.g. "spreadsheets", "WhatsApp approvals" */
+  beforeItems: string[];
+  /** One line on what they run on now */
+  afterLine: string;
   updatedAt?: string;
 };
 
 export type CaseStudyDocument = CaseStudySummary & {
+  modules: string[];
+  timeline: CaseStudyTimelineStep[];
+  teamSize: string;
   seoTitle: string;
   seoDescription: string;
   quoteText: string;

@@ -8,8 +8,10 @@ import { Heading, Text } from "@/components/ui/Typography";
 import { cn } from "@/components/ui/cn";
 import { primaryCta } from "@/data/navigation";
 
+export type FaqItem = { q: string; a: string };
+
 // [TBC] Timelines, warranty and countries are unverified (see TODO.md).
-const faqs = [
+const homeFaqs: FaqItem[] = [
   {
     q: "Do you build fully custom software?",
     a: "Yes. Custom software is our core offering. We scope, design and build systems tailored to your exact processes. Nothing off the shelf.",
@@ -36,7 +38,22 @@ const faqs = [
   },
 ];
 
-export default function FAQ() {
+/**
+ * Questions as an accordion beside a sticky intro. The homepage uses the defaults;
+ * product pages pass their own questions and title.
+ */
+export default function FAQ({
+  items = homeFaqs,
+  title = "Questions we hear first",
+  intro = "Something else on your mind? Ask us on a free call.",
+  cta = primaryCta,
+}: {
+  items?: FaqItem[];
+  title?: string;
+  intro?: string;
+  cta?: { label: string; href: string };
+} = {}) {
+  const faqs = items;
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -45,11 +62,12 @@ export default function FAQ() {
         <div className="lg:col-span-4">
           <div className="scroll-rise lg:sticky lg:top-28">
             <Heading level={2} id="faq-title">
-              Questions we hear first
+              {title}
             </Heading>
-            <Text className="mt-4 text-muted">Something else on your mind? Ask us on a free call.</Text>
-            <Button href={primaryCta.href} variant="secondary" className="mt-6">
-              {primaryCta.label}
+            <p className="mt-3 text-sm tabular-nums text-subtle">{faqs.length} questions</p>
+            <Text className="mt-4 text-muted">{intro}</Text>
+            <Button href={cta.href} variant="secondary" className="mt-6">
+              {cta.label}
             </Button>
           </div>
         </div>
@@ -66,7 +84,7 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex min-h-11 w-full items-center justify-between gap-6 py-5 text-left text-base font-medium text-ink transition-colors duration-(--dur-fast) hover:text-brand active:text-brand sm:text-lg"
+                    className="group flex min-h-11 w-full items-center justify-between gap-6 py-6 text-left text-base font-medium text-ink transition-colors duration-(--dur-fast) hover:text-brand active:text-brand sm:text-lg"
                   >
                     {faq.q}
                     <span
@@ -88,7 +106,8 @@ export default function FAQ() {
                   inert={!isOpen}
                 >
                   <div>
-                    <p className="max-w-prose pb-6 pr-14 text-base text-ink-2">{faq.a}</p>
+                    {/* faq-answer: slides up 6px and fades in as the panel finishes opening (globals.css) */}
+                    <p className="faq-answer max-w-prose pb-7 pr-14 text-base text-ink-2">{faq.a}</p>
                   </div>
                 </div>
               </li>

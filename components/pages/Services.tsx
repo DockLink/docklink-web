@@ -1,131 +1,267 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import ProductCTA from "@/components/ProductCTA";
+import { Check, ChevronRight } from "lucide-react";
+import ClosingCTA from "@/components/home/ClosingCTA";
 import CountUp from "@/components/home/CountUp";
+import FAQ from "@/components/home/FAQ";
 import ProductIcon from "@/components/icons/ProductIcon";
 import Shot from "@/components/products/Shot";
 import { heroShotFor } from "@/components/products/shots";
+import ProcessTimeline from "@/components/services/ProcessTimeline";
+import ServiceCaseCards from "@/components/services/ServiceCaseCards";
+import HeroFan from "@/components/services/HeroFan";
+import ServiceFork from "@/components/services/ServiceFork";
+import Button from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Section";
-import { Heading } from "@/components/ui/Typography";
-import type { ServiceListing, ServiceSummary } from "@/lib/cms/types";
+import { Heading, Text } from "@/components/ui/Typography";
+import { cn } from "@/components/ui/cn";
+import {
+  engagement,
+  fork,
+  listingFacts,
+  listingFaq,
+  quoteCta,
+  serviceExtras,
+  stackGroups,
+} from "@/data/servicePages";
+import type { CaseStudySummary, ServiceListing, ServiceSlug, ServiceSummary } from "@/lib/cms/types";
 
 const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
 /** CMS call-to-action labels may still carry a trailing arrow from the old design */
 const clean = (label: string) => label.replace(/\s*[→>]+\s*$/, "");
 
-/** Stretched link: makes the whole card clickable with a single focus stop */
+/** Stretched link: makes the whole panel clickable with a single focus stop */
 const stretched =
   "after:absolute after:inset-0 after:z-10 after:rounded-surface focus-visible:outline-none " +
   "focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand";
 
-function CardArrow({ label }: { label: string }) {
+/** One discipline: what it is, what you walk away with, and its screen */
+function Discipline({ service, wide }: { service: ServiceSummary; wide?: boolean }) {
+  const shot = heroShotFor(service.slug, service.name);
+  const points = serviceExtras[service.slug as ServiceSlug]?.points ?? [];
   return (
-    <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-brand">
-      {clean(label)}
-      <ChevronRight
-        aria-hidden
-        className="size-4 transition-transform duration-(--dur-base) ease-standard group-hover:translate-x-1 group-active:translate-x-1"
-        strokeWidth={1.75}
-      />
-    </span>
+    <article
+      className={cn(
+        "scroll-rise spotlight group relative flex h-full flex-col overflow-hidden rounded-surface border border-line bg-white transition-colors duration-(--dur-base) hover:border-line-strong",
+        wide && "lg:grid lg:grid-cols-12",
+      )}
+    >
+      <div className={cn("flex flex-col p-6 sm:p-10", wide && "justify-center lg:col-span-5 lg:p-12")}>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex size-12 items-center justify-center rounded-control bg-brand text-white transition-transform duration-(--dur-slow) ease-standard group-hover:-rotate-6">
+            <ProductIcon name={service.icon} className="size-6" />
+          </span>
+          {service.flagship && (
+            <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-ink">Flagship</span>
+          )}
+        </div>
+        <h3 className={cn("mt-6 font-semibold text-ink", wide ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl")}>
+          <Link href={`/services/${service.slug}`} className={stretched}>
+            {service.name}
+          </Link>
+        </h3>
+        <p className="mt-3 max-w-[48ch] text-base text-muted sm:text-lg">{service.listingDesc}</p>
+        {points.length > 0 && (
+          <ul className="mt-6 space-y-2.5">
+            {points.map((p) => (
+              <li key={p} className="flex gap-3 text-base text-ink-2">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2} />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-brand">
+          {clean(service.listingCta)}
+          <ChevronRight
+            aria-hidden
+            className="size-4 transition-transform duration-(--dur-base) ease-standard group-hover:translate-x-1 group-active:translate-x-1"
+            strokeWidth={1.75}
+          />
+        </span>
+      </div>
+      <div
+        className={cn(
+          "flex flex-1 items-center bg-surface px-6 pt-8 sm:px-10",
+          shot.phone ? "pb-8" : "pb-6 sm:pb-10",
+          wide && "lg:col-span-7 lg:py-12 lg:pl-10 lg:pr-12",
+        )}
+      >
+        {/* Desktop screens wipe in from the top; the phone rises out of its card (globals.css) */}
+        <div className={cn("shot-lift w-full", shot.phone ? "phone-rise" : "shot-wipe")}>
+          <Shot shot={shot} sizes={wide ? "(min-width: 1024px) 640px, 100vw" : "(min-width: 768px) 540px, 100vw"} />
+        </div>
+      </div>
+    </article>
   );
 }
 
-export default function Services({ listing, services }: { listing: ServiceListing; services: ServiceSummary[] }) {
-  const flagship = services.find((service) => service.flagship) ?? null;
-  const rest = services.filter((service) => service.id !== flagship?.id);
+/**
+ * All services. The navy hero states the offer; the fork is the page's one
+ * bold moment (product or custom?); then the three disciplines, how every
+ * project runs, what we build with, proof, questions and the close.
+ */
+export default function Services({
+  listing,
+  services,
+  cases,
+}: {
+  listing: ServiceListing;
+  services: ServiceSummary[];
+  /** Published case studies built as custom work */
+  cases: CaseStudySummary[];
+}) {
+  const flagship = services.find((s) => s.flagship) ?? null;
+  const rest = services.filter((s) => s.id !== flagship?.id);
 
   return (
     <>
-      <section aria-labelledby="services-title" className="bg-white">
-        <Container className="pb-12 pt-10 sm:pb-16 sm:pt-14 lg:pt-16">
-          {listing.eyebrow && <p className="enter text-sm font-medium text-brand">{listing.eyebrow}</p>}
-          <Heading level={1} size="1" id="services-title" className="enter mt-4 max-w-[20ch]" style={delay(80)}>
-            {listing.headline}
-          </Heading>
-          <p className="enter mt-5 max-w-[56ch] text-lg text-muted sm:text-xl" style={delay(200)}>
-            {listing.subhead}
-          </p>
+      <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-gradient-hero">
+        <div
+          aria-hidden
+          className="bg-grid-ledger absolute inset-0 -z-10 text-white opacity-[0.06] [mask-image:radial-gradient(70%_80%_at_85%_20%,black,transparent)]"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative, CSS-sized; next/image adds nothing */}
+        <img
+          aria-hidden
+          src="/hero/doclink-mark.png"
+          alt=""
+          width={1280}
+          height={1160}
+          decoding="async"
+          className="absolute -right-40 -top-24 -z-10 w-[34rem] max-w-none opacity-[0.07] lg:-right-16 lg:w-[42rem]"
+        />
+        <Container className="grid items-center gap-12 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:grid-cols-12 lg:pb-20 lg:pt-24">
+          <div className="lg:col-span-7">
+            <Heading level={1} size="1" id="services-title" onNavy className="enter max-w-[18ch]">
+              {listing.headline}
+            </Heading>
+            <p className="enter mt-5 max-w-[52ch] text-lg text-on-navy-muted sm:text-xl" style={delay(150)}>
+              {listing.subhead}
+            </p>
+            <div className="enter mt-8 flex flex-col gap-6" style={delay(260)}>
+              <div className="flex flex-wrap gap-3">
+                <Button href={listing.cta.href || quoteCta.href} variant="inverse" size="lg">
+                  {quoteCta.label}
+                </Button>
+              </div>
+              {/* [TBC] see data/servicePages.ts */}
+              <ul className="flex flex-col gap-2 text-sm text-on-navy-muted sm:flex-row sm:flex-wrap sm:gap-x-5">
+                {listingFacts.map((f) => (
+                  <li key={f} className="flex items-center gap-1.5">
+                    <Check aria-hidden className="size-4 text-white" strokeWidth={2} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* Straight to a service, for visitors who already know what they need */}
+            {/* Each link rises in after the one before */}
+            <ul className="mt-10 flex flex-wrap gap-3" aria-label="Services">
+              {services.map((s, i) => (
+                <li key={s.slug} className="enter" style={delay(380 + i * 90)}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="inline-flex h-12 items-center gap-2.5 rounded-control border border-white/20 bg-white/5 pl-3 pr-4 text-base font-medium text-white backdrop-blur-sm transition-colors duration-(--dur-fast) hover:border-white/50 hover:bg-white/10 active:bg-white/10"
+                  >
+                    <ProductIcon name={s.icon} className="size-5 text-blue-200" />
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="hidden lg:col-span-5 lg:block">
+            <HeroFan />
+          </div>
         </Container>
       </section>
 
-      <Section space="none" className="pb-section" aria-label="Service list">
-        <div className="grid gap-4 md:gap-6">
-          {/* Flagship: the main engagement, as a wide panel above the rest */}
-          {flagship && (
-            <article className="scroll-rise spotlight group relative grid overflow-hidden rounded-surface border border-line bg-surface transition-colors duration-(--dur-base) hover:border-line-strong lg:grid-cols-12">
-              <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-5 lg:p-12">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="flex size-12 items-center justify-center rounded-control bg-brand text-white shadow-hairline transition-transform duration-(--dur-slow) ease-standard group-hover:-rotate-6 group-active:-rotate-6">
-                    <ProductIcon name={flagship.icon} className="size-6" />
-                  </span>
-                  {/* The CMS tagline may already say "Flagship"; don't repeat it */}
-                  {!/flagship/i.test(flagship.tagline) && (
-                    <span className="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-ink">
-                      Flagship
-                    </span>
-                  )}
-                </div>
-                <h2 className="mt-6 text-3xl font-semibold text-ink sm:text-4xl">
-                  <Link href={`/services/${flagship.slug}`} className={stretched}>
-                    {flagship.name}
-                  </Link>
-                </h2>
-                {flagship.tagline && <p className="mt-2 text-sm font-medium text-brand">{flagship.tagline}</p>}
-                <p className="mt-3 max-w-[48ch] text-base text-muted sm:text-lg">{flagship.listingDesc}</p>
-                <CardArrow label={flagship.listingCta} />
-              </div>
-              <div className="px-6 pb-6 sm:px-10 sm:pb-10 lg:col-span-7 lg:py-12 lg:pl-0 lg:pr-12">
-                <div className="shot-lift">
-                  <Shot shot={heroShotFor(flagship.slug, flagship.name)} priority />
-                </div>
-              </div>
-            </article>
-          )}
+      <ServiceFork title={fork.title} sub={fork.sub} product={fork.product} custom={fork.custom} />
 
-          <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
-            {rest.map((s, i) => (
-              <li key={s.slug} className="scroll-rise" style={{ "--rise-i": i } as CSSProperties}>
-                <article className="spotlight group relative flex h-full flex-col rounded-surface border border-line bg-white p-6 transition-colors duration-(--dur-base) hover:border-line-strong sm:p-8">
-                  <span className="flex size-11 items-center justify-center rounded-control bg-brand-soft text-brand transition-colors duration-(--dur-base) ease-standard group-hover:bg-brand group-hover:text-white group-active:bg-brand group-active:text-white">
-                    <ProductIcon name={s.icon} className="size-5" />
-                  </span>
-                  <h2 className="mt-6 text-xl font-semibold text-ink">
-                    <Link href={`/services/${s.slug}`} className={stretched}>
-                      {s.name}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 flex-1 text-base text-muted">{s.listingDesc}</p>
-                  <CardArrow label={s.listingCta} />
-                </article>
+      {services.length > 0 && (
+        <Section tone="surface" id="disciplines" aria-labelledby="disciplines-title" className="scroll-mt-20">
+          <div className="scroll-rise grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <Heading level={2} id="disciplines-title" className="max-w-[18ch] lg:col-span-7">
+              What we build
+            </Heading>
+            <Text className="text-muted lg:col-span-5">
+              Three kinds of project, one team. Every screen below is an example made for this page, not a client&apos;s
+              system.
+            </Text>
+          </div>
+          <div className="mt-10 grid gap-4 sm:mt-14 md:gap-6">
+            {flagship && <Discipline service={flagship} wide />}
+            {rest.length > 0 && (
+              <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+                {rest.map((s) => (
+                  <Discipline key={s.slug} service={s} />
+                ))}
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      <ProcessTimeline
+        tone="white"
+        eyebrow=""
+        headline={engagement.headline}
+        sub={engagement.sub}
+        steps={engagement.steps}
+      >
+        {/* [TBC] see data/servicePages.ts */}
+        <div className="scroll-rise mt-14 grid gap-6 rounded-surface border border-line bg-surface p-6 sm:mt-16 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="lg:col-span-4">
+            <h3 className="text-xl font-semibold text-ink">What the proposal puts in writing</h3>
+            <p className="mt-2 text-base text-muted">Before a single line of code, so there are no surprises later.</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+            {engagement.inWriting.map((w) => (
+              <li key={w} className="flex gap-3 text-base text-ink-2">
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-brand" strokeWidth={2} />
+                {w}
               </li>
             ))}
-
-            {/* Not a link: a service that isn't offered yet */}
-            <li className="scroll-rise" style={{ "--rise-i": rest.length } as CSSProperties}>
-              <div className="flex h-full flex-col rounded-surface border border-dashed border-line-strong p-6 sm:p-8">
-                <span className="flex size-11 items-center justify-center rounded-control bg-surface text-subtle">
-                  <ProductIcon name="megaphone" className="size-5" />
-                </span>
-                <div className="mt-6 flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-semibold text-muted">Marketing</h2>
-                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">
-                    Coming soon
-                  </span>
-                </div>
-                <p className="mt-2 text-base text-muted">We&apos;re expanding into digital marketing services.</p>
-              </div>
-            </li>
           </ul>
+        </div>
+      </ProcessTimeline>
+
+      <Section tone="surface" aria-labelledby="stack-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="scroll-rise lg:col-span-4">
+            <Heading level={2} id="stack-title" className="max-w-[14ch]">
+              Built with
+            </Heading>
+            <Text className="mt-4 text-muted">
+              Well-known, well-supported tools, so any good developer can pick up the code after us.
+            </Text>
+          </div>
+          {/* Chips light up one after another as the block comes into view (data-reveal) */}
+          <dl data-reveal="" className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
+            {stackGroups.map((g, gi) => (
+              <div key={g.label}>
+                <dt className="text-sm font-medium text-ink">{g.label}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {g.items.map((t, i) => (
+                      <li key={t} className="service-chip" style={{ "--i": gi * 4 + i } as CSSProperties}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 
       {listing.stats.length > 0 && (
-        <section aria-label="Delivery at a glance" className="border-y border-line bg-white">
+        <section aria-label="Delivery at a glance" className="border-b border-line bg-white">
           <Container>
-            {/* [TBC] Figures are unverified (see TODO.md) */}
+            {/* Figures confirmed on 4 Dec 2026 */}
             <dl className="grid grid-cols-2 lg:grid-cols-4">
               {listing.stats.map((s, i) => (
                 <div
@@ -152,11 +288,19 @@ export default function Services({ listing, services }: { listing: ServiceListin
         </section>
       )}
 
-      <ProductCTA
+      <ServiceCaseCards title="What we've built for clients" cases={cases} />
+
+      <FAQ
+        items={listingFaq}
+        title="Questions before you start"
+        intro="Something else on your mind? Ask us on a call."
+        cta={quoteCta}
+      />
+
+      <ClosingCTA
         headline={listing.cta.headline}
         sub={listing.cta.sub}
-        buttonLabel={listing.cta.buttonLabel}
-        href={listing.cta.href}
+        cta={{ label: quoteCta.label, href: listing.cta.href || quoteCta.href }}
       />
     </>
   );

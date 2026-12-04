@@ -10,12 +10,14 @@ export function Container({ className, children, ...rest }: ComponentProps<"div"
   );
 }
 
-export type SectionTone = "white" | "surface" | "navy";
+export type SectionTone = "white" | "surface" | "navy" | "dark";
 
 const tones: Record<SectionTone, string> = {
   white: "bg-white",
   surface: "bg-surface",
   navy: "bg-navy text-on-navy-muted",
+  // Navy with a soft top light; lines and surfaces inside re-tinted for dark (globals.css)
+  dark: "section-dark",
 };
 
 const spacing = {

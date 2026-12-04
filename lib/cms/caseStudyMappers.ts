@@ -4,9 +4,10 @@ import type {
   CaseStudySection,
   CaseStudyStat,
   CaseStudySummary,
+  CaseStudyTimelineStep,
   CtaFields,
 } from "./types";
-import { isValidCaseStudySlug } from "./types";
+import { isCaseStudyBuiltWith, isValidCaseStudySlug } from "./types";
 
 function text(value: unknown, fallback = "") {
   return typeof value === "string" ? value : fallback;
@@ -14,6 +15,28 @@ function text(value: unknown, fallback = "") {
 
 function num(value: unknown, fallback = 0) {
   return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function textList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string" && item.trim() !== "").map((item) => item.trim())
+    : [];
+}
+
+function timelineFrom(value: unknown): CaseStudyTimelineStep[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((step) =>
+      step && typeof step === "object"
+        ? { label: text((step as { label?: unknown }).label).trim(), when: text((step as { when?: unknown }).when).trim() }
+        : null,
+    )
+    .filter((step): step is CaseStudyTimelineStep => Boolean(step?.label));
+}
+
+function builtWithFrom(value: unknown) {
+  const slug = text(value);
+  return isCaseStudyBuiltWith(slug) ? slug : "";
 }
 
 function bool(value: unknown, fallback = true) {
@@ -53,6 +76,12 @@ export type CaseStudyRow = {
   avatar_initials?: unknown;
   avatar_color?: unknown;
   photo_caption?: unknown;
+  built_with?: unknown;
+  modules?: unknown;
+  before_items?: unknown;
+  after_line?: unknown;
+  timeline?: unknown;
+  team_size?: unknown;
   published?: unknown;
   sort_order?: unknown;
   updated_at?: unknown;
@@ -82,7 +111,7 @@ function ctaFrom(row: {
   return {
     headline: text(row.cta_headline),
     sub: text(row.cta_sub),
-    buttonLabel: text(row.cta_button_label, "Book a Consultation"),
+    buttonLabel: text(row.cta_button_label, "Book a consultation"),
     href: text(row.cta_href, "/contact"),
   };
 }
@@ -136,6 +165,9 @@ export function mapCaseStudySummary(row: CaseStudyRow): CaseStudySummary | null 
       .map((stat, index) => mapStat(stat, index))
       .filter((stat) => stat.id)
       .sort((a, b) => a.sortOrder - b.sortOrder),
+    builtWith: builtWithFrom(row.built_with),
+    beforeItems: textList(row.before_items),
+    afterLine: text(row.after_line),
     updatedAt: text(row.updated_at) || undefined,
   };
 }
@@ -155,6 +187,9 @@ export function mapCaseStudy(row: CaseStudyRow): CaseStudyDocument | null {
     avatarInitials: text(row.avatar_initials),
     avatarColor: text(row.avatar_color),
     photoCaption: text(row.photo_caption),
+    modules: textList(row.modules),
+    timeline: timelineFrom(row.timeline),
+    teamSize: text(row.team_size),
     sections: (row.case_study_sections ?? [])
       .map((section, index) => mapSection(section, index))
       .filter((section) => section.id)
@@ -196,6 +231,12 @@ export function caseStudyToRow(study: CaseStudyDocument) {
     avatar_initials: study.avatarInitials,
     avatar_color: study.avatarColor,
     photo_caption: study.photoCaption,
+    built_with: study.builtWith,
+    modules: study.modules,
+    before_items: study.beforeItems,
+    after_line: study.afterLine,
+    timeline: study.timeline,
+    team_size: study.teamSize,
     published: study.published,
     sort_order: study.sortOrder,
   };
@@ -207,9 +248,11 @@ export const CASE_STUDY_SELECT = `
   case_study_sections (*)
 `;
 
+// `*` rather than a column list, so reads keep working on a database that hasn't had a
+// newer migration yet: the mappers fill missing columns with empty values.
 export const CASE_STUDY_SUMMARY_SELECT = `
-  id, slug, client, industry, location, date, gradient, headline, subhead,
-  published, sort_order, updated_at, case_study_stats (*)
+  *,
+  case_study_stats (*)
 `;
 
 export const CASE_STUDY_LISTING_SELECT = `*`;

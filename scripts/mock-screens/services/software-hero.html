@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service hero: an example custom operations system for a fictional distributor.
+     Sample data only. Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"></head>
+<body>
+<aside class="side" data-on="Overview"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Overview / <b>Today</b></div><div class="search">Search orders, routes, customers…</div><div class="chipbtn">Colombo warehouse</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Good morning, Ruwan</h1><div class="sub">Thursday 15 October 2026 · 6 approvals waiting for you</div></div><div class="btns"><div class="btn">Export</div><div class="btn p">New purchase order</div></div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Orders today</div><div class="v">142</div><div class="d up">+18 on last Thursday</div></div>
+      <div class="kpi"><div class="l">Deliveries out</div><div class="v">38 of 51</div><div class="d">13 loading now</div></div>
+      <div class="kpi"><div class="l">Waiting for approval</div><div class="v">6</div><div class="d">LKR 1.84m in total</div></div>
+      <div class="kpi"><div class="l">Low stock lines</div><div class="v">4</div><div class="d dn">2 below reorder level</div></div>
+    </div>
+    <div class="row grow">
+      <div class="card grow" style="flex:1.9">
+        <div class="ch"><h2>Deliveries by route</h2><span class="muted">Updated 2 min ago</span></div>
+        <table><thead><tr><th>Route</th><th>Driver</th><th class="n">Drops</th><th>Progress</th><th>Status</th></tr></thead><tbody>
+          <tr><td><b>Colombo 1 to 15</b></td><td>Kasun Silva</td><td class="n">14</td><td><div style="width:96px;height:6px;border-radius:4px;background:var(--brand-soft)"><div style="width:78%;height:100%;border-radius:4px;background:var(--brand)"></div></div></td><td><span class="pill ok">On time</span></td></tr>
+          <tr><td><b>Negombo and Ja-Ela</b></td><td>Nuwan Perera</td><td class="n">9</td><td><div style="width:96px;height:6px;border-radius:4px;background:var(--brand-soft)"><div style="width:44%;height:100%;border-radius:4px;background:var(--brand)"></div></div></td><td><span class="pill ok">On time</span></td></tr>
+          <tr><td><b>Kandy</b></td><td>Saman Kumara</td><td class="n">11</td><td><div style="width:96px;height:6px;border-radius:4px;background:var(--brand-soft)"><div style="width:30%;height:100%;border-radius:4px;background:var(--brand)"></div></div></td><td><span class="pill warn">20 min late</span></td></tr>
+          <tr><td><b>Galle and Matara</b></td><td>Chamara Dias</td><td class="n">12</td><td><div style="width:96px;height:6px;border-radius:4px;background:var(--brand-soft)"><div style="width:12%;height:100%;border-radius:4px;background:var(--brand)"></div></div></td><td><span class="pill info">Loading</span></td></tr>
+          <tr><td><b>Kurunegala</b></td><td>Asanka Bandara</td><td class="n">5</td><td><div style="width:96px;height:6px;border-radius:4px;background:var(--brand-soft)"><div style="width:100%;height:100%;border-radius:4px;background:var(--brand)"></div></div></td><td><span class="pill ok">Done</span></td></tr>
+        </tbody></table>
+      </div>
+      <div class="card grow">
+        <div class="ch"><h2>Waiting for you</h2><span class="pill warn">6</span></div>
+        <table><tbody>
+          <tr><td><b>PO-3391</b><div class="muted">Packaging film, 40 rolls</div></td><td class="n">LKR 486,000</td></tr>
+          <tr><td><b>PO-3388</b><div class="muted">Forklift service</div></td><td class="n">LKR 72,500</td></tr>
+          <tr><td><b>PO-3385</b><div class="muted">Diesel, October top-up</div></td><td class="n">LKR 940,000</td></tr>
+          <tr><td><b>LV-0214</b><div class="muted">Leave, 3 days</div></td><td class="n">Driver</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

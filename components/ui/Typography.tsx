@@ -4,10 +4,13 @@ import { cn } from "./cn";
 export type HeadingSize = "display" | "1" | "2" | "3" | "4";
 
 // Mobile-first: each size steps up at sm / lg. All headings are Geist 600, sentence case.
+// Letter spacing tightens with size (set per step in the @theme type scale).
+// Display is the home hero's alone; page titles and section headings sit one step below it.
 const headingSizes: Record<HeadingSize, string> = {
   display: "text-4xl sm:text-5xl lg:text-6xl",
-  "1": "text-3xl sm:text-4xl lg:text-5xl",
-  "2": "text-3xl lg:text-4xl",
+  // 36 / 60 / 68px: between the scale's 5xl and 6xl, so it stays clearly below display
+  "1": "text-[2.25rem] leading-[2.625rem] tracking-[-0.025em] sm:text-5xl lg:text-[4.25rem] lg:leading-[4.5rem] lg:tracking-[-0.032em]",
+  "2": "text-3xl sm:text-4xl lg:text-5xl",
   "3": "text-xl sm:text-2xl",
   "4": "text-lg",
 };

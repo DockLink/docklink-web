@@ -1,6 +1,6 @@
 import { adminAuthResponse, requireAdminClient } from "@/lib/cms/admin";
 import { deleteCaseStudy, getCaseStudyBySlug, saveCaseStudy } from "@/lib/cms/caseStudies";
-import { revalidateCaseStudyPages, revalidateProductPages } from "@/lib/cms/revalidate";
+import { revalidateCaseStudyPages, revalidateProductPages, revalidateServicePages } from "@/lib/cms/revalidate";
 import { isValidCaseStudySlug } from "@/lib/cms/types";
 import { validateCaseStudy } from "@/lib/cms/validate";
 
@@ -43,6 +43,7 @@ export async function PUT(request: Request, context: { params: Promise<{ slug: s
     const study = await saveCaseStudy(supabase, parsed.data);
     revalidateCaseStudyPages(slug);
     revalidateProductPages();
+    revalidateServicePages();
     return Response.json(study);
   } catch (err) {
     console.error("[cms] save case study:", err);
@@ -68,6 +69,7 @@ export async function DELETE(_request: Request, context: { params: Promise<{ slu
     }
     revalidateCaseStudyPages(slug);
     revalidateProductPages();
+    revalidateServicePages();
     return Response.json({ ok: true });
   } catch (err) {
     console.error("[cms] delete case study:", err);

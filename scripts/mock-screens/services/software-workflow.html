@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service: approval workflow designer in an example custom system. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"><style>
+.canvas{flex:1.7;background:#fff;border:1px solid var(--line);border-radius:12px;position:relative;background-image:radial-gradient(#dfe5ec 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.node{position:absolute;width:232px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 18px -10px rgb(11 26 51/.35)}
+.node b{display:block;color:var(--ink);font-size:13px}.node small{color:var(--muted);font-size:12px}
+.node .r{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--brand-soft);color:var(--brand)}
+.node.sel{border-color:var(--brand);box-shadow:0 0 0 3px rgb(15 118 110/.15)}
+.node.dec{width:200px;text-align:center;border-style:dashed}
+svg{position:absolute;inset:0}
+.panel{width:330px;flex-shrink:0}
+.f{padding:12px 18px;border-bottom:1px solid var(--line)}.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.in{height:34px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;padding:0 10px;color:var(--ink)}
+.tg{display:flex;justify-content:space-between;align-items:center}.sw{width:34px;height:20px;border-radius:10px;background:var(--brand);position:relative}.sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+</style></head>
+<body>
+<aside class="side" data-on="Workflows"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Admin / Workflows / <b>Purchase order approval</b></div><div class="chipbtn" style="margin-left:auto">Version 3, live since 2 Sep</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Purchase order approval</h1><div class="sub">Who signs off what, mapped with your team in discovery</div></div><div class="btns"><div class="btn">Test with a sample PO</div><div class="btn p">Publish changes</div></div></div>
+    <div class="row grow">
+      <div class="canvas">
+        <svg width="100%" height="100%"><g stroke="#94a3b8" stroke-width="1.5" fill="none">
+          <path d="M150 74 V118"/><path d="M150 176 V214"/><path d="M150 244 C150 270 120 270 120 290"/><path d="M150 244 C150 270 460 260 460 290"/>
+          <path d="M120 348 C120 380 300 380 300 404"/><path d="M460 348 C460 380 300 380 300 404"/></g></svg>
+        <div class="node" style="left:34px;top:20px"><b>Staff member raises a PO</b><small>Any department</small><br><span class="r">Starts the flow</span></div>
+        <div class="node" style="left:34px;top:120px"><b>Stock check</b><small>Is it already in the warehouse?</small><br><span class="r">Automatic</span></div>
+        <div class="node dec" style="left:50px;top:214px"><b>Amount</b><small>Under or over LKR 50,000</small></div>
+        <div class="node sel" style="left:4px;top:292px"><b>Department head</b><small>Approves under LKR 50,000</small><br><span class="r">Within 1 working day</span></div>
+        <div class="node" style="left:344px;top:292px"><b>Finance manager</b><small>Approves LKR 50,000 and over</small><br><span class="r">Within 2 working days</span></div>
+        <div class="node" style="left:184px;top:406px"><b>Payment released</b><small>Bank file for accounts, supplier notified</small><br><span class="r">Automatic</span></div>
+      </div>
+      <div class="card panel">
+        <div class="ch"><h2>Department head</h2><span class="pill info">Step 4</span></div>
+        <div class="f"><label>Approver</label><div class="in">Head of the requester's department</div></div>
+        <div class="f"><label>Applies when</label><div class="in">Amount is under LKR 50,000</div></div>
+        <div class="f"><label>If no answer in</label><div class="in">1 working day, remind, then escalate to Finance</div></div>
+        <div class="f tg"><span style="color:var(--ink)">Notify on WhatsApp</span><span class="sw"></span></div>
+        <div class="f tg"><span style="color:var(--ink)">Allow approval from phone</span><span class="sw"></span></div>
+        <div class="f" style="border:0"><label>Last 30 days</label><div style="color:var(--ink)"><b>212</b> approved · <b>9</b> sent back · average <b>4 h</b></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

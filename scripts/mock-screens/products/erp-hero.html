@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Mock screen: ERP dashboard. Sample data only; replace public/screens/erp-hero.png with a real screenshot when one exists.
+     Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_kit.css"></head>
+<body>
+<aside class="side" data-on="Dashboard" data-user="Dilani Perera|Finance director|DP"></aside>
+<main class="main">
+  <div class="top"><div class="crumb"><b>Dashboard</b></div><div class="search">Search customers, invoices, items…</div><div class="chipbtn">October 2026 ▾</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Good morning, Dilani</h1><div class="sub">Everything across sales, stock and payroll · updated just now</div></div>
+      <div class="btns"><div class="btn">Export</div><div class="btn p">+ New invoice</div></div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Revenue this month</div><div class="v">LKR 24.6M</div><div class="d up">▲ 8.1% vs September</div></div>
+      <div class="kpi"><div class="l">Outstanding invoices</div><div class="v">LKR 3.9M</div><div class="d">18 invoices · 4 overdue</div></div>
+      <div class="kpi"><div class="l">Stock value</div><div class="v">LKR 18.4M</div><div class="d">12 items below reorder</div></div>
+      <div class="kpi"><div class="l">Payroll, 31 Oct</div><div class="v">LKR 6.2M</div><div class="d up">Ready to approve</div></div>
+    </div>
+    <div class="row grow">
+      <div class="card pad grow" style="flex:1.5">
+        <div style="display:flex;justify-content:space-between"><h2>Sales vs. collections</h2><span class="muted">Last 8 months</span></div>
+        <div class="bars">
+          <div><span style="height:48%"></span><small>Mar</small></div><div><span style="height:55%"></span><small>Apr</small></div>
+          <div><span style="height:51%"></span><small>May</small></div><div><span style="height:63%"></span><small>Jun</small></div>
+          <div><span style="height:60%"></span><small>Jul</small></div><div><span style="height:72%"></span><small>Aug</small></div>
+          <div><span style="height:78%"></span><small>Sep</small></div><div><span class="on" style="height:88%"></span><small>Oct</small></div>
+        </div>
+      </div>
+      <div class="card grow">
+        <div class="ch"><h2>Needs your attention</h2><span class="muted">6</span></div>
+        <table><tbody>
+          <tr><td><b>INV-2026-0412</b><div class="muted">Lanka Traders · 21 days overdue</div></td><td class="n"><span class="pill bad">Overdue</span></td></tr>
+          <tr><td><b>Milk powder 400g</b><div class="muted">Colombo 03 warehouse</div></td><td class="n"><span class="pill bad">Out of stock</span></td></tr>
+          <tr><td><b>October payroll</b><div class="muted">48 employees · EPF/ETF calculated</div></td><td class="n"><span class="pill info">Approve</span></td></tr>
+          <tr><td><b>EST-0188 accepted</b><div class="muted">Hill Country Hotels</div></td><td class="n"><span class="pill ok">Invoice it</span></td></tr>
+          <tr><td><b>3 leave requests</b><div class="muted">HR · this week</div></td><td class="n"><span class="pill warn">Review</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="_erp-side.js"></script>
+</body></html>
