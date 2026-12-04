@@ -32,9 +32,10 @@ export default function Services() {
 
             <div className="mt-8">
               <p className="text-sm font-medium text-ink">Built with</p>
-              <ul aria-label="Technologies we use" className="mt-3 flex flex-wrap gap-2">
-                {stack.map((t) => (
-                  <li key={t} className="rounded-control border border-line px-2.5 py-1 text-sm text-muted">
+              {/* Chips light up one after another as the list comes into view (data-reveal, globals.css "Services") */}
+              <ul data-reveal="" aria-label="Technologies we use" className="mt-3 flex flex-wrap gap-2">
+                {stack.map((t, i) => (
+                  <li key={t} className="service-chip" style={{ "--i": i } as CSSProperties}>
                     {t}
                   </li>
                 ))}
@@ -50,16 +51,17 @@ export default function Services() {
               <li key={s.href} className="scroll-rise border-b border-line" style={stagger(i)}>
                 <Link
                   href={s.href}
-                  className="group -mx-3 flex items-start gap-4 sm:items-center rounded-surface px-3 py-6 transition-colors duration-(--dur-fast) ease-standard hover:bg-surface active:bg-surface sm:gap-6 sm:py-8"
+                  // service-row: a brand-soft fill sweeps in from the left on hover, tap and focus (globals.css)
+                  className="service-row group -mx-3 flex items-start gap-4 rounded-surface px-3 py-6 sm:items-center sm:gap-6 sm:py-8"
                 >
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand transition-colors duration-(--dur-base) group-hover:bg-brand group-hover:text-white group-active:bg-brand group-active:text-white">
                     <Icon aria-hidden className="size-5" strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-semibold text-ink sm:text-xl">{s.name}</h3>
+                      <h3 className="text-xl font-semibold tracking-[-0.01em] text-ink sm:text-2xl">{s.name}</h3>
                       {s.flagship && (
-                        <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand-ink">
+                        <span className="rounded-full border border-brand/30 px-2 py-0.5 text-xs font-medium text-brand">
                           Flagship
                         </span>
                       )}

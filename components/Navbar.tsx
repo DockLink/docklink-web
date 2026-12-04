@@ -147,8 +147,9 @@ export default function Navbar() {
       }}
       className={cn(
         "sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md",
-        "transition-[transform,border-color] duration-(--dur-slow) ease-standard",
-        scrolled || mobileOpen ? "border-line" : "border-transparent",
+        // Once the page moves: hairline border plus a soft shadow, both easing in with the hide/show slide
+        "transition-[transform,border-color,box-shadow] duration-(--dur-slow) ease-standard",
+        scrolled || mobileOpen ? "border-line shadow-[0_8px_24px_-16px_rgb(11_26_51/0.18)]" : "border-transparent",
         hidden && "-translate-y-full",
       )}
     >

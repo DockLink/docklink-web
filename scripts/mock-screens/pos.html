@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Mock POS checkout screen for the home page (public/screens/home-pos.png).
+     Sample data only. Replace the PNG with a real screenshot when one exists.
+     Rendered at 1280x736 @2x by scripts/build-mock-screens.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --ink: #0b1a33; --ink2: #334155; --muted: #64748b; --line: #e4e8ef;
+    --surface: #f6f8fb; --brand: #1d4ed8; --brand-soft: #eef3fe; --navy: #0a1a3f; --ok: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 736px; overflow: hidden; }
+  body {
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    color: var(--ink2); background: var(--surface); display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased; font-feature-settings: "tnum";
+  }
+  .top { height: 56px; background: var(--navy); color: #b9c6e0; display: flex; align-items: center; gap: 18px; padding: 0 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 650; font-size: 15px; }
+  .logo { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg,#1e3a8a,#2563eb); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .chip { height: 30px; padding: 0 12px; border-radius: 8px; background: rgb(255 255 255 / .08); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+  .body { flex: 1; display: flex; min-height: 0; }
+  .catalog { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .search { height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; color: #94a3b8; font-size: 14px; }
+  .search kbd { font: 11px ui-monospace, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
+  .cats { display: flex; gap: 8px; }
+  .cat { height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--line); background: #fff; display: flex; align-items: center; color: var(--ink2); font-weight: 500; }
+  .cat.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .p { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .p.sel { border-color: var(--brand); box-shadow: 0 0 0 3px rgb(29 78 216 / .12); }
+  .img { height: 86px; border-radius: 8px; display: grid; place-items: center; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  .pn { color: var(--ink); font-weight: 500; line-height: 1.3; }
+  .pr { display: flex; justify-content: space-between; align-items: baseline; }
+  .pr b { color: var(--ink); font-weight: 650; }
+  .pr span { font-size: 11px; color: var(--muted); }
+  .cart { width: 400px; background: #fff; border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  .ch { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .ch h2 { font-size: 17px; color: var(--ink); font-weight: 650; }
+  .ch .cust { font-size: 12px; color: var(--brand); font-weight: 500; background: var(--brand-soft); padding: 4px 10px; border-radius: 14px; }
+  .lines { flex: 1; padding: 6px 20px; overflow: hidden; }
+  .line { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; height: 28px; }
+  .qty span { width: 24px; text-align: center; color: var(--muted); }
+  .qty b { width: 22px; text-align: center; color: var(--ink); font-weight: 600; }
+  .ln { flex: 1; min-width: 0; }
+  .ln .n { color: var(--ink); font-weight: 500; }
+  .ln .u { font-size: 12px; color: var(--muted); }
+  .amt { color: var(--ink); font-weight: 600; }
+  .sum { padding: 14px 20px; border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; justify-content: space-between; }
+  .row.disc { color: var(--ok); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; margin-top: 4px; border-top: 1px dashed var(--line); }
+  .total span { color: var(--ink); font-weight: 600; font-size: 15px; }
+  .total b { color: var(--ink); font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+  .pay { padding: 14px 20px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pm { height: 40px; border: 1px solid var(--line); border-radius: 9px; display: grid; place-items: center; color: var(--ink); font-weight: 500; }
+  .pm.on { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .charge { grid-column: 1 / -1; height: 50px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 16px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">D</div>DocLink POS</div>
+    <div class="chip"><span class="dot"></span>Register 2 · Kandy City Centre</div>
+    <div class="chip">Shift opened 08:30</div>
+    <div class="right"><div class="chip">Sync: online</div><div class="avatar">NF</div></div>
+  </header>
+  <div class="body">
+    <section class="catalog">
+      <div class="search">Scan barcode or search products <kbd>F2</kbd></div>
+      <div class="cats"><div class="cat on">All</div><div class="cat">Beverages</div><div class="cat">Bakery</div><div class="cat">Groceries</div><div class="cat">Dairy</div><div class="cat">Household</div></div>
+      <div class="grid">
+        <div class="p sel"><div class="img" style="background:#eef3fe;color:#1d4ed8">CT</div><div class="pn">Ceylon tea, BOPF 400g</div><div class="pr"><b>LKR 1,150</b><span>142 left</span></div></div>
+        <div class="p"><div class="img" style="background:#fff7e6;color:#b45309">BL</div><div class="pn">Butter cake loaf</div><div class="pr"><b>LKR 680</b><span>18 left</span></div></div>
+        <div class="p"><div class="img" style="background:#ecfdf3;color:#15803d">KJ</div><div class="pn">King coconut water 330ml</div><div class="pr"><b>LKR 250</b><span>96 left</span></div></div>
+        <div class="p sel"><div class="img" style="background:#f3efff;color:#6d28d9">CB</div><div class="pn">Chocolate biscuits 200g</div><div class="pr"><b>LKR 420</b><span>64 left</span></div></div>
+        <div class="p"><div class="img" style="background:#fef1f1;color:#b91c1c">CJ</div><div class="pn">Curd, buffalo 1L</div><div class="pr"><b>LKR 1,200</b><span>22 left</span></div></div>
+        <div class="p sel"><div class="img" style="background:#eef3fe;color:#1d4ed8">BR</div><div class="pn">Basmati rice 5kg</div><div class="pr"><b>LKR 2,480</b><span>40 left</span></div></div>
+        <div class="p"><div class="img" style="background:#fff7e6;color:#b45309">KS</div><div class="pn">Kithul syrup 750ml</div><div class="pr"><b>LKR 1,320</b><span>31 left</span></div></div>
+        <div class="p"><div class="img" style="background:#ecfdf3;color:#15803d">GL</div><div class="pn">Green gram 1kg</div><div class="pr"><b>LKR 560</b><span>75 left</span></div></div>
+        <div class="p"><div class="img" style="background:#f3efff;color:#6d28d9">MP</div><div class="pn">Milk powder 400g</div><div class="pr"><b>LKR 1,060</b><span>9 left</span></div></div>
+        <div class="p"><div class="img" style="background:#eef3fe;color:#1d4ed8">EG</div><div class="pn">Eggs, tray of 10</div><div class="pr"><b>LKR 520</b><span>48 left</span></div></div>
+        <div class="p"><div class="img" style="background:#fef1f1;color:#b91c1c">SB</div><div class="pn">Soap bar, herbal 90g</div><div class="pr"><b>LKR 145</b><span>210 left</span></div></div>
+        <div class="p"><div class="img" style="background:#fff7e6;color:#b45309">DH</div><div class="pn">Dhal, red split 1kg</div><div class="pr"><b>LKR 395</b><span>120 left</span></div></div>
+      </div>
+    </section>
+    <aside class="cart">
+      <div class="ch"><h2>Current sale</h2><span class="cust">Loyalty: K. Silva</span></div>
+      <div class="lines">
+        <div class="line"><div class="qty"><span>−</span><b>2</b><span>+</span></div><div class="ln"><div class="n">Ceylon tea, BOPF 400g</div><div class="u">LKR 1,150 each</div></div><div class="amt">2,300.00</div></div>
+        <div class="line"><div class="qty"><span>−</span><b>1</b><span>+</span></div><div class="ln"><div class="n">Basmati rice 5kg</div><div class="u">LKR 2,480 each</div></div><div class="amt">2,480.00</div></div>
+        <div class="line"><div class="qty"><span>−</span><b>3</b><span>+</span></div><div class="ln"><div class="n">Chocolate biscuits 200g</div><div class="u">LKR 420 each</div></div><div class="amt">1,260.00</div></div>
+        <div class="line"><div class="qty"><span>−</span><b>1</b><span>+</span></div><div class="ln"><div class="n">King coconut water 330ml</div><div class="u">LKR 250 each</div></div><div class="amt">250.00</div></div>
+      </div>
+      <div class="sum">
+        <div class="row"><span>Subtotal (7 items)</span><span>LKR 6,290.00</span></div>
+        <div class="row disc"><span>Loyalty discount 5%</span><span>− 314.50</span></div>
+        <div class="total"><span>Total</span><b>LKR 5,975.50</b></div>
+      </div>
+      <div class="pay">
+        <div class="pm">Cash</div><div class="pm on">Card</div><div class="pm">LankaQR</div>
+        <div class="charge">Charge LKR 5,975.50</div>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

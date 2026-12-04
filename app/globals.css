@@ -67,12 +67,6 @@
   --color-danger: #b91c1c;
   --color-success: #15803d;
 
-  /* Legacy aliases — kept so un-rebuilt pages compile; remove in Phase 3 */
-  --color-border: var(--color-line);
-  --color-card-tinted: var(--color-brand-soft);
-  --color-brand-dark: var(--color-brand-ink);
-  --color-brand-light: #3b82f6;
-
   /* ── Layout & spacing (base unit 4px = Tailwind default) ──────────── */
   --container-site: 75rem;     /* 1200px content width → max-w-site (max-w-prose = 65ch) */
   --spacing-gutter: 1rem;      /* 16px side gutter at 390 */
@@ -88,6 +82,9 @@
   --shadow-hairline: 0 1px 2px rgb(11 26 51 / 0.06);
   --shadow-pop: 0 2px 6px rgb(11 26 51 / 0.06), 0 16px 40px -12px rgb(11 26 51 / 0.2);
   --shadow-shot: 0 1px 0 rgb(11 26 51 / 0.04), 0 40px 80px -32px rgb(11 26 51 / 0.32);
+  /* Something lifted off the page (a featured shot, a floating stat): deeper, with a faint brand glow */
+  --shadow-float: 0 1px 2px rgb(11 26 51 / 0.06), 0 24px 48px -16px rgb(11 26 51 / 0.28),
+    0 64px 120px -48px rgb(29 78 216 / 0.3);
 
   /* ── Motion ───────────────────────────────────────────────────────── */
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -115,6 +112,31 @@
 }
 @utility bg-gradient-hero {
   background-image: var(--gradient-hero);
+}
+
+/* Ledger grid: the "spreadsheet" motif. Lines are drawn in currentColor, so set the
+   colour and strength on the element, e.g. `bg-grid-ledger text-white opacity-[0.07]`.
+   Cell size comes from --grid-ledger-cell (default 48px × 32px, a spreadsheet cell). */
+@utility bg-grid-ledger {
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: var(--grid-ledger-cell, 48px 32px);
+}
+
+/* Dark band for the middle of a page (Section tone="dark"). Navy with a soft light
+   from above, and the hairline and surface tokens re-pointed so borders, dividers and
+   quiet panels inside it stay visible without per-component overrides. */
+.section-dark {
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-line-strong: rgb(255 255 255 / 0.22);
+  --color-surface: rgb(255 255 255 / 0.05);
+  --color-surface-2: rgb(255 255 255 / 0.08);
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, rgb(59 130 246 / 0.18), transparent 70%),
+    linear-gradient(180deg, var(--color-navy) 0%, #0c1f4d 100%);
+  color: var(--color-on-navy-muted);
 }
 
 /* ═══ The one orchestrated load moment on the site (home hero) ═══════
@@ -409,6 +431,223 @@
 .statement-word {
   color: var(--color-ink);
 }
+/* The old tools (paper, Excel, WhatsApp) get a hand-drawn strike in DocLink blue.
+   Resting state: drawn. The scroll block below draws it left to right. */
+.statement-strike {
+  position: relative;
+  white-space: nowrap;
+}
+.statement-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  top: 50%;
+  height: 0.3em;
+  margin-top: -0.12em;
+  pointer-events: none;
+  transform-origin: left center;
+  /* A slightly uneven pen line; non-scaling stroke keeps it even at any word width */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5C18 6 34 7.5 50 5.5S82 4 98 3.5' fill='none' stroke='%231d4ed8' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+/* ═══ Proof band (components/home/ProofBand.tsx) ══════════════════════
+   Client names as one consistent wordmark treatment, with an underline
+   that draws in on hover/focus. Dividers between figures are drawn lines
+   (not borders) so they can grow downward on reveal. */
+.proof-client {
+  display: inline-block;
+  padding-bottom: 2px;
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size var(--dur-base) var(--ease-standard);
+}
+@media (min-width: 640px) {
+  .proof-client {
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+  }
+}
+.proof-client:hover,
+.proof-client:active,
+.proof-client:focus-visible {
+  background-size: 100% 1.5px;
+}
+.proof-divider {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--color-line);
+  transform-origin: top;
+}
+
+/* ═══ Products story (components/home/Products.tsx, wide screens) ═════
+   The incoming screenshot wipes up from the bottom over the outgoing one,
+   which stays put underneath until the wipe is done, then hides. The active
+   inset reaches 100px past the box so the screenshot's own shadow isn't
+   clipped. Fully clipped images never lazy-load, so Products.tsx switches
+   these to eager loading as the story nears the screen. */
+.product-wipe {
+  --wipe-dur: 650ms;
+  z-index: 0;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0s linear var(--wipe-dur);
+}
+.product-wipe.is-active {
+  z-index: 1;
+  clip-path: inset(-100px -100px -100px -100px);
+  transition: clip-path var(--wipe-dur) var(--ease-standard);
+}
+
+/* ═══ Services (components/home/Services.tsx) ═════════════════════════
+   Rows: a brand-soft fill sweeps in from the left behind the content on
+   hover (mouse), press (touch) and keyboard focus. Chips: resting state is
+   lit (brand-soft); the reveal block below starts them as plain outlines. */
+.service-row {
+  position: relative;
+  isolation: isolate;
+}
+.service-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-brand-soft);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-standard);
+}
+@media (hover: hover) {
+  .service-row:hover::before { transform: none; }
+}
+.service-row:active::before,
+.service-row:focus-visible::before {
+  transform: none;
+}
+.service-chip {
+  border: 1px solid var(--color-brand-soft);
+  border-radius: var(--radius-control);
+  background: var(--color-brand-soft);
+  padding: 0.25rem 0.625rem;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  color: var(--color-brand-ink);
+}
+
+/* ═══ Closing CTA (components/home/ClosingCTA.tsx) ════════════════════
+   The hero's gear returns large and faint on the right; resting state is
+   still. The scroll block below turns it ~90° as the band passes and draws
+   the grid out from behind it. */
+.cta-gear {
+  position: absolute;
+  top: 50%;
+  right: -9rem;
+  width: min(34rem, 80vw);
+  pointer-events: none;
+  opacity: 0.07;
+  transform: translateY(-50%);
+}
+.cta-gear img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 52.3% 51.3%; /* the gear's hole, as in the hero */
+}
+@media (min-width: 1024px) {
+  .cta-gear { right: -4rem; opacity: 0.075; }
+}
+/* The navy band as a spotlight surface: a soft blue light under the cursor,
+   without the card treatment's border ring or touch press-shrink. */
+.spotlight.spotlight-band::after {
+  content: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight.spotlight-band::before {
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgb(96 165 250 / 0.16), transparent 65%);
+  }
+}
+@media (hover: none) {
+  .spotlight.spotlight-band::before { content: none; }
+  .spotlight.spotlight-band:active { transform: none; }
+}
+
+/* ═══ Recent work (components/DeliveredWorkCarousel.tsx) ══════════════
+   Mouse drag-to-scroll states, and a progress bar driven by the row's own
+   sideways scroll. The bar sits outside the row, so timeline-scope lifts the
+   row's named timeline up to the section. No support (or reduced motion):
+   the bar is simply not shown. */
+@media (pointer: fine) {
+  .work-rail { cursor: grab; }
+}
+.work-rail[data-dragging] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.work-progress-track {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) and (timeline-scope: --a) {
+    @keyframes rail-progress {
+      from { transform: scaleX(0.12); }
+      to   { transform: none; }
+    }
+    .work-section { timeline-scope: --work-rail; }
+    .work-rail { scroll-timeline: --work-rail x; }
+    .work-progress-track { display: block; }
+    .work-progress {
+      animation: rail-progress linear both;
+      animation-timeline: --work-rail;
+    }
+  }
+}
+
+/* ═══ Reveal once ═════════════════════════════════════════════════════
+   components/motion/RevealOnce.tsx sets data-reveal="armed" on marked
+   elements that start below the fold, then "shown" as they enter the screen.
+   Only the armed state is styled here; "shown" and unmarked fall back to the
+   resting look, which transitions in. --i staggers siblings. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Proof band: names fill light grey → ink in turn; dividers draw downward */
+  [data-reveal] .proof-client {
+    transition:
+      color 600ms var(--ease-standard) calc(var(--i, 0) * 120ms),
+      background-size var(--dur-base) var(--ease-standard);
+  }
+  [data-reveal="armed"] .proof-client {
+    color: var(--color-line-strong);
+  }
+  [data-reveal] .proof-divider {
+    transition: transform 700ms var(--ease-standard) calc(var(--i, 0) * 140ms);
+  }
+  [data-reveal="armed"] .proof-divider {
+    transform: scaleY(0);
+  }
+
+  /* Services: technology chips light up from outline to brand-soft in turn */
+  [data-reveal] .service-chip {
+    transition:
+      background-color 400ms var(--ease-standard) calc(var(--i, 0) * 60ms),
+      border-color 400ms var(--ease-standard) calc(var(--i, 0) * 60ms),
+      color 400ms var(--ease-standard) calc(var(--i, 0) * 60ms);
+  }
+  [data-reveal="armed"] .service-chip {
+    border-color: var(--color-line);
+    background-color: transparent;
+    color: var(--color-muted);
+  }
+}
 
 /* ═══ Scroll motion (home) ═══════════════════════════════════════════
    Pure CSS scroll-driven animations: no JavaScript, nothing runs while
@@ -521,6 +760,30 @@
       }
     }
 
+    /* Closing CTA: the gear turns 90° (−45° → 45°, still at 0° in the resting
+       state) as the band scrolls through, and the grid draws out from behind it */
+    @keyframes gear-turn {
+      from { transform: rotate(-45deg); }
+      to   { transform: rotate(45deg); }
+    }
+    @keyframes grid-draw {
+      from { clip-path: circle(0% at 80% 50%); }
+      to   { clip-path: circle(110% at 80% 50%); }
+    }
+    .cta-band {
+      view-timeline-name: --cta;
+    }
+    .cta-gear img {
+      animation: gear-turn linear both;
+      animation-timeline: --cta;
+      animation-range: entry 0% exit 60%;
+    }
+    .cta-grid {
+      animation: grid-draw linear both;
+      animation-timeline: --cta;
+      animation-range: entry 10% entry 100%;
+    }
+
     /* Case-study story: the reading rail fills as the story scrolls past */
     .story {
       view-timeline-name: --story;
@@ -531,12 +794,21 @@
       animation-range: cover 15% cover 85%;
     }
 
-    /* Statement: each word fills from light grey to ink as the line scrolls
-       through the middle of the screen (codemagic.global's heading reveal).
-       --i / --n place each word along the range so it reads left to right. */
+    /* Statement: each word fills from light grey to ink as the section scrolls
+       through the screen (codemagic.global's heading reveal), then the old tools
+       are struck through and dim, then the answer fills in. Each word's range
+       (--a → --b) and each strike's (--sa → --sb) is set in Statement.tsx. */
     @keyframes word-fill {
       from { color: var(--color-line-strong); }
       to   { color: var(--color-ink); }
+    }
+    @keyframes word-dim {
+      from { color: var(--color-ink); }
+      to   { color: var(--color-subtle); }
+    }
+    @keyframes strike-draw {
+      from { transform: scaleX(0); }
+      to   { transform: none; }
     }
     .statement {
       view-timeline-name: --statement;
@@ -544,9 +816,18 @@
     .statement-word {
       animation: word-fill linear both;
       animation-timeline: --statement;
-      animation-range:
-        cover calc(18% + (var(--i) / var(--n)) * 36%)
-        cover calc(22% + (var(--i) / var(--n)) * 36%);
+      animation-range: cover calc(var(--a) * 1%) cover calc(var(--b) * 1%);
+    }
+    /* `forwards`, not `both`: before its range the struck word inherits the fill above */
+    .statement-strike {
+      animation: word-dim linear forwards;
+      animation-timeline: --statement;
+      animation-range: cover calc(var(--sa) * 1%) cover calc(var(--sb) * 1%);
+    }
+    .statement-strike::after {
+      animation: strike-draw linear both;
+      animation-timeline: --statement;
+      animation-range: cover calc(var(--sa) * 1%) cover calc(var(--sb) * 1%);
     }
   }
 }
@@ -640,6 +921,22 @@ p {
 .accordion-content > * { overflow: hidden; }
 .accordion-content.open { grid-template-rows: 1fr; }
 
+/* FAQ answer text: settles in after the panel has mostly opened; leaves at once on close */
+.faq-answer {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--dur-fast) var(--ease-exit),
+    transform var(--dur-fast) var(--ease-exit);
+}
+.accordion-content.open .faq-answer {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-base) var(--ease-standard) 200ms,
+    transform var(--dur-slow) var(--ease-standard) 200ms;
+}
+
 /* ═══ Reduced motion ═════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -649,16 +946,17 @@ p {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
   .reveal { opacity: 1; transform: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   LEGACY — used only by pages not yet rebuilt. Each block is deleted in
-   Phase 3 as the last page using it is rebuilt. Do not use in new code.
+   LEGACY — used only by pages not yet rebuilt (Contact, FindYourFitForm,
+   ProductVisual, ServiceVisual, FeatureBlock). Each block is deleted as the
+   last page using it is rebuilt. Do not use in new code.
    ═══════════════════════════════════════════════════════════════════════ */
 .gradient-brand { background: var(--gradient-brand); }
-.gradient-brand-sky { background: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%); }
 .gradient-text {
   background: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%);
   -webkit-background-clip: text;
@@ -672,14 +970,6 @@ p {
   66%      { border-radius: 50% 60% 40% 50% / 40% 30% 60% 50%; }
 }
 .blob   { animation: blob-morph 11s ease-in-out infinite; }
-.blob-2 { animation: blob-morph 15s ease-in-out infinite reverse; }
-
-@keyframes float-slow   { 0%,100% { transform: translateY(0px);  } 50% { transform: translateY(-16px); } }
-@keyframes float-card-1 { 0%,100% { transform: translateY(0px) translateX(0);  } 50% { transform: translateY(-8px) translateX(4px);  } }
-@keyframes float-card-2 { 0%,100% { transform: translateY(0px) translateX(0);  } 50% { transform: translateY(-11px) translateX(-4px); } }
-.float-slow   { animation: float-slow 7s ease-in-out infinite; }
-.float-card-1 { animation: float-card-1 5s ease-in-out infinite; }
-.float-card-2 { animation: float-card-2 8s ease-in-out infinite; }
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(24px); }
@@ -701,9 +991,3 @@ p {
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
 .reveal-delay-4 { transition-delay: 0.32s; }
-
-.timeline-line {
-  height: 2px;
-  background: linear-gradient(90deg, #1d4ed8, #38bdf8);
-  transition: width 1.4s ease;
-}

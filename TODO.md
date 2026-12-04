@@ -69,3 +69,6 @@ Everything below is on the site today but **unverified**. For each item, tick it
 - [ ] Delete `public/ned desing.png`, `public/new desing.png`, `public/{file,globe,next,vercel,window}.svg`
 - [ ] Keep `package-lock.json` or `yarn.lock` (not both). Add `tsconfig.tsbuildinfo` to `.gitignore`
 - [ ] Remove the `three`, `@react-three/fiber` and `@react-three/drei` dependencies once the 3D hero is replaced
+
+## Home page product screens (mock-ups)
+- [ ] `public/screens/home-erp.png`, `home-pos.png`, `home-doctor.png` are **designed mock-ups with sample data**, not real screenshots (source: `scripts/mock-screens/*.html`, rebuild with `bash scripts/build-mock-screens.sh`). Replace each with a real screenshot of the same name: desktop shots at 1280×736 proportions (≈1.74:1), the phone shot at 9:19.5.

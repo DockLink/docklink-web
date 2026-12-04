@@ -87,8 +87,9 @@ const colorGroups: { name: string; note: string; colors: { token: string; hex: s
 
 const typeScale = [
   { token: "text-6xl", px: "76 / 76", use: "Home hero (desktop)" },
-  { token: "text-5xl", px: "60 / 62", use: "Page headlines (desktop)" },
-  { token: "text-4xl", px: "44 / 48", use: "Hero at phone width, section titles (desktop)" },
+  { token: "text-[4.25rem]", px: "68 / 72", use: "Page headlines (desktop), Heading size 1" },
+  { token: "text-5xl", px: "60 / 62", use: "Section titles (desktop), page headlines (tablet)" },
+  { token: "text-4xl", px: "44 / 48", use: "Hero at phone width, section titles (tablet)" },
   { token: "text-3xl", px: "32 / 38", use: "Section titles (phone)" },
   { token: "text-2xl", px: "24 / 32", use: "Card and sub-section titles" },
   { token: "text-xl", px: "20 / 28", use: "Lead paragraph (desktop)" },
@@ -376,11 +377,12 @@ export default function StyleguidePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["shadow-hairline", "Buttons, inputs", "shadow-hairline"],
             ["shadow-pop", "Menus and popovers", "shadow-pop"],
             ["shadow-shot", "Product screenshots", "shadow-shot"],
+            ["shadow-float", "Featured, lifted elements", "shadow-float"],
           ].map(([t, u, cls]) => (
             <div key={t} className={`rounded-surface bg-white p-6 ${cls}`}>
               <p className="text-sm font-medium text-ink">{t}</p>
@@ -594,8 +596,8 @@ export default function StyleguidePage() {
             Sections
           </Heading>
           <Text variant="small" className="mt-2">
-            Three tones. White is the default; surface separates related bands; navy is for one contrast moment per
-            page at most.
+            Four tones. White is the default; surface separates related bands; dark anchors the middle of a long
+            page; navy is for the closing contrast moment.
           </Text>
         </Section>
         <Section space="compact" tone="surface" className="border-y border-line">
@@ -605,6 +607,22 @@ export default function StyleguidePage() {
           <Text variant="small" className="mt-1">
             Quiet grouping, e.g. FAQs.
           </Text>
+        </Section>
+        <Section space="compact" tone="dark">
+          <Heading level={3} size="2" onNavy>
+            tone=&quot;dark&quot;
+          </Heading>
+          <Text onNavy className="mt-3">
+            The navy middle band: a soft light from above, and the line and surface tokens re-tinted so hairlines and
+            quiet panels inside stay visible.
+          </Text>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-surface border border-line bg-surface p-5 text-sm">border-line on bg-surface</div>
+            <div className="relative overflow-hidden rounded-surface border border-line p-5 text-sm">
+              <div aria-hidden className="bg-grid-ledger absolute inset-0 text-white opacity-[0.08]" />
+              <span className="relative">bg-grid-ledger (the spreadsheet motif)</span>
+            </div>
+          </div>
         </Section>
         <Section space="compact" tone="navy">
           <Heading level={3} size="2" onNavy>

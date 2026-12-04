@@ -16,15 +16,18 @@ const details: Record<
   {
     benefit: string;
     short: string;
-    shot: { label: string; path: string; phone?: boolean };
+    shot: { label: string; src: string; url?: string; phone?: boolean };
   }
 > = {
+  // Screens are designed mock-ups with sample data (scripts/build-mock-screens.sh).
+  // To use a real screenshot, overwrite the PNG with the same name and proportions.
   "/products/erp": {
     benefit: "Accounting, inventory, HR and payroll on one screen, not four spreadsheets.",
     short: "ERP",
     shot: {
       label: "DocLink ERP, inventory screen",
-      path: "public/screens/home-erp.png",
+      src: "/screens/home-erp.png",
+      url: "erp.doclink.lk/inventory",
     },
   },
   "/products/pos": {
@@ -32,7 +35,8 @@ const details: Record<
     short: "POS",
     shot: {
       label: "DocLink POS, checkout screen",
-      path: "public/screens/home-pos.png",
+      src: "/screens/home-pos.png",
+      url: "pos.doclink.lk/register",
     },
   },
   "/products/doctor": {
@@ -40,11 +44,15 @@ const details: Record<
     short: "Doctor App",
     shot: {
       label: "Doctor App, today's appointments",
-      path: "public/screens/home-doctor.png",
+      src: "/screens/home-doctor.png",
       phone: true,
     },
   },
 };
+
+// Rendered widths: phone frame ≤ 300px; desktop shot is 7 of 12 columns on wide screens
+const PHONE_SIZES = "300px";
+const DESKTOP_SIZES = "(min-width: 1024px) 680px, 100vw";
 
 const products = productLinks.map((p) => ({ ...p, ...details[p.href] }));
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -57,15 +65,17 @@ function Shot({
   product,
   priority,
   framed,
+  loading,
 }: {
   product: (typeof products)[number];
   priority?: boolean;
   framed?: boolean;
+  loading?: "eager" | "lazy";
 }) {
   if (product.shot.phone && !framed) {
     return (
       <div className="mx-auto w-full max-w-[240px]">
-        <ProductShot device="phone" label={product.shot.label} expectedPath={product.shot.path} />
+        <ProductShot device="phone" label={product.shot.label} src={product.shot.src} sizes={PHONE_SIZES} />
       </div>
     );
   }
@@ -73,26 +83,48 @@ function Shot({
     return (
       <div className="relative aspect-[16/10] rounded-surface border border-line bg-surface">
         <div className="absolute inset-y-5 left-1/2 aspect-[9/19.5] -translate-x-1/2 sm:inset-y-8">
-          <ProductShot device="phone" label={product.shot.label} expectedPath={product.shot.path} />
+          <ProductShot
+            device="phone"
+            label={product.shot.label}
+            src={product.shot.src}
+            sizes={PHONE_SIZES}
+            loading={loading}
+          />
         </div>
       </div>
     );
   }
   return (
-    <ProductShot label={product.shot.label} expectedPath={product.shot.path} ratio="16 / 10" priority={priority} />
+    <ProductShot
+      label={product.shot.label}
+      src={product.shot.src}
+      browserUrl={product.shot.url}
+      ratio="16 / 10"
+      sizes={DESKTOP_SIZES}
+      priority={priority}
+      loading={loading}
+    />
   );
 }
 
 /**
  * Products as a scroll story (after ramp.com's "Busywork? Sorted." list).
  * Wide screens: the list and screenshot stay pinned while you scroll; each
- * product's line fills as you move through it and the screenshot swaps.
+ * product's line fills as you move through it, the next screenshot wipes up
+ * from the bottom, and the active one drifts a few pixels with the scroll.
  * Phones and reduced motion: a plain stacked list, nothing pinned.
+ *
+ * One rAF-throttled scroll handler writes two CSS variables on the track:
+ *   --pos    0 → products.length, how far through the story (drives the bars)
+ *   --drift  ±12px, a smooth wave through each product (drives the shot's drift)
+ * Wipe styles: globals.css, "Products story".
  */
 export default function Products() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  // The wipe keeps waiting screenshots fully clipped, which browsers treat as off-screen,
+  // so they'd never lazy-load. Load them eagerly once the pinned story is near.
+  const [warm, setWarm] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -102,13 +134,16 @@ export default function Products() {
       frame = 0;
       const rect = track.getBoundingClientRect();
       if (rect.height === 0) return; // pinned layout hidden (phone or reduced motion)
+      if (rect.top < window.innerHeight * 2) setWarm(true);
       const travel = rect.height - window.innerHeight;
       const progress = travel > 0 ? clamp(-rect.top / travel) : 0;
       const position = progress * products.length;
-      barRefs.current.forEach((bar, i) => {
-        if (bar) bar.style.transform = `scaleY(${clamp(position - i)})`;
-      });
-      setActive(Math.min(products.length - 1, Math.floor(position)));
+      const index = Math.min(products.length - 1, Math.floor(position));
+      const local = clamp(position - index); // 0 → 1 through the active product
+      track.style.setProperty("--pos", position.toFixed(4));
+      // A cosine, not a ramp: +12px at every hand-off, −12px mid-product, so the shot never jumps
+      track.style.setProperty("--drift", `${(Math.cos(local * 2 * Math.PI) * 12).toFixed(2)}px`);
+      setActive(index);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -159,80 +194,88 @@ export default function Products() {
         <div className="sticky top-0 flex h-svh flex-col justify-center gap-12">
           {header}
           <div className="grid w-full grid-cols-12 items-center gap-12">
-            <ol className="col-span-5 space-y-2">
-              {products.map((p, i) => {
-                const Icon = p.icon;
-                const isActive = active === i;
-                return (
-                  <li key={p.href} className="relative pl-7">
-                    {/* Progress line: fills as you scroll through this product */}
-                    <span
-                      aria-hidden
-                      className="absolute bottom-2 left-0 top-2 w-0.5 overflow-hidden rounded-full bg-line"
-                    >
+            <div className="col-span-5">
+              {/* Where you are in the sequence; the list itself carries aria-current */}
+              <p aria-hidden className="mb-3 pl-7 text-sm tabular-nums text-subtle">
+                <span className="font-medium text-ink">{active + 1}</span> / {products.length}
+              </p>
+              <ol className="space-y-2">
+                {products.map((p, i) => {
+                  const Icon = p.icon;
+                  const isActive = active === i;
+                  return (
+                    <li key={p.href} className="relative pl-7">
+                      {/* Progress line: fills as you scroll through this product */}
                       <span
-                        ref={(el) => {
-                          barRefs.current[i] = el;
-                        }}
-                        className="block h-full w-full origin-top bg-brand"
-                        // Inline transform (not Tailwind's scale-y-*, which uses the separate `scale` property)
-                        style={{ transform: "scaleY(0)" }}
-                      />
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => jumpTo(i)}
-                      aria-current={isActive ? "true" : undefined}
-                      className="group flex w-full items-center gap-4 rounded-control py-3 text-left"
-                    >
-                      <span
-                        className={cn(
-                          "flex size-11 shrink-0 items-center justify-center rounded-control transition-colors duration-(--dur-base) ease-standard",
-                          isActive ? "bg-brand text-white" : "bg-surface text-subtle group-hover:text-ink group-active:text-ink",
-                        )}
+                        aria-hidden
+                        className="absolute bottom-2 left-0 top-2 w-0.5 overflow-hidden rounded-full bg-line"
                       >
-                        <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+                        <span
+                          className="block h-full w-full origin-top bg-brand"
+                          // Inline transform (not Tailwind's scale-y-*, which uses the separate `scale` property).
+                          // Fills from --pos, written on the track by the scroll handler.
+                          style={{ transform: `scaleY(clamp(0, var(--pos, 0) - ${i}, 1))` }}
+                        />
                       </span>
-                      <h3
-                        className={cn(
-                          "text-2xl font-semibold transition-colors duration-(--dur-base) ease-standard",
-                          isActive ? "text-ink" : "text-subtle group-hover:text-ink group-active:text-ink",
-                        )}
+                      <button
+                        type="button"
+                        onClick={() => jumpTo(i)}
+                        aria-current={isActive ? "true" : undefined}
+                        className="group flex w-full items-center gap-4 rounded-control py-3 text-left"
                       >
-                        {p.name}
-                      </h3>
-                    </button>
-                    <div className={cn("accordion-content", isActive && "open")} inert={!isActive}>
-                      <div>
-                        <p className="max-w-[40ch] pb-1 pl-15 text-base text-muted">{p.benefit}</p>
-                        <Link
-                          href={p.href}
-                          className="mb-3 ml-15 inline-flex h-11 items-center gap-1 text-sm font-medium text-brand transition-colors duration-(--dur-fast) hover:text-brand-hover active:text-brand-hover"
+                        <span
+                          className={cn(
+                            "flex size-11 shrink-0 items-center justify-center rounded-control transition-colors duration-(--dur-base) ease-standard",
+                            isActive ? "bg-brand text-white" : "bg-surface text-subtle group-hover:text-ink group-active:text-ink",
+                          )}
                         >
-                          See the {p.short}
-                          <ChevronRight aria-hidden className="size-4" strokeWidth={1.75} />
-                        </Link>
+                          <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+                        </span>
+                        <h3
+                          className={cn(
+                            "text-2xl font-semibold transition-colors duration-(--dur-base) ease-standard",
+                            isActive ? "text-ink" : "text-subtle group-hover:text-ink group-active:text-ink",
+                          )}
+                        >
+                          {p.name}
+                        </h3>
+                      </button>
+                      <div className={cn("accordion-content", isActive && "open")} inert={!isActive}>
+                        <div>
+                          <p className="max-w-[40ch] pb-1 pl-15 text-base text-muted">{p.benefit}</p>
+                          <Link
+                            href={p.href}
+                            className="mb-3 ml-15 inline-flex h-11 items-center gap-1 text-sm font-medium text-brand transition-colors duration-(--dur-fast) hover:text-brand-hover active:text-brand-hover"
+                          >
+                            See the {p.short}
+                            <ChevronRight aria-hidden className="size-4" strokeWidth={1.75} />
+                          </Link>
+                        </div>
                       </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
 
-            {/* Screenshots crossfade; inactive ones are hidden from assistive tech */}
+            {/* Screenshots wipe in from the bottom; inactive ones are hidden from assistive tech */}
             <div className="relative col-span-7 aspect-[16/10]">
-              {products.map((p, i) => (
-                <div
-                  key={p.href}
-                  aria-hidden={active !== i}
-                  className={cn(
-                    "absolute inset-0 transition-[opacity,transform] duration-(--dur-slow) ease-standard",
-                    active === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0",
-                  )}
-                >
-                  <Shot product={p} framed />
-                </div>
-              ))}
+              {/* Soft brand glow the active screenshot sits on */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-[8%] -bottom-[12%] top-[35%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(29_78_216/0.22),transparent)] blur-2xl"
+              />
+              <div className="absolute inset-0" style={{ transform: "translateY(var(--drift, 0px))" }}>
+                {products.map((p, i) => (
+                  <div
+                    key={p.href}
+                    aria-hidden={active !== i}
+                    className={cn("product-wipe absolute inset-0", active === i ? "is-active" : "pointer-events-none")}
+                  >
+                    <Shot product={p} framed loading={warm ? "eager" : "lazy"} />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
