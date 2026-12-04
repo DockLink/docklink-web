@@ -206,3 +206,27 @@ export const erpFlow = {
     { id: "payroll", title: "Payroll", sub: "At month end, salaries, EPF, ETF and payslips are worked out from the same records.", sortOrder: 4 },
   ],
 };
+
+/* ── Doctor App ───────────────────────────────────────────────────── */
+
+/**
+ * [TBC] Patient-data protection. Every point here is a claim about medical data:
+ * confirm each one before launch, or remove it (see TODO.md).
+ */
+export const doctorDataPoints = [
+  {
+    icon: "lock",
+    title: "Only the people you allow",
+    body: "Each doctor, nurse and receptionist gets a role. Reception books appointments; only clinicians open the record.",
+  },
+  {
+    icon: "encrypt",
+    title: "Encrypted, on the phone and the server",
+    body: "Records are encrypted where they're stored and on the way between your phone and the clinic.",
+  },
+  {
+    icon: "hosting",
+    title: "A lost phone isn't a lost record",
+    body: "Everything is backed up to the server, and a lost phone can be signed out remotely.",
+  },
+];
