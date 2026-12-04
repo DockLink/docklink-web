@@ -581,6 +581,20 @@
   .spotlight.spotlight-band:active { transform: none; }
 }
 
+/* ═══ Product pages ═══════════════════════════════════════════════════
+   Chooser (components/products/ProductChooser.tsx): the newly chosen panel
+   crossfades in and its screenshot rises 8px. Works together: the connector
+   between POS and ERP draws once on reveal (Reveal once block below). */
+@keyframes chooser-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.chooser-panel:not([hidden]) {
+  animation: chooser-in var(--dur-slow) var(--ease-standard) both;
+}
+.together-line-x { transform-origin: left center; }
+.together-line-y { transform-origin: top center; }
+
 /* ═══ Recent work (components/DeliveredWorkCarousel.tsx) ══════════════
    Mouse drag-to-scroll states, and a progress bar driven by the row's own
    sideways scroll. The bar sits outside the row, so timeline-scope lifts the
@@ -646,6 +660,20 @@
     border-color: var(--color-line);
     background-color: transparent;
     color: var(--color-muted);
+  }
+
+  /* Works together: the connector draws from POS to ERP, then the tag appears */
+  [data-reveal] .together-line {
+    transition: transform 900ms var(--ease-standard) 200ms;
+  }
+  [data-reveal="armed"] .together-line-x { transform: scaleX(0); }
+  [data-reveal="armed"] .together-line-y { transform: scaleY(0); }
+  [data-reveal] .together-tag {
+    transition: opacity 400ms var(--ease-standard) 900ms, transform 400ms var(--ease-standard) 900ms;
+  }
+  [data-reveal="armed"] .together-tag {
+    opacity: 0;
+    transform: scale(0.9);
   }
 }
 
