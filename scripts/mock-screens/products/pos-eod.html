@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Mock screen: POS Z-report. Sample data only; replace public/screens/pos-eod.png with a real screenshot when one exists.
+     Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_kit.css"><style>.tchip{height:30px;padding:0 12px;border-radius:8px;background:rgb(255 255 255/.08);display:flex;align-items:center;gap:8px}.gdot{width:7px;height:7px;border-radius:50%;background:#4ade80}.z{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;width:400px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink);display:flex;flex-direction:column;gap:5px}.z .c{text-align:center}.z .r{display:flex;justify-content:space-between}.z hr{border:0;border-top:1px dashed #b6c0d0;margin:6px 0}.z .big{font-size:15px;font-weight:700}</style></head>
+<body class="col">
+<header class="top" style="height:56px;flex-shrink:0;background:var(--navy);color:#b9c6e0;display:flex;align-items:center;gap:18px;padding:0 22px;border:0"><div class="brand" style="padding:0"><div class="logo">D</div>DocLink POS</div>
+<div class="tchip"><span class="gdot"></span>Register 2 · Kandy City Centre</div><div style="margin-left:auto" class="tchip">Shift 08:30 – 18:02</div><div class="avatar">NF</div></header>
+<div class="content">
+  <div class="head"><div><h1>End of day</h1><div class="sub">Z-report generated at shift close · cash counted against expected</div></div><div class="btns"><div class="btn">Export PDF</div><div class="btn p">Post to ERP ledger</div></div></div>
+  <div class="row grow">
+    <div class="z">
+      <div class="c big">Z-REPORT #0287</div><div class="c">Kandy City Centre · Register 2</div><div class="c">14/10/2026 18:02</div><hr>
+      <div class="r"><span>Bills</span><span>146</span></div><div class="r"><span>Items sold</span><span>612</span></div><div class="r"><span>Gross sales</span><span>228,940.00</span></div><div class="r"><span>Discounts</span><span>-4,210.50</span></div><div class="r"><span>Returns</span><span>-1,150.00</span></div><hr>
+      <div class="r big"><span>NET SALES</span><span>223,579.50</span></div><hr>
+      <div class="r"><span>Cash</span><span>96,420.00</span></div><div class="r"><span>Card</span><span>88,909.50</span></div><div class="r"><span>LankaQR</span><span>38,250.00</span></div><hr>
+      <div class="r"><span>Cash expected</span><span>96,420.00</span></div><div class="r"><span>Cash counted</span><span>96,400.00</span></div><div class="r"><span>Variance</span><span>-20.00</span></div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="kpis k3"><div class="kpi"><div class="l">Net sales</div><div class="v">LKR 223,580</div><div class="d up">▲ 6% vs last Tuesday</div></div><div class="kpi"><div class="l">Cash variance</div><div class="v">LKR −20</div><div class="d">Within tolerance</div></div><div class="kpi"><div class="l">Shift closed in</div><div class="v">2 min</div></div></div>
+      <div class="card"><div class="ch"><h2>Sales by category</h2><span class="muted">Today</span></div>
+        <table><tbody>
+          <tr><td><b>Groceries</b></td><td style="width:50%"><div style="height:8px;border-radius:4px;background:var(--brand);width:92%"></div></td><td class="n">LKR 94,120</td></tr>
+          <tr><td><b>Beverages</b></td><td><div style="height:8px;border-radius:4px;background:var(--brand);width:58%"></div></td><td class="n">LKR 52,300</td></tr>
+          <tr><td><b>Dairy</b></td><td><div style="height:8px;border-radius:4px;background:var(--brand);width:41%"></div></td><td class="n">LKR 38,760</td></tr>
+          <tr><td><b>Bakery</b></td><td><div style="height:8px;border-radius:4px;background:var(--brand);width:24%"></div></td><td class="n">LKR 21,940</td></tr>
+          <tr><td><b>Household</b></td><td><div style="height:8px;border-radius:4px;background:var(--brand);width:18%"></div></td><td class="n">LKR 16,460</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</div>
+</body></html>

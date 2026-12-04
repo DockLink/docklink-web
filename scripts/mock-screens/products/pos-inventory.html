@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Mock screen: POS live stock. Sample data only; replace public/screens/pos-inventory.png with a real screenshot when one exists.
+     Rendered by scripts/build-mock-screens.sh -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_kit.css"><style>.tchip{height:30px;padding:0 12px;border-radius:8px;background:rgb(255 255 255/.08);display:flex;align-items:center;gap:8px}.gdot{width:7px;height:7px;border-radius:50%;background:#4ade80}</style></head>
+<body class="col">
+<header class="top" style="height:56px;flex-shrink:0;background:var(--navy);color:#b9c6e0;display:flex;align-items:center;gap:18px;padding:0 22px;border:0"><div class="brand" style="padding:0"><div class="logo">D</div>DocLink POS</div>
+<div class="tchip"><span class="gdot"></span>Back office · Kandy City Centre</div><div style="margin-left:auto" class="tchip">Sync: live</div><div class="avatar">NF</div></header>
+<div class="content">
+  <div class="head"><div><h1>Live stock</h1><div class="sub">Every sale deducts from stock the moment it's rung up · 3 branches</div></div><div class="btns"><div class="btn">Receive stock</div><div class="btn p">Transfer between branches</div></div></div>
+  <div class="row grow">
+    <div class="card grow" style="flex:1.6">
+      <div class="tabs"><div class="tab on">All items <em>486</em></div><div class="tab">Running low <em>9</em></div><div class="tab">Out of stock <em>2</em></div></div>
+      <table><thead><tr><th>Item</th><th class="n">Kandy</th><th class="n">Colombo 07</th><th class="n">Galle</th><th>Status</th></tr></thead><tbody>
+        <tr><td><b>Chocolate biscuits 200g</b></td><td class="n">61 <span class="dn" style="font-size:11px">−3</span></td><td class="n">88</td><td class="n">40</td><td><span class="pill ok">In stock</span></td></tr>
+        <tr><td><b>Ceylon tea, BOPF 400g</b></td><td class="n">140 <span class="dn" style="font-size:11px">−2</span></td><td class="n">205</td><td class="n">96</td><td><span class="pill ok">In stock</span></td></tr>
+        <tr><td><b>Butter cake loaf</b></td><td class="n">18</td><td class="n">6</td><td class="n">11</td><td><span class="pill warn">Running low</span></td></tr>
+        <tr><td><b>Milk powder 400g</b></td><td class="n">9</td><td class="n">0</td><td class="n">4</td><td><span class="pill bad">Out in Colombo 07</span></td></tr>
+        <tr><td><b>Curd, buffalo 1L</b></td><td class="n">22</td><td class="n">14</td><td class="n">0</td><td><span class="pill bad">Out in Galle</span></td></tr>
+        <tr><td><b>Basmati rice 5kg</b></td><td class="n">39 <span class="dn" style="font-size:11px">−1</span></td><td class="n">52</td><td class="n">30</td><td><span class="pill ok">In stock</span></td></tr>
+        <tr><td><b>King coconut water 330ml</b></td><td class="n">95 <span class="dn" style="font-size:11px">−1</span></td><td class="n">120</td><td class="n">64</td><td><span class="pill ok">In stock</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card grow">
+      <div class="ch"><h2>Just sold</h2><span class="pill ok">Live</span></div>
+      <table><tbody>
+        <tr><td><b>Register 2</b> · Kandy<div class="muted">3 × Chocolate biscuits, 2 × Ceylon tea…</div></td><td class="n muted">now</td></tr>
+        <tr><td><b>Register 1</b> · Colombo 07<div class="muted">1 × Milk powder 400g · last one</div></td><td class="n muted">1 min</td></tr>
+        <tr><td><b>Register 1</b> · Galle<div class="muted">2 × Eggs, 1 × Dhal 1kg</div></td><td class="n muted">2 min</td></tr>
+        <tr><td><b>Register 3</b> · Kandy<div class="muted">4 × Soap bar, herbal</div></td><td class="n muted">4 min</td></tr>
+        <tr><td><b>Register 2</b> · Colombo 07<div class="muted">1 × Basmati rice 5kg</div></td><td class="n muted">6 min</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+</body></html>

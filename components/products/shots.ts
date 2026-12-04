@@ -1,39 +1,90 @@
 import { CASE_STUDY_VISUAL_KEY_LABELS, SERVICE_VISUAL_KEY_LABELS, VISUAL_KEY_LABELS } from "@/lib/cms/visuals";
 
-export type ShotSpec = { label: string; path: string; phone?: boolean };
+export type ShotSpec = {
+  label: string;
+  /** Where the file goes, shown on the placeholder until it exists */
+  path: string;
+  /** Public URL, set only once the file exists */
+  src?: string;
+  /** Address shown in the browser frame around a desktop shot */
+  url?: string;
+  phone?: boolean;
+};
 
 const labels: Record<string, string> = { ...VISUAL_KEY_LABELS, ...SERVICE_VISUAL_KEY_LABELS };
+
+/**
+ * Screens that exist in public/screens. Kept as a list rather than checked on disk because
+ * client components import this file too. Add a name here when you add its PNG.
+ * Today these are designed mock-ups with sample data (scripts/build-mock-screens.sh);
+ * overwrite a PNG with a real screenshot of the same name and proportions to swap it.
+ */
+const AVAILABLE = new Set([
+  "erp-hero",
+  "erp-crm-pipeline",
+  "erp-crm-followups",
+  "erp-invoice",
+  "erp-accounting",
+  "erp-inventory",
+  "erp-payroll",
+  "pos-hero",
+  "pos-sales",
+  "pos-inventory",
+  "pos-branches",
+  "pos-eod",
+  "doctor-hero",
+  "doctor-records",
+  "doctor-appointments",
+  "doctor-prescriptions",
+  "doctor-ward",
+]);
+
+/** Address in the browser frame for each desktop mock screen */
+const urls: Record<string, string> = {
+  "erp-hero": "erp.doclink.lk/dashboard",
+  "erp-crm-pipeline": "erp.doclink.lk/crm/pipeline",
+  "erp-crm-followups": "erp.doclink.lk/crm/contacts",
+  "erp-invoice": "erp.doclink.lk/invoices",
+  "erp-accounting": "erp.doclink.lk/accounting/trial-balance",
+  "erp-inventory": "erp.doclink.lk/inventory/levels",
+  "erp-payroll": "erp.doclink.lk/payroll",
+  "pos-hero": "pos.doclink.lk/register",
+  "pos-sales": "pos.doclink.lk/register",
+  "pos-inventory": "pos.doclink.lk/stock",
+  "pos-branches": "pos.doclink.lk/branches",
+  "pos-eod": "pos.doclink.lk/end-of-day",
+};
 
 // Visual keys that are a single phone screen
 const phoneKeys = (key: string) => key.startsWith("doctor-") || key === "mobile-ui" || key === "mobile-offline";
 
+function spec(name: string, label: string, phone: boolean): ShotSpec {
+  const has = AVAILABLE.has(name);
+  return {
+    label,
+    path: `public/screens/${name}.png`,
+    src: has ? `/screens/${name}.png` : undefined,
+    url: has && !phone ? urls[name] : undefined,
+    phone,
+  };
+}
+
 /**
- * Screenshot slot for a CMS visual key (products and services). The page shows a
- * labelled placeholder naming this file until the real screenshot is supplied (see TODO.md).
+ * Screenshot slot for a CMS visual key (products and services). Shows the screen when it
+ * exists, otherwise a labelled placeholder naming the file it needs (see TODO.md).
  */
 export function shotForVisual(key: string): ShotSpec {
   const label = labels[key];
-  return {
-    label: label ? `${label.replace(" — ", ": ")} screen` : "Product screen",
-    path: `public/screens/${key || "product"}.png`,
-    phone: phoneKeys(key),
-  };
+  return spec(key || "product", label ? `${label.replace(" — ", ": ")} screen` : "Product screen", phoneKeys(key));
 }
 
 /** Main screenshot for a product or service hero, and its row on the overview page */
 export function heroShotFor(slug: string, name: string): ShotSpec {
-  return {
-    label: `${name}, main screen`,
-    path: `public/screens/${slug}-hero.png`,
-    phone: slug === "doctor" || slug === "mobile",
-  };
+  return spec(`${slug}-hero`, `${name}, main screen`, slug === "doctor" || slug === "mobile");
 }
 
 /** Screenshot of the system built for a case-study client, one per case study */
 export function caseShotFor(slug: string, client: string): ShotSpec {
   const label = (CASE_STUDY_VISUAL_KEY_LABELS as Record<string, string>)[slug];
-  return {
-    label: label ? `${label.replace(" — ", ": ")} screen` : `${client}, main screen`,
-    path: `public/screens/case-${slug}.png`,
-  };
+  return spec(`case-${slug}`, label ? `${label.replace(" — ", ": ")} screen` : `${client}, main screen`, false);
 }

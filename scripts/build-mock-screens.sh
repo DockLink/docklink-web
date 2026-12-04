@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Renders the home page's mock product screens to PNG with headless Chrome.
+# Renders the mock product screens to PNG with headless Chrome.
 #
+# Home page:
 #   scripts/mock-screens/erp.html     → public/screens/home-erp.png     (1280x736 @2x)
 #   scripts/mock-screens/pos.html     → public/screens/home-pos.png     (1280x736 @2x)
 #   scripts/mock-screens/doctor.html  → public/screens/home-doctor.png  (390x845 @3x)
 #
+# Product pages (one per CMS visual key, plus each product's hero):
+#   scripts/mock-screens/products/<name>.html → public/screens/<name>.png
+#   doctor-* are phone screens (390x845 @3x); the rest are desktop (1280x736 @2x).
+#
 # These are designed stand-ins with sample data, not real product screenshots.
 # Replace each PNG with a real screenshot (same name, same proportions) when one exists.
 #
-# Usage: bash scripts/build-mock-screens.sh
+# Usage: bash scripts/build-mock-screens.sh [name ...]   (no names: render everything)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -21,16 +26,33 @@ fi
 out=public/screens
 mkdir -p "$out"
 
-render() { # name width height scale
-  local name=$1 w=$2 h=$3 scale=$4
+render() { # source.html output.png width height scale
+  local src=$1 png=$2 w=$3 h=$4 scale=$5
   "$chrome" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
-    --force-device-scale-factor="$scale" --window-size="$w,$h" \
-    --screenshot="$PWD/$out/home-$name.png" \
-    "file://$PWD/scripts/mock-screens/$name.html" >/dev/null 2>&1
-  echo "  $out/home-$name.png"
+    --allow-file-access-from-files --force-device-scale-factor="$scale" --window-size="$w,$h" \
+    --screenshot="$PWD/$png" "file://$PWD/$src" >/dev/null 2>&1
+  echo "  $png"
 }
 
+wanted() { # no names given, or this name is one of them
+  [[ ${#names[@]} -eq 0 ]] && return 0
+  local n
+  for n in "${names[@]}"; do [[ $n == "$1" ]] && return 0; done
+  return 1
+}
+
+names=("$@")
 echo "Rendering mock screens:"
-render erp 1280 736 2
-render pos 1280 736 2
-render doctor 390 845 3
+
+for name in erp pos doctor; do
+  wanted "home-$name" || continue
+  if [[ $name == doctor ]]; then size=(390 845 3); else size=(1280 736 2); fi
+  render "scripts/mock-screens/$name.html" "$out/home-$name.png" "${size[@]}"
+done
+
+for src in scripts/mock-screens/products/*.html; do
+  name=$(basename "$src" .html)
+  wanted "$name" || continue
+  if [[ $name == doctor-* ]]; then size=(390 845 3); else size=(1280 736 2); fi
+  render "$src" "$out/$name.png" "${size[@]}"
+done
