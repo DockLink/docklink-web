@@ -9,6 +9,8 @@ export type ShotSpec = {
   /** Address shown in the browser frame around a desktop shot */
   url?: string;
   phone?: boolean;
+  /** A designed example of client work for a fictional business: shown with an "Example" tag */
+  example?: boolean;
 };
 
 const labels: Record<string, string> = { ...VISUAL_KEY_LABELS, ...SERVICE_VISUAL_KEY_LABELS };
@@ -37,6 +39,23 @@ const AVAILABLE = new Set([
   "doctor-appointments",
   "doctor-prescriptions",
   "doctor-ward",
+  // Service pages: examples of client work for fictional businesses (tagged "Example" on the site)
+  "software-hero",
+  "software-workflow",
+  "software-rbac",
+  "software-integrations",
+  "software-support",
+  "software-security",
+  "web-hero",
+  "web-seo",
+  "web-cwv",
+  "web-conversion",
+  "web-responsive",
+  "mobile-hero",
+  "mobile-ui",
+  "mobile-offline",
+  "mobile-cross-platform",
+  "mobile-app-stores",
 ]);
 
 /** Address in the browser frame for each desktop mock screen */
@@ -53,19 +72,38 @@ const urls: Record<string, string> = {
   "pos-inventory": "pos.doclink.lk/stock",
   "pos-branches": "pos.doclink.lk/branches",
   "pos-eod": "pos.doclink.lk/end-of-day",
+  // Example client work: .example addresses, so none can be a real site
+  "software-hero": "ops.ceylonfreight.example",
+  "software-workflow": "ops.ceylonfreight.example/workflows",
+  "software-rbac": "ops.ceylonfreight.example/roles",
+  "software-integrations": "ops.ceylonfreight.example/integrations",
+  "software-support": "ops.ceylonfreight.example/releases",
+  "software-security": "ops.ceylonfreight.example/audit-log",
+  "web-hero": "lakeviewdental.example",
+  "web-seo": "search.example",
+  "web-cwv": "lakeviewdental.example/speed-report",
+  "web-conversion": "lakeviewdental.example/analytics",
+  "mobile-app-stores": "coolair.example/releases",
+  // web-responsive and mobile-cross-platform are device line-ups, not browser screens: no frame
 };
 
+// Service screens show example client work, not DocLink's own products
+const isExample = (name: string) => /^(software|web|mobile)-/.test(name);
+
 // Visual keys that are a single phone screen
-const phoneKeys = (key: string) => key.startsWith("doctor-") || key === "mobile-ui" || key === "mobile-offline";
+const phoneKeys = (key: string) =>
+  key.startsWith("doctor-") || key === "mobile-hero" || key === "mobile-ui" || key === "mobile-offline";
 
 function spec(name: string, label: string, phone: boolean): ShotSpec {
   const has = AVAILABLE.has(name);
+  const example = isExample(name);
   return {
-    label,
+    label: example ? `${label} (example)` : label,
     path: `public/screens/${name}.png`,
     src: has ? `/screens/${name}.png` : undefined,
     url: has && !phone ? urls[name] : undefined,
     phone,
+    example: has && example,
   };
 }
 

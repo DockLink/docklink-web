@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Mock screen, web service: a speed report for the example clinic site. Sample values only, not a real measurement. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../products/_kit.css"><style>
+body{flex-direction:column}
+.wrap{padding:28px 40px;display:flex;flex-direction:column;gap:20px;flex:1}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;gap:18px;align-items:center}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),#e8efe9 0);flex-shrink:0}
+.ring span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--ink)}
+.g b{color:var(--ink);font-size:15px;display:block}.g small{color:var(--muted)}
+.tbar{display:flex;gap:4px;margin-top:10px}.tbar i{height:6px;border-radius:3px;display:block}
+</style></head><body class="col">
+<div class="top"><div class="crumb">Speed report / <b>lakeviewdental.example</b></div><div class="chipbtn" style="margin-left:auto">Phone, 4G</div><div class="chipbtn">Desktop</div></div>
+<div class="wrap">
+  <div class="head"><div><h1>Fast on the phones your patients use</h1><div class="sub">Sample report for the example site, tested on a mid-range Android phone over 4G</div></div><span class="pill ok">All three in the good range</span></div>
+  <div class="gauges">
+    <div class="g"><div class="ring" style="--p:86"><span>1.6 s</span></div><div><b>Main content shows</b><small>Largest contentful paint. Good is under 2.5 s.</small><div class="tbar"><i style="width:90px;background:var(--ok)"></i><i style="width:40px;background:#f59e0b"></i><i style="width:30px;background:#ef4444"></i></div></div></div>
+    <div class="g"><div class="ring" style="--p:92"><span>90 ms</span></div><div><b>Reacts to a tap</b><small>Interaction to next paint. Good is under 200 ms.</small><div class="tbar"><i style="width:90px;background:var(--ok)"></i><i style="width:40px;background:#f59e0b"></i><i style="width:30px;background:#ef4444"></i></div></div></div>
+    <div class="g"><div class="ring" style="--p:97"><span>0.02</span></div><div><b>Nothing jumps around</b><small>Cumulative layout shift. Good is under 0.1.</small><div class="tbar"><i style="width:90px;background:var(--ok)"></i><i style="width:40px;background:#f59e0b"></i><i style="width:30px;background:#ef4444"></i></div></div></div>
+  </div>
+  <div class="row grow">
+    <div class="card grow" style="flex:1.4"><div class="ch"><h2>What makes it fast</h2></div>
+      <table><tbody>
+        <tr><td><b>Images</b></td><td>Resized for each screen, modern formats, loaded as you scroll</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>Code</b></td><td>Only the code each page needs is sent</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>Fonts</b></td><td>System fonts, nothing to download first</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>Hosting</b></td><td>Served from a cache close to the visitor</td><td class="n"><span class="pill ok">Done</span></td></tr>
+      </tbody></table></div>
+    <div class="card pad grow"><h2>Main content shows, by week</h2><div class="sub">Visitors on phones, in seconds. Lower is faster.</div>
+      <div class="bars"><div><span style="height:58%"></span><small>Wk 1</small></div><div><span style="height:52%"></span><small>Wk 2</small></div><div><span style="height:55%"></span><small>Wk 3</small></div><div><span style="height:50%" class="on"></span><small>Wk 4</small></div></div></div></div>
+  </div>
+</div>
+</body></html>

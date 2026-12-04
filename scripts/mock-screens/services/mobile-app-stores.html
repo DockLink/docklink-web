@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Mock screen, mobile service: release tracker for the EXAMPLE app across both stores. Sample data, no real store branding or ratings. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../products/_kit.css"><style>
+:root{--brand:#c2410c;--brand-soft:#fff1e8}
+.wrap{padding:26px 40px;display:flex;flex-direction:column;gap:18px;flex:1}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.s{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.s .t{display:flex;align-items:center;justify-content:space-between}.s .t b{font-size:16px;color:var(--ink)}
+.steps{display:flex;margin-top:16px}.steps div{flex:1;position:relative;padding-top:20px;font-size:12px}
+.steps div::before{content:"";position:absolute;top:4px;left:0;right:0;height:3px;background:var(--line)}.steps div.d::before{background:var(--ok)}
+.steps div::after{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--line)}.steps div.d::after{background:var(--ok);border-color:var(--ok)}.steps div.c::after{border-color:var(--brand);background:var(--brand-soft)}
+.steps b{display:block;color:var(--ink);font-size:13px}
+</style></head><body class="col">
+<div class="top"><div class="crumb">CoolAir Jobs / <b>Releases</b></div><div class="chipbtn" style="margin-left:auto">Managed by your developer</div></div>
+<div class="wrap">
+  <div class="head"><div><h1>Version 1.6 on its way to both stores</h1><div class="sub">Built once, submitted twice. We handle the listings, reviews and updates.</div></div><div class="btns"><div class="btn">Release notes</div></div></div>
+  <div class="stores">
+    <div class="s"><div class="t"><b>Apple App Store</b><span class="pill info">In review</span></div>
+      <div class="steps"><div class="d"><b>Built</b>14 Oct</div><div class="d"><b>Tested</b>14 Oct</div><div class="c"><b>In review</b>Since 15 Oct</div><div><b>Live</b>Expected 16 Oct</div></div></div>
+    <div class="s"><div class="t"><b>Google Play</b><span class="pill ok">Live</span></div>
+      <div class="steps"><div class="d"><b>Built</b>14 Oct</div><div class="d"><b>Tested</b>14 Oct</div><div class="d"><b>Reviewed</b>15 Oct</div><div class="d"><b>Live</b>15 Oct</div></div></div>
+  </div>
+  <div class="row grow">
+    <div class="card grow" style="flex:1.4"><div class="ch"><h2>What we look after</h2></div>
+      <table><tbody>
+        <tr><td><b>Developer accounts</b></td><td>Registered in your company's name</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>Store listings</b></td><td>Description, screenshots, privacy details</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>Privacy policy page</b></td><td>Linked from both listings</td><td class="n"><span class="pill ok">Done</span></td></tr>
+        <tr><td><b>OS updates</b></td><td>Tested on new iOS and Android versions</td><td class="n"><span class="pill info">Ongoing</span></td></tr>
+      </tbody></table></div>
+    <div class="card grow"><div class="ch"><h2>Installed on</h2><span class="muted">Staff phones</span></div>
+      <table><tbody>
+        <tr><td>iPhone</td><td class="n"><b>14</b></td></tr>
+        <tr><td>Android</td><td class="n"><b>27</b></td></tr>
+        <tr><td>On the latest version</td><td class="n"><b>36 of 41</b></td></tr>
+      </tbody></table></div>
+  </div>
+</div>
+</body></html>

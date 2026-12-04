@@ -10,6 +10,11 @@
 #   scripts/mock-screens/products/<name>.html → public/screens/<name>.png
 #   doctor-* are phone screens (390x845 @3x); the rest are desktop (1280x736 @2x).
 #
+# Service pages (one per CMS visual key, plus each service's hero):
+#   scripts/mock-screens/services/<name>.html → public/screens/<name>.png
+#   These show EXAMPLE client work for fictional businesses; the site tags them "Example".
+#   mobile-hero(-android), mobile-ui and mobile-offline are phone screens; the rest are desktop.
+#
 # These are designed stand-ins with sample data, not real product screenshots.
 # Replace each PNG with a real screenshot (same name, same proportions) when one exists.
 #
@@ -50,9 +55,12 @@ for name in erp pos doctor; do
   render "scripts/mock-screens/$name.html" "$out/home-$name.png" "${size[@]}"
 done
 
-for src in scripts/mock-screens/products/*.html; do
+for src in scripts/mock-screens/products/*.html scripts/mock-screens/services/*.html; do
   name=$(basename "$src" .html)
   wanted "$name" || continue
-  if [[ $name == doctor-* ]]; then size=(390 845 3); else size=(1280 736 2); fi
+  case $name in
+    doctor-* | mobile-hero | mobile-hero-android | mobile-ui | mobile-offline) size=(390 845 3) ;;
+    *) size=(1280 736 2) ;;
+  esac
   render "$src" "$out/$name.png" "${size[@]}"
 done

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CountUp from "@/components/home/CountUp";
 import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Typography";
@@ -6,7 +7,8 @@ import { Heading } from "@/components/ui/Typography";
 type Case = { id: string; client: string; industry: string; headline: string; stats: { number: string; label: string }[] };
 
 /**
- * Case studies relevant to a service, as spotlight link cards.
+ * Case studies relevant to a service, as spotlight link cards. Figures count
+ * up the first time they scroll into view.
  * [TBC] Figures are unverified (see TODO.md).
  */
 export default function ServiceCaseCards({ title, cases }: { title: string; cases: Case[] }) {
@@ -30,7 +32,7 @@ export default function ServiceCaseCards({ title, cases }: { title: string; case
                     <dt className="mt-2 text-sm text-muted">{s.label}</dt>
                     {/* Stat highlight: a permitted use of the brand gradient */}
                     <dd className="bg-gradient-brand bg-clip-text text-3xl font-semibold text-transparent tabular-nums">
-                      {s.number}
+                      <CountUp value={s.number} />
                     </dd>
                   </div>
                 ))}

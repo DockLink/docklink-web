@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Mock screen, web service: a schematic search results page (no real search engine's branding) with the example clinic ranking first. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1280px;height:736px;overflow:hidden}
+body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#4b5563;background:#fff;-webkit-font-smoothing:antialiased}
+.bar{display:flex;align-items:center;gap:24px;padding:22px 40px;border-bottom:1px solid #eceff3}
+.mark{font-weight:700;font-size:20px;color:#1f2937}.q{flex:0 0 620px;height:46px;border:1px solid #dfe3ea;border-radius:23px;display:flex;align-items:center;padding:0 20px;color:#111827;font-size:16px;box-shadow:0 2px 8px -4px rgb(0 0 0/.15)}
+.tabs{display:flex;gap:24px;padding:12px 0 0 176px;border-bottom:1px solid #eceff3;font-size:13px}.tabs span{padding-bottom:10px}.tabs .on{color:#1f2937;box-shadow:inset 0 -3px #1f7a5c;font-weight:600}
+.res{padding:20px 0 0 176px;width:820px;display:flex;flex-direction:column;gap:26px}
+.r .site{display:flex;align-items:center;gap:10px;font-size:13px}.fav{width:26px;height:26px;border-radius:50%;background:#eef1f4;display:grid;place-items:center;font-size:11px;font-weight:700;color:#6b7280}
+.r .site b{display:block;color:#1f2937;font-weight:500}.r .site small{color:#6b7280}
+.r h3{font-size:20px;color:#1a3fb0;font-weight:500;margin-top:6px}.r p{margin-top:4px;max-width:640px}
+.hl{position:relative;padding:18px 20px;margin-left:-20px;border-radius:16px;background:#f2f8f5;outline:2px solid #1f7a5c}
+.hl .fav{background:#1f7a5c;color:#fff}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-top:12px}.links span{color:#1a3fb0}
+.note{position:absolute;right:-250px;top:16px;width:220px;background:#14302b;color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45}
+.note b{display:block;font-size:13px;margin-bottom:4px}.note ul{margin-left:16px}
+</style></head><body>
+<div class="bar"><div class="mark">Search</div><div class="q">dentist in kandy open evening</div></div>
+<div class="tabs"><span class="on">All</span><span>Maps</span><span>Images</span><span>News</span></div>
+<div class="res">
+  <div class="r hl">
+    <div class="site"><span class="fav">LD</span><div><b>Lakeview Dental</b><small>lakeviewdental.example › kandy</small></div></div>
+    <h3>Lakeview Dental, Kandy: evening appointments until 8 pm</h3>
+    <p>Check-ups, cleaning, braces and implants by Kandy Lake. Book online in under a minute or message us on WhatsApp. Open today until 8 pm.</p>
+    <div class="links"><span>Book a visit</span><span>Treatment prices</span><span>Our dentists</span><span>Find us and parking</span></div>
+    <div class="note"><b>Why it ranks</b><ul><li>Page title says what and where</li><li>Opening hours as structured data</li><li>Loads fast on a phone</li></ul></div>
+  </div>
+  <div class="r"><div class="site"><span class="fav">D</span><div><b>Kandy dental directory</b><small>directory.example › kandy › dentists</small></div></div><h3>Dentists in Kandy: list of clinics and contacts</h3><p>Browse dental surgeons and clinics in the Kandy district. Addresses, phone numbers and opening days.</p></div>
+  <div class="r"><div class="site"><span class="fav">H</span><div><b>Hill City Hospital</b><small>hillcity.example › departments › dental</small></div></div><h3>Dental unit | Hill City Hospital</h3><p>Our dental unit offers general and specialist care. Channelling available weekdays from 9 am.</p></div>
+</div>
+</body></html>

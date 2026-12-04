@@ -23,19 +23,33 @@ function Node({ icon, name, lines }: { icon: string; name: string; lines: string
   );
 }
 
+export type TogetherNode = { icon: string; name: string; lines: string[] };
+
+const POS_NODE: TogetherNode = { icon: "pos", name: "POS at the counter", lines: ["Sales and payments", "Returns and discounts", "Z-report at close"] };
+const ERP_NODE: TogetherNode = { icon: "erp", name: "ERP in the office", lines: ["Sales ledger and VAT", "Stock levels by branch", "Cash and bank"] };
+
 /**
  * The one honest connection between the products: the POS hands each day's
  * takings to the ERP's books. The connector draws once as the band reveals
  * (data-reveal; globals.css, "Works together"); resting state is drawn.
+ * Service pages pass their own two ends, tag and links.
  */
 export default function WorksTogether({
   title = "Your tills and your books, finally talking",
   body = "Run DocLink POS at the counter and DocLink ERP in the office, and each day's sales post straight to the ledger and the stock count. Nobody types the takings in twice.",
   link,
+  links = link ? [link] : [],
+  from = POS_NODE,
+  to = ERP_NODE,
+  tag = "each day",
 }: {
   title?: string;
   body?: string;
   link?: { href: string; label: string };
+  links?: { href: string; label: string }[];
+  from?: TogetherNode;
+  to?: TogetherNode;
+  tag?: string;
 }) {
   return (
     <Section tone="dark" aria-labelledby="together-title">
@@ -47,14 +61,19 @@ export default function WorksTogether({
           <Text variant="lead" onNavy className="mt-4">
             {body}
           </Text>
-          {link && (
-            <Link
-              href={link.href}
-              className="mt-6 inline-flex h-11 items-center gap-1 text-sm font-medium text-white transition-colors duration-(--dur-fast) hover:text-blue-200 active:text-blue-200"
-            >
-              {link.label}
-              <ChevronRight aria-hidden className="size-4" strokeWidth={1.75} />
-            </Link>
+          {links.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-x-6">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="inline-flex h-11 items-center gap-1 text-sm font-medium text-white transition-colors duration-(--dur-fast) hover:text-blue-200 active:text-blue-200"
+                >
+                  {l.label}
+                  <ChevronRight aria-hidden className="size-4" strokeWidth={1.75} />
+                </Link>
+              ))}
+            </div>
           )}
         </div>
 
@@ -62,18 +81,18 @@ export default function WorksTogether({
           data-reveal=""
           className="grid items-center gap-0 sm:grid-cols-[minmax(0,1fr)_7rem_minmax(0,1fr)] lg:col-span-7"
         >
-          <Node icon="pos" name="POS at the counter" lines={["Sales and payments", "Returns and discounts", "Z-report at close"]} />
+          <Node {...from} />
 
           {/* Connector: down on phones, across from sm up. Decorative; the copy says what flows. */}
           <div aria-hidden className="relative flex h-16 items-center justify-center sm:h-auto sm:self-stretch">
             <span className="together-line together-line-y absolute inset-y-0 left-1/2 w-px bg-blue-400 sm:hidden" />
             <span className="together-line together-line-x absolute inset-x-0 top-1/2 hidden h-px bg-blue-400 sm:block" />
             <span className="together-tag relative rounded-full border border-blue-400/60 bg-navy px-2.5 py-1 text-xs font-medium text-blue-200">
-              each day
+              {tag}
             </span>
           </div>
 
-          <Node icon="erp" name="ERP in the office" lines={["Sales ledger and VAT", "Stock levels by branch", "Cash and bank"]} />
+          <Node {...to} />
         </div>
       </div>
     </Section>

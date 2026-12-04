@@ -103,7 +103,7 @@ function ctaFrom(row: {
   return {
     headline: text(row.cta_headline),
     sub: text(row.cta_sub),
-    buttonLabel: text(row.cta_button_label, "Get a Quote"),
+    buttonLabel: text(row.cta_button_label, "Get a quote"),
     href: text(row.cta_href, "/contact"),
   };
 }
@@ -183,7 +183,7 @@ export function mapService(row: ServiceRow): ServiceDocument | null {
     eyebrow: text(row.eyebrow),
     headline: text(row.headline),
     subhead: text(row.subhead),
-    primaryCtaLabel: text(row.primary_cta_label, "Get a Quote"),
+    primaryCtaLabel: text(row.primary_cta_label, "Get a quote"),
     primaryCtaHref: text(row.primary_cta_href, "/contact"),
     processEyebrow: text(row.process_eyebrow),
     processHeadline: text(row.process_headline),

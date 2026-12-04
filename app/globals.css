@@ -981,7 +981,7 @@ p {
 
 /* ═══════════════════════════════════════════════════════════════════════
    LEGACY — used only by pages not yet rebuilt (Contact, FindYourFitForm,
-   ProductVisual, ServiceVisual, FeatureBlock). Each block is deleted as the
+   ProductVisual, FeatureBlock). Each block is deleted as the
    last page using it is rebuilt. Do not use in new code.
    ═══════════════════════════════════════════════════════════════════════ */
 .gradient-brand { background: var(--gradient-brand); }
@@ -1019,3 +1019,222 @@ p {
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
 .reveal-delay-4 { transition-delay: 0.32s; }
+
+/* ═══ Service pages ═══════════════════════════════════════════════════
+   One mechanism, reused: an SVG stroke (pathLength="1") that draws once as
+   its block is revealed (RevealOnce). The fork on /services, the hub spokes
+   on Software and the checklist ticks on Web and Mobile all use it.
+   Resting state (no JS, reduced motion, already on screen): drawn. */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .draw-path {
+    transition: stroke-dashoffset 900ms var(--ease-standard) calc(150ms + var(--i, 0) * 110ms);
+  }
+  [data-reveal="armed"] .draw-path {
+    stroke-dashoffset: 1;
+  }
+  [data-reveal] .draw-fade {
+    transition:
+      opacity 450ms var(--ease-standard) calc(550ms + var(--i, 0) * 110ms),
+      transform 450ms var(--ease-standard) calc(550ms + var(--i, 0) * 110ms);
+  }
+  [data-reveal="armed"] .draw-fade {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Software, "from the way you work": the clean map's connectors draw when
+   its stage becomes active (ProcessToSoftware sets data-on). */
+.pts-map .draw-path {
+  transition: stroke-dashoffset 800ms var(--ease-standard) calc(var(--i, 0) * 140ms);
+}
+.pts-map:not([data-on]) .draw-path {
+  stroke-dashoffset: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pts-map .draw-path { transition: none; }
+}
+
+/* Web, "one site, every screen": a live mini page in a frame that narrows
+   from desktop to phone as the section scrolls past, reflowing with container
+   queries. Only with scroll timelines, motion allowed and a wide screen;
+   otherwise the static device line-up shows instead. */
+.rdemo-live { display: none; }
+.rdemo-page { container-type: inline-size; }
+.rdemo-size::after { content: "Desktop"; }
+@container (max-width: 820px) { .rdemo-size::after { content: "Tablet"; } }
+@container (max-width: 480px) { .rdemo-size::after { content: "Phone"; } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rdemo-live { display: block; }
+    .rdemo-static { display: none; }
+    @keyframes rdemo-narrow {
+      from { width: 100%; }
+      to   { width: 380px; }
+    }
+    .rdemo-track { view-timeline-name: --rdemo; }
+    .rdemo-frame {
+      animation: rdemo-narrow linear both;
+      animation-timeline: --rdemo;
+      animation-range: contain 10% contain 80%;
+    }
+  }
+}
+
+/* /services fork (components/services/ServiceFork.tsx): the stem drops, then
+   the split opens out from the middle to both answers. Resting state: drawn. */
+.fork-stem { transform-origin: top center; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .fork-stem { transition: transform 500ms var(--ease-standard) 150ms; }
+  [data-reveal="armed"] .fork-stem { transform: scaleY(0); }
+}
+
+/* ═══ Service pages, second pass ══════════════════════════════════════
+   Resting state of everything below is the finished layout; motion is
+   layered on top only where allowed (and the global reduced-motion rule
+   finishes every animation instantly). */
+
+/* /services hero fan: the three example screens spread out from a stack on
+   load (inner .fan-card), then drift apart a little as the page scrolls
+   (outer .fan-drift). Position comes from --x / --y / --r; --fx / --fy is
+   where each starts, so all three begin stacked in the middle. */
+.fan-card {
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+}
+@keyframes fan-in {
+  from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 3rem)) rotate(0deg) scale(0.9); }
+  to   { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); }
+}
+.fan-card {
+  animation: fan-in calc(var(--dur-enter) * 1.6) var(--ease-standard) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes fan-drift {
+      to { transform: translate(var(--dx, 0), var(--dy, 0)); }
+    }
+    .fan-drift {
+      animation: fan-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+}
+
+/* /services fork: each half of the split draws out from the middle; hovering
+   or focusing an answer lights its half (and the stem) in full brand. */
+.fork-half { border-color: color-mix(in oklab, var(--color-brand) 45%, transparent); transition: border-color var(--dur-base) var(--ease-standard); }
+.fork-stem { transition: background-color var(--dur-base) var(--ease-standard); }
+.fork:has(.fork-a:hover, .fork-a:focus-within) .fork-half-a {
+  border-color: var(--color-brand);
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.fork:has(.fork-b:hover, .fork-b:focus-within) .fork-half-b {
+  border-color: var(--color-brand);
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .fork-half {
+    transition:
+      clip-path 700ms var(--ease-standard) 550ms,
+      border-color var(--dur-base) var(--ease-standard);
+    clip-path: inset(-2px);
+  }
+  [data-reveal="armed"] .fork-half-a { clip-path: inset(-2px -2px -2px 100%); }
+  [data-reveal="armed"] .fork-half-b { clip-path: inset(-2px 100% -2px -2px); }
+}
+
+/* /services "What we build": desktop screens wipe in from the top as they
+   scroll into view; phones rise up out of their card. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes shot-wipe {
+      from { clip-path: inset(0 0 100% 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+    .shot-wipe {
+      animation: shot-wipe var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 40%;
+    }
+    @keyframes phone-rise {
+      from { transform: translateY(35%); }
+      to   { transform: none; }
+    }
+    .phone-rise {
+      animation: phone-rise var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/* Mobile hero: notification chips pop in around the phone after it settles,
+   then drift outward as the page scrolls. */
+@keyframes chip-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+.chip-pop {
+  animation: chip-pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .chip-drift {
+      animation: fan-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+    }
+  }
+}
+
+/* Mobile "one codebase, two stores": the two phones start tucked behind the
+   code card and slide out to either side as the section scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .xp-stage { view-timeline-name: --xp; }
+    @keyframes xp-out-l {
+      from { transform: translateX(55%) rotate(0deg) scale(0.86); opacity: 0.5; }
+      to   { transform: rotate(-4deg); opacity: 1; }
+    }
+    @keyframes xp-out-r {
+      from { transform: translateX(-55%) rotate(0deg) scale(0.86); opacity: 0.5; }
+      to   { transform: rotate(4deg); opacity: 1; }
+    }
+    @keyframes xp-card {
+      from { transform: scale(0.92); }
+      to   { transform: none; }
+    }
+    .xp-phone-l { animation: xp-out-l var(--ease-standard) both; animation-timeline: --xp; animation-range: entry 30% cover 50%; }
+    .xp-phone-r { animation: xp-out-r var(--ease-standard) both; animation-timeline: --xp; animation-range: entry 30% cover 50%; }
+    .xp-card { animation: xp-card var(--ease-standard) both; animation-timeline: --xp; animation-range: entry 20% cover 40%; }
+  }
+}
+.xp-phone-l { transform: rotate(-4deg); }
+.xp-phone-r { transform: rotate(4deg); }
+
+/* Offline demo: a status badge pops when a job changes state; while jobs
+   sync, dots travel along the line from the phone to the office. */
+@keyframes badge-pop {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: none; }
+}
+.badge-pop { animation: badge-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes uplink {
+  from { transform: translateX(0); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  to   { transform: translateX(var(--uplink-len, 2.5rem)); opacity: 0; }
+}
+.uplink-dot { animation: uplink 700ms linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .uplink-dot { display: none; }
+}

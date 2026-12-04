@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service: integrations in an example custom system. Sample data only; services are generic, not real vendors. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"><style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ig .t{display:flex;align-items:center;gap:10px}.ig .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+.ig b{color:var(--ink);font-size:14px}.ig .m{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+</style></head>
+<body>
+<aside class="side" data-on="Integrations"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Admin / <b>Integrations</b></div><div class="search">Search connections…</div></div>
+  <div class="content">
+    <div class="head"><div><h1>Connected to the tools you already use</h1><div class="sub">6 connections · every sync is logged and retried automatically</div></div><div class="btns"><div class="btn">Sync history</div></div></div>
+    <div class="grid">
+      <div class="ig"><div class="t"><div class="ic" style="background:#1d4ed8">AC</div><div><b>Accounting software</b><div class="muted">Invoices and payments</div></div></div><span class="pill ok">Connected</span><div class="m"><span>Last sync 09:42</span><span>1,204 this month</span></div></div>
+      <div class="ig"><div class="t"><div class="ic" style="background:#7c3aed">PG</div><div><b>Payment gateway</b><div class="muted">Card and QR payments</div></div></div><span class="pill ok">Connected</span><div class="m"><span>Last sync 09:40</span><span>386 this month</span></div></div>
+      <div class="ig"><div class="t"><div class="ic" style="background:#15803d">WA</div><div><b>WhatsApp Business</b><div class="muted">Order and delivery updates</div></div></div><span class="pill ok">Connected</span><div class="m"><span>Last message 09:44</span><span>2,918 this month</span></div></div>
+      <div class="ig"><div class="t"><div class="ic" style="background:#ea580c">GW</div><div><b>Google Workspace</b><div class="muted">Sign-in and calendars</div></div></div><span class="pill ok">Connected</span><div class="m"><span>46 accounts</span><span>Single sign-on</span></div></div>
+      <div class="ig"><div class="t"><div class="ic" style="background:#0f766e">CR</div><div><b>Courier partner</b><div class="muted">Outstation deliveries</div></div></div><span class="pill warn">Retrying</span><div class="m"><span>Their service is slow</span><span>Next try 09:50</span></div></div>
+      <div class="ig"><div class="t"><div class="ic" style="background:#334155">BK</div><div><b>Bank payment file</b><div class="muted">Supplier payments</div></div></div><span class="pill ok">Connected</span><div class="m"><span>Last file 14 Oct</span><span>Approved runs only</span></div></div>
+    </div>
+    <div class="card"><div class="ch"><h2>Latest activity</h2><span class="muted">Today</span></div>
+      <table><tbody>
+        <tr><td class="mono">09:44</td><td>WhatsApp Business</td><td>Delivery update sent to Hill Country Stores</td><td class="n"><span class="pill ok">Sent</span></td></tr>
+        <tr><td class="mono">09:42</td><td>Accounting software</td><td>INV-7731 to INV-7748 posted</td><td class="n"><span class="pill ok">Posted</span></td></tr>
+      </tbody></table></div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

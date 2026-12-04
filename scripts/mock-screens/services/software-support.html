@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service: release notes and support requests in an example custom system. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"><style>
+.rel{padding:16px 18px;border-bottom:1px solid var(--line)}.rel:last-child{border:0}
+.rel .h{display:flex;align-items:center;gap:10px}.rel .h b{color:var(--ink);font-size:15px}
+.rel ul{margin:10px 0 0 18px;display:flex;flex-direction:column;gap:5px}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;margin-right:6px}
+.new{background:var(--brand-soft);color:var(--brand)}.fix{background:var(--warn-soft);color:var(--warn)}.imp{background:#eef2ff;color:#4338ca}
+</style></head>
+<body>
+<aside class="side" data-on="Release notes"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Admin / <b>Release notes</b></div><div class="chipbtn" style="margin-left:auto">Support plan: monthly</div></div>
+  <div class="content">
+    <div class="head"><div><h1>What's changed</h1><div class="sub">Every update since go-live, and what you asked for next</div></div><div class="btns"><div class="btn p">Request a change</div></div></div>
+    <div class="row grow">
+      <div class="card grow" style="flex:1.5">
+        <div class="rel"><div class="h"><b>Version 2.8</b><span class="pill ok">Live 12 Oct</span></div><ul>
+          <li><span class="tag new">New</span>Drivers can take a photo as proof of delivery</li>
+          <li><span class="tag imp">Better</span>Purchase orders can be approved from a phone</li>
+          <li><span class="tag fix">Fix</span>Route totals now include returned crates</li></ul></div>
+        <div class="rel"><div class="h"><b>Version 2.7</b><span class="pill ok">Live 21 Sep</span></div><ul>
+          <li><span class="tag new">New</span>WhatsApp message when an order leaves the warehouse</li>
+          <li><span class="tag imp">Better</span>Stock report groups items by supplier</li></ul></div>
+        <div class="rel"><div class="h"><b>Version 2.6</b><span class="pill ok">Live 30 Aug</span></div><ul>
+          <li><span class="tag new">New</span>Second approval step for orders over LKR 50,000</li>
+          <li><span class="tag fix">Fix</span>Date filter on the deliveries list</li></ul></div>
+      </div>
+      <div class="card grow">
+        <div class="ch"><h2>Your requests</h2><span class="muted">This month</span></div>
+        <table><tbody>
+          <tr><td><b>Split deliveries across two trucks</b><div class="muted">Asked by Ruwan, 8 Oct</div></td><td class="n"><span class="pill info">In build</span></td></tr>
+          <tr><td><b>Monthly fuel report by route</b><div class="muted">Asked by Dilani, 5 Oct</div></td><td class="n"><span class="pill warn">Scoping</span></td></tr>
+          <tr><td><b>Photo proof of delivery</b><div class="muted">Asked by Kasun, 22 Sep</div></td><td class="n"><span class="pill ok">Shipped</span></td></tr>
+          <tr><td><b>Approve POs from phone</b><div class="muted">Asked by Ruwan, 15 Sep</div></td><td class="n"><span class="pill ok">Shipped</span></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

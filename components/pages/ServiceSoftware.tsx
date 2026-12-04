@@ -1,35 +1,84 @@
+import ClosingCTA from "@/components/home/ClosingCTA";
+import FAQ from "@/components/home/FAQ";
+import Statement, { strikeWords } from "@/components/home/Statement";
+import FeatureRows from "@/components/products/FeatureRows";
+import ProductHero from "@/components/products/ProductHero";
+import { heroShotFor, shotForVisual } from "@/components/products/shots";
+import IntegrationHub from "@/components/services/IntegrationHub";
+import ProcessTimeline from "@/components/services/ProcessTimeline";
+import ProcessToSoftware from "@/components/services/ProcessToSoftware";
 import ServiceCaseCards from "@/components/services/ServiceCaseCards";
-import ServicePage from "@/components/services/ServicePage";
+import { Section } from "@/components/ui/Section";
+import { Heading, Text } from "@/components/ui/Typography";
+import { integrations, processToSoftware, quoteCta, serviceCases, serviceExtras, softwareStatement } from "@/data/servicePages";
 import type { ServiceDocument } from "@/lib/cms/types";
 
-// [TBC] Case-study figures are unverified (see TODO.md)
-const cases = [
-  {
-    id: "grid",
-    client: "GRID",
-    industry: "Technology",
-    headline: "How GRID replaced 6 internal tools with one custom platform",
-    stats: [
-      { number: "6", label: "legacy tools replaced" },
-      { number: "4 mo", label: "full delivery timeline" },
-    ],
-  },
-  {
-    id: "a-design",
-    client: "A-Design",
-    industry: "Interior design",
-    headline: "How A-Design tracks every project, invoice and client in one place",
-    stats: [
-      { number: "100%", label: "projects tracked digitally" },
-      { number: "LKR 0", label: "invoices lost since launch" },
-    ],
-  },
-];
-
+/**
+ * Software development (the flagship): the problem struck through, then one
+ * purchase order taken from a sketch to a map to a screen (the page's
+ * signature), what every system includes, what it connects to, how the
+ * project runs, proof and the close.
+ */
 export default function ServiceSoftware({ data }: { data: ServiceDocument }) {
+  const extras = serviceExtras.software;
+  const workflowShot = shotForVisual("software-workflow");
+  const integrationFeature = data.features.find((f) => f.visualKey === "software-integrations");
+  const rows = data.features.filter((f) => f.visualKey !== "software-workflow" && f.visualKey !== "software-integrations");
+
   return (
-    <ServicePage data={data}>
-      <ServiceCaseCards title="What we've built for clients like you" cases={cases} />
-    </ServicePage>
+    <>
+      <ProductHero
+        tone="navy"
+        icon={data.icon}
+        name={data.name}
+        headline={data.headline}
+        subhead={data.subhead}
+        ctaLabel={quoteCta.label}
+        ctaHref={data.primaryCtaHref || quoteCta.href}
+        shot={heroShotFor(data.slug, data.name)}
+        parent={{ label: "Services", href: "/services" }}
+        secondary={{ label: "All services", href: "/services" }}
+        badge={data.flagship ? "Flagship" : undefined}
+        facts={extras.facts}
+      />
+
+      <Statement problem={strikeWords(softwareStatement.problem)} answer={softwareStatement.answer} label="Why custom software" />
+
+      <Section tone="surface" aria-labelledby="pts-title">
+        <div className="scroll-rise grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <Heading level={2} id="pts-title" className="max-w-[20ch] lg:col-span-7">
+            {processToSoftware.headline}
+          </Heading>
+          <Text className="text-muted lg:col-span-5">{processToSoftware.sub}</Text>
+        </div>
+        <div className="mt-10 sm:mt-14 lg:mt-6">
+          <ProcessToSoftware
+            stages={processToSoftware.stages}
+            nodes={processToSoftware.nodes}
+            mess={processToSoftware.mess}
+            shot={workflowShot}
+          />
+        </div>
+      </Section>
+
+      {/* The workflow feature is the signature above; integrations get the hub below */}
+      {rows.length > 0 && <FeatureRows title="What every system comes with" features={rows} />}
+
+      <IntegrationHub
+        headline={integrationFeature?.title || integrations.headline}
+        sub={integrationFeature?.body || integrations.sub}
+        hub={integrations.hub}
+        spokes={integrations.spokes}
+        link={{ href: "/products/erp", label: "Or connect it to DocLink ERP" }}
+      />
+
+      <ProcessTimeline eyebrow={data.processEyebrow} headline={data.processHeadline} sub={data.processSub} steps={data.processSteps} />
+
+      <ServiceCaseCards title="What we've built for clients like you" cases={serviceCases} />
+
+      <FAQ items={extras.faq} title="Questions about custom software" intro="Something else on your mind? Ask us on a call." cta={quoteCta} />
+
+      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={{ label: quoteCta.label, href: data.cta.href || quoteCta.href }} />
+    </>
   );
 }

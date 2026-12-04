@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
 import { cn } from "@/components/ui/cn";
@@ -23,12 +23,15 @@ export default function ProcessTimeline({
   sub,
   steps,
   tone = "surface",
+  children,
 }: {
   eyebrow: string;
   headline: string;
   sub: string;
   steps: ServiceProcessStep[];
   tone?: "surface" | "white";
+  /** Anything that belongs with the steps, shown under them (e.g. what the proposal puts in writing) */
+  children?: ReactNode;
 }) {
   if (!steps.length) return null;
   const n = steps.length;
@@ -69,6 +72,7 @@ export default function ProcessTimeline({
           </li>
         ))}
       </ol>
+      {children}
     </Section>
   );
 }

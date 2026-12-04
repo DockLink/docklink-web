@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Mock screen, software service: roles and permissions in an example custom system. Sample data only. -->
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_ops.css"><style>
+.ck{display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:6px;font-size:12px;font-weight:600;padding:0 6px}
+.ck.y{background:var(--brand);color:#fff}.ck.n{color:#94a3b8;background:var(--surface)}.ck.v{background:var(--brand-soft);color:var(--brand)}
+td.c,th.c{text-align:center}
+.role{display:flex;flex-direction:column;gap:2px}.role small{color:var(--muted);font-weight:400;font-size:11px}
+</style></head>
+<body>
+<aside class="side" data-on="Users and roles"></aside>
+<main class="main">
+  <div class="top"><div class="crumb">Admin / <b>Users and roles</b></div><div class="search">Search people…</div></div>
+  <div class="content">
+    <div class="head"><div><h1>What each role can see and do</h1><div class="sub">5 roles · 46 people · changes are written to the audit log</div></div><div class="btns"><div class="btn">Add a role</div><div class="btn p">Invite people</div></div></div>
+    <div class="card">
+      <div class="tabs"><div class="tab on">Permissions</div><div class="tab">People <em>46</em></div><div class="tab">Pending invites <em>2</em></div></div>
+      <table><thead><tr><th>Area</th><th class="c"><div class="role">Owner<small>2 people</small></div></th><th class="c"><div class="role">Finance<small>4 people</small></div></th><th class="c"><div class="role">Warehouse<small>18 people</small></div></th><th class="c"><div class="role">Sales<small>14 people</small></div></th><th class="c"><div class="role">Drivers<small>8 people</small></div></th></tr></thead><tbody>
+        <tr><td><b>Purchase orders</b><div class="muted">Raise, approve, cancel</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck v">View</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck n">–</span></td></tr>
+        <tr><td><b>Supplier payments</b><div class="muted">Release bank files</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck n">–</span></td></tr>
+        <tr><td><b>Stock</b><div class="muted">Counts, transfers, write-offs</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck v">View</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck v">View</span></td><td class="c"><span class="ck n">–</span></td></tr>
+        <tr><td><b>Sales orders</b><div class="muted">Create, discount, credit notes</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck v">View</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck n">–</span></td></tr>
+        <tr><td><b>Deliveries</b><div class="muted">Routes, proof of delivery</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck v">View</span></td><td class="c"><span class="ck y">✓</span></td></tr>
+        <tr><td><b>Reports</b><div class="muted">Margins and cost prices</div></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck y">✓</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck n">–</span></td><td class="c"><span class="ck n">–</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</main>
+<script src="_ops-side.js"></script>
+</body></html>

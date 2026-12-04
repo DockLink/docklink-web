@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { Check, ChevronRight } from "lucide-react";
 import ProductIcon from "@/components/icons/ProductIcon";
@@ -32,6 +32,8 @@ type Props = {
    * landing across the navy band's lower edge. white: the service pages.
    */
   tone?: "white" | "navy";
+  /** Navy tone only: decoration placed around the screenshot (positioned against its box) */
+  around?: ReactNode;
 };
 
 function Breadcrumb({ icon, name, parent, badge, onNavy }: Pick<Props, "icon" | "name" | "badge"> & {
@@ -84,6 +86,7 @@ export default function ProductHero({
   badge,
   facts = [],
   tone = "white",
+  around,
 }: Props) {
   if (tone === "white") {
     return (
@@ -169,13 +172,14 @@ export default function ProductHero({
       </Container>
 
       <Container className="pb-section-sm">
-        <div className={cn("mx-auto", shot.phone ? "max-w-[17rem] sm:max-w-[18rem]" : "max-w-[65rem]")}>
+        <div className={cn("relative mx-auto", shot.phone ? "max-w-[17rem] sm:max-w-[18rem]" : "max-w-[65rem]")}>
           {/* Same tilt-up-and-settle as the home stage, then it flattens as you scroll */}
           <div className="hero-shot-tilt">
             <div className="enter-shot" style={delay(440)}>
               <Shot shot={shot} priority sizes={shot.phone ? "288px" : "(min-width: 1100px) 1040px, 100vw"} />
             </div>
           </div>
+          {around}
         </div>
       </Container>
     </section>
