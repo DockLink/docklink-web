@@ -25,6 +25,9 @@ import {
   stackGroups,
 } from "@/data/servicePages";
 import type { CaseStudySummary, ServiceListing, ServiceSlug, ServiceSummary } from "@/lib/cms/types";
+import { withContactContext } from "@/lib/contact";
+
+const pageCta = { label: quoteCta.label, href: withContactContext(quoteCta.href, { from: "/services" }) };
 
 const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
@@ -142,7 +145,7 @@ export default function Services({
             </p>
             <div className="enter mt-8 flex flex-col gap-6" style={delay(260)}>
               <div className="flex flex-wrap gap-3">
-                <Button href={listing.cta.href || quoteCta.href} variant="inverse" size="lg">
+                <Button href={withContactContext(listing.cta.href || quoteCta.href, { from: "/services" })} variant="inverse" size="lg">
                   {quoteCta.label}
                 </Button>
               </div>
@@ -294,13 +297,13 @@ export default function Services({
         items={listingFaq}
         title="Questions before you start"
         intro="Something else on your mind? Ask us on a call."
-        cta={quoteCta}
+        cta={pageCta}
       />
 
       <ClosingCTA
         headline={listing.cta.headline}
         sub={listing.cta.sub}
-        cta={{ label: quoteCta.label, href: listing.cta.href || quoteCta.href }}
+        cta={{ label: quoteCta.label, href: withContactContext(listing.cta.href || quoteCta.href, { from: "/services" }) }}
       />
     </>
   );

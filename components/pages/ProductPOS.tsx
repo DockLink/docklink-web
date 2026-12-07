@@ -8,6 +8,11 @@ import { heroShotFor, shotForVisual } from "@/components/products/shots";
 import { Heading, Text } from "@/components/ui/Typography";
 import { demoCta, productExtras } from "@/data/productPages";
 import type { CaseStudySummary, ProductDocument } from "@/lib/cms/types";
+import { withContactContext } from "@/lib/contact";
+
+// Tells the contact page what the visitor came for (/contact?product=pos)
+const contactCtx = { product: "pos", from: "/products/pos" } as const;
+const pageCta = { label: demoCta.label, href: withContactContext(demoCta.href, contactCtx) };
 
 /**
  * POS: one sale followed from the counter to the day's close (the page's
@@ -40,7 +45,7 @@ export default function ProductPOS({
         headline={data.headline}
         subhead={data.subhead}
         ctaLabel={demoCta.label}
-        ctaHref={data.primaryCtaHref || demoCta.href}
+        ctaHref={withContactContext(data.primaryCtaHref || demoCta.href, contactCtx)}
         shot={heroShotFor(data.slug, data.name)}
         facts={extras.facts}
       />
@@ -70,9 +75,9 @@ export default function ProductPOS({
 
       {relatedCaseStudy ? <CaseStudyCard study={relatedCaseStudy} tone="white" /> : null}
 
-      <FAQ items={extras.faq} title="Questions about the POS" intro="Something else on your mind? Ask us in a demo." cta={demoCta} />
+      <FAQ items={extras.faq} title="Questions about the POS" intro="Something else on your mind? Ask us in a demo." cta={pageCta} />
 
-      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={demoCta} />
+      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={pageCta} />
     </>
   );
 }

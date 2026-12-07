@@ -11,6 +11,7 @@ import ProcessTimeline from "@/components/services/ProcessTimeline";
 import { Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Typography";
 import { builtWithInfo } from "@/lib/cms/caseStudyBuiltWith";
+import { contactHref, type ProductChoice, type ServiceChoice } from "@/lib/contact";
 import type { CaseStudyDocument, CaseStudySummary, CtaFields } from "@/lib/cms/types";
 
 /** "a, b and c" */
@@ -70,7 +71,13 @@ export default function CaseStudyDetail({
   ].filter((g) => g.value);
 
   const closing = info
-    ? { label: info.ctaLabel, href: "/contact" }
+    ? {
+        label: info.ctaLabel,
+        href: contactHref({
+          ...(info.kind === "product" ? { product: cs.builtWith as ProductChoice } : { service: cs.builtWith as ServiceChoice }),
+          from: `/case-studies/${cs.slug}`,
+        }),
+      }
     : { label: cta.buttonLabel, href: cta.href };
 
   return (
