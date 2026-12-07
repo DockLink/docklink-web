@@ -3,11 +3,13 @@
 Everything below is on the site today but **unverified**. For each item, tick it if it's real, or tell me to remove it or replace it with `[TBC]`. Nothing has been deleted yet.
 
 ## Company facts — `data/company.ts`
-- [ ] Founded 2019 (line 9). It also drives "7+ years" on About
-- [ ] **Phone `+94 11 234 5678` (line 12), marked as a placeholder in the code.** Also hard-coded in `components/Footer.tsx:79` and `components/pages/Contact.tsx:15`
-- [ ] Address "42 Bauddhaloka Mawatha, Colombo 07" (lines 15–16). Also in `Footer.tsx:84`, `Contact.tsx:36, 188`, and the maps link `Contact.tsx:37, 193`
-- [ ] Email `hello@doclink.lk` (line 10). Also `Footer.tsx`, `Contact.tsx`
-- [ ] Stats (lines 25–29): 20+ projects, 15+ clients, 5 countries, 99.9% uptime. Shown on Home (`components/home/ProofBand.tsx`, "Built for teams near and far") and About (stats band and "20+ projects later")
+- [ ] Founded 2019 (line 9). It also drives "7+ years" on About and the first point of the About timeline
+- [ ] **Phone `+94 11 234 5678` (line 12), marked as a placeholder in the code.** Shown in the footer and on Contact (hero, error message), all read from `data/company.ts`
+- [ ] Address "42 Bauddhaloka Mawatha, Colombo 07" (lines 15–16), plus the Google Maps and directions links. Shown in the footer and on Contact
+- [ ] Email `hello@doclink.lk` (line 10). Footer and Contact read it from here
+- [ ] **WhatsApp**: add a number to `whatsapp` in `data/company.ts` to show a WhatsApp button on Contact. Empty for now, so it's hidden
+- [ ] **Company milestones** (`milestones` in `data/company.ts`, the About timeline): the year of the first client system and the launches of DocLink ERP, POS and the Doctor App. They show without years until then. The one-line description of each is also mine to confirm
+- [ ] Stats: 15+ clients and 5 countries, shown on Home (`components/home/ProofBand.tsx`). About now shows only the confirmed ones (20+ projects, 7+ years, 99.9% uptime), and the other two can come back once confirmed
 
 ## Clients and results
 - [ ] Client list on Home: Emaar, Street82, GRID, A-Design (`data/clients.ts`, shown in `components/home/ProofBand.tsx`). Do you have permission to name them? Logos available?
@@ -24,13 +26,10 @@ Everything below is on the site today but **unverified**. For each item, tick it
 - [ ] Chathura Wickramasinghe, Managing Director, GRID Corp (`data/caseStudies.tsx:330–332`)
 - [ ] Amara Perera, Principal Designer & Founder, A-Design Studio (`data/caseStudies.tsx:374–376`)
 
-## Team — `components/pages/About.tsx`
-- [ ] Nuwan Samarasinghe, Founder & CEO (line 11)
-- [ ] Priya Thilakaratne, Head of Engineering, "10 years…" (line 18)
-- [ ] Ravindu Jayasekara, Head of Delivery (line 25)
-- [ ] Amali Fernando, Client Success Lead (line 32)
-- [ ] Extra initials "KP" and "MF" were in the old team graphic, which is now replaced by a photo slot (`public/about/team.jpg`). Who are they, and should they be in the team list?
-- [ ] "the same spreadsheet across a hundred businesses" (line 84)
+## Team — `data/team.ts` (shown on About)
+- [x] Only the CEO, Tharindu Dayawansha, is listed (7 Dec 2026). The four previous names were removed
+- [ ] A one or two sentence bio for Tharindu (optional), a square photo (`photo`, under `public/about/`) and a LinkedIn URL (`linkedin`). Initials show until there's a photo
+- [x] "the same spreadsheet across a hundred businesses": removed from About (7 Dec 2026)
 
 ## Product and service claims
 - [ ] POS: "Checkout time avg 8.2 sec", "3.4 items/transaction", "Payment success 99.8%" (`components/pages/ProductPOS.tsx:169`)
@@ -40,11 +39,20 @@ Everything below is on the site today but **unverified**. For each item, tick it
 - [x] Software: release note "dashboard loads 40% faster": gone with the old hand-drawn screens
 - [ ] Home hero promises: "Free 20-minute consultation", "Fixed-price quotes", "Local support in Colombo" (`components/home/Hero.tsx:10`)
 - [ ] FAQ: "POS 6–10 weeks, ERP 4–6 months", "30-day warranty" and retainers, "projects in the UAE, UK, Australia and Southeast Asia" (FAQ answers in `components/home/FAQ.tsx`)
-- [ ] Contact: "Response time < 1 business day", "Mon–Fri, 9am–6pm LKT" (`Contact.tsx:210–212`), "Currently accepting new projects"
+- [ ] Contact "What happens next" (`data/contactPage.ts`): "we reply within one working day", "about 20 minutes, free, no obligation", "a written plan with a fixed price"
+- [ ] Contact hours "Monday to Friday, 9am to 6pm" (`hours` in `data/company.ts`)
+- [ ] Contact FAQ answers (`data/contactPage.ts`): free first call, taking over other teams' systems, working outside Colombo, signing NDAs
+- [ ] About commitments (`data/aboutPage.ts`): "Quoted in rupees" (LKR pricing), "one team, start to finish"
+- [x] "Currently accepting new projects" with the pulsing dot: removed from Contact (7 Dec 2026)
 - [ ] Trust strip: "Local Hosting & Support", "LKR Pricing", "Encrypted Patient Data", "Local Compliance Standards" (`components/TrustStrip.tsx`)
 
+## Contact form delivery
+- [ ] **Is `CONTACT_WEBHOOK_URL` set in production, and where does it go (email, Slack, a CRM)?** Without it every enquiry fails and visitors are shown the email address instead
+- [ ] Confirmation email to the visitor: not built (needs an email service such as Resend). Say if you want it
+- [ ] The rate limit (5 enquiries per 10 minutes per IP) is in memory, so it resets on deploy and is per server instance
+
 ## Links that go nowhere
-- [ ] X, LinkedIn and Facebook URLs: `Footer.tsx:18–20`, `Contact.tsx:43–45` (all `#`)
+- [ ] X, LinkedIn and Facebook URLs (`social` in `data/company.ts`). Empty, so they're hidden everywhere until filled in
 - [ ] Privacy Policy and Terms of Service pages: `Footer.tsx:94–95` (both `#`)
 
 ## Assets needed from you
@@ -59,7 +67,7 @@ Everything below is on the site today but **unverified**. For each item, tick it
 - [ ] Logo as **SVG** (wordmark and icon separately), to replace the 1.3 MB PNG
 - [ ] Client logos (SVG) for any client you have permission to name
 - [ ] Team photos (if the team section stays)
-- [ ] Office or team photo for About, 4:3, at `public/about/team.jpg` (the page shows a labelled placeholder until then)
+- [ ] Office or team photo for About, 16:9, at least 1600×900, at `public/about/team.jpg`. It appears in the team section as soon as the file exists (nothing shows until then)
 - [ ] Open Graph artwork, or approval for me to generate a 1200×630 card from the chosen design
 - [ ] Real phone number, confirmed address, social profile URLs, privacy policy and terms text
 

@@ -8,6 +8,11 @@ import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
 import { demoCta, doctorDataPoints, productExtras } from "@/data/productPages";
 import type { ProductDocument } from "@/lib/cms/types";
+import { withContactContext } from "@/lib/contact";
+
+// Tells the contact page what the visitor came for (/contact?product=doctor)
+const contactCtx = { product: "doctor", from: "/products/doctor" } as const;
+const pageCta = { label: demoCta.label, href: withContactContext(demoCta.href, contactCtx) };
 
 /**
  * Doctor App: a phone held still while the day's work scrolls past it (the
@@ -32,7 +37,7 @@ export default function ProductDoctor({ data }: { data: ProductDocument }) {
         headline={data.headline}
         subhead={data.subhead}
         ctaLabel={demoCta.label}
-        ctaHref={data.primaryCtaHref || demoCta.href}
+        ctaHref={withContactContext(data.primaryCtaHref || demoCta.href, contactCtx)}
         shot={heroShotFor(data.slug, data.name)}
         facts={extras.facts}
       />
@@ -79,9 +84,9 @@ export default function ProductDoctor({ data }: { data: ProductDocument }) {
         </div>
       </Section>
 
-      <FAQ items={extras.faq} title="Questions about the app" intro="Something else on your mind? Ask us in a demo." cta={demoCta} />
+      <FAQ items={extras.faq} title="Questions about the app" intro="Something else on your mind? Ask us in a demo." cta={pageCta} />
 
-      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={demoCta} />
+      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={pageCta} />
     </>
   );
 }

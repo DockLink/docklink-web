@@ -595,6 +595,26 @@
 .together-line-x { transform-origin: left center; }
 .together-line-y { transform-origin: top center; }
 
+/* ═══ Contact (components/contact/NextSteps.tsx) ═══════════════════════
+   "What happens next": the three steps rise in one after another once the
+   form card has settled; on the success screen the first step's tick pops in.
+   Reduced motion: the global rule above shows them at rest. */
+.contact-step {
+  animation: enter-rise var(--dur-enter) var(--ease-standard) both;
+  animation-delay: calc(700ms + var(--i, 0) * 140ms);
+}
+@keyframes contact-tick {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: none; }
+}
+.contact-tick {
+  animation: contact-tick 360ms var(--ease-standard) 300ms both;
+}
+
+/* ═══ About timeline (components/about/Milestones.tsx) ══════════════════
+   Uses the process timeline's scroll fill (.process, .process-fill,
+   .process-node, below); nodes here are small dots rather than numbers. */
+
 /* ═══ Recent work (components/DeliveredWorkCarousel.tsx) ══════════════
    Mouse drag-to-scroll states, and a progress bar driven by the row's own
    sideways scroll. The bar sits outside the row, so timeline-scope lifts the

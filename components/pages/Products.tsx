@@ -11,6 +11,9 @@ import { Container, Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Typography";
 import { compareRows, demoCta, listingFaq, productExtras } from "@/data/productPages";
 import type { ProductListing, ProductSummary } from "@/lib/cms/types";
+import { withContactContext } from "@/lib/contact";
+
+const pageCta = { label: demoCta.label, href: withContactContext(demoCta.href, { from: "/products" }) };
 
 const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 
@@ -92,9 +95,9 @@ export default function Products({ listing, products }: { listing: ProductListin
         rows={compareRows}
       />
 
-      <FAQ items={listingFaq} title="Before you choose" cta={demoCta} intro="Not sure yet? Ask us on a free call." />
+      <FAQ items={listingFaq} title="Before you choose" cta={pageCta} intro="Not sure yet? Ask us on a free call." />
 
-      <ClosingCTA headline={listing.cta.headline} sub={listing.cta.sub} cta={demoCta} />
+      <ClosingCTA headline={listing.cta.headline} sub={listing.cta.sub} cta={pageCta} />
     </>
   );
 }

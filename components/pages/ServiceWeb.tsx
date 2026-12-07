@@ -11,6 +11,11 @@ import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
 import { pageJobs, quoteCta, serviceExtras, webIncluded, webScope } from "@/data/servicePages";
 import type { ServiceDocument } from "@/lib/cms/types";
+import { withContactContext } from "@/lib/contact";
+
+// Tells the contact page what the visitor came for (/contact?service=web)
+const contactCtx = { service: "web", from: "/services/web" } as const;
+const pageCta = { label: quoteCta.label, href: withContactContext(quoteCta.href, contactCtx) };
 
 /**
  * Web development: an example page annotated part by part (the page's
@@ -33,7 +38,7 @@ export default function ServiceWeb({ data }: { data: ServiceDocument }) {
         headline={data.headline}
         subhead={data.subhead}
         ctaLabel={quoteCta.label}
-        ctaHref={data.primaryCtaHref || quoteCta.href}
+        ctaHref={withContactContext(data.primaryCtaHref || quoteCta.href, contactCtx)}
         shot={heroShot}
         parent={{ label: "Services", href: "/services" }}
         secondary={{ label: "All services", href: "/services" }}
@@ -102,9 +107,9 @@ export default function ServiceWeb({ data }: { data: ServiceDocument }) {
         </div>
       </ProcessTimeline>
 
-      <FAQ items={extras.faq} title="Questions about your website" intro="Something else on your mind? Ask us on a call." cta={quoteCta} />
+      <FAQ items={extras.faq} title="Questions about your website" intro="Something else on your mind? Ask us on a call." cta={pageCta} />
 
-      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={{ label: quoteCta.label, href: data.cta.href || quoteCta.href }} />
+      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={{ label: quoteCta.label, href: withContactContext(data.cta.href || quoteCta.href, contactCtx) }} />
     </>
   );
 }
