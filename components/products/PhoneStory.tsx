@@ -42,8 +42,8 @@ export default function PhoneStory({ items }: { items: PhoneStoryItem[] }) {
       >
         <div className="col-start-2 row-span-full row-start-1">
           <div className="sticky top-[max(5.5rem,calc(50svh-19.5rem))] py-4">
-            {/* One frame; the screens crossfade inside it. Decorative: each screen's
-                content is described by the feature text beside it. */}
+            {/* One frame; the screens crossfade inside it. Hidden from screen readers (each screen's
+                content is in the feature text beside it); the alt text is for image search. */}
             <div
               aria-hidden
               className="relative mx-auto aspect-[9/19.5] w-[min(18rem,calc((100svh-7rem)*0.4615))] overflow-hidden rounded-device border-[6px] border-ink bg-surface-2 shadow-shot"
@@ -53,7 +53,7 @@ export default function PhoneStory({ items }: { items: PhoneStoryItem[] }) {
                   <Image
                     key={it.id}
                     src={it.shot.src}
-                    alt=""
+                    alt={it.shot.label}
                     fill
                     sizes="288px"
                     className={cn(

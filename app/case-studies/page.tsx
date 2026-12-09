@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import CaseStudies from "@/components/pages/CaseStudies";
 import { listingFaq } from "@/data/caseStudyPages";
 import { getCaseStudyBySlug, getCaseStudyListing, getPublishedCaseStudySummaries } from "@/lib/cms/caseStudies";
-import { CaseStudyListingJsonLd, caseStudyMetadata } from "@/lib/seo/caseStudies";
+import { CaseStudyListingJsonLd } from "@/lib/seo/caseStudies";
+import { seoMetadata } from "@/lib/seo/shared";
 
 export async function generateMetadata(): Promise<Metadata> {
   const listing = await getCaseStudyListing();
-  return caseStudyMetadata({ title: listing.seoTitle, description: listing.seoDescription, path: "/case-studies" });
+  return seoMetadata({ title: listing.seoTitle, description: listing.seoDescription, path: "/case-studies" });
 }
 
 export default async function Page() {

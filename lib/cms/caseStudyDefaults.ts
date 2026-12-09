@@ -1,10 +1,10 @@
+import { pageSeo } from "@/data/seo";
 import { DEFAULT_CASE_STUDY_GRADIENT } from "./visuals";
 import type { CaseStudyDocument, CaseStudyListing, CaseStudySummary } from "./types";
 
 export const DEFAULT_CASE_STUDY_LISTING: CaseStudyListing = {
-  seoTitle: "Case studies",
-  seoDescription:
-    "How Emaar, Street82, GRID and A-Design moved off spreadsheets and onto DocLink ERP, POS and custom software, and what changed for each of them.",
+  seoTitle: pageSeo.caseStudies.title,
+  seoDescription: pageSeo.caseStudies.description,
   eyebrow: "Case studies",
   headline: "What we built, and what changed",
   subhead:

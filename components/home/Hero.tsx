@@ -7,6 +7,7 @@ import ProductShot from "@/components/ui/ProductShot";
 import { Container } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Typography";
 import { primaryCta } from "@/data/navigation";
+import { MarkPaths } from "@/components/DocLinkMark";
 import ScrollHeroProgress from "./ScrollHeroProgress";
 
 // [TBC] These promises are unverified (see TODO.md). They stay until confirmed or struck.
@@ -23,10 +24,10 @@ const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
   Scroll story (tablet and desktop, motion allowed). The hero pins while
   scrolling drives `--p` (0–1, from ScrollHeroProgress):
 
-    p 0.00        headline on the left, DocLink mark on the right
+    p 0.00        headline on the left, DocLink logo (mark + wordmark) on the right
     p 0.03–0.22   headline, actions and promises lift away
     p 0.05–0.38   the mark glides to the centre of the screen
-    p 0.36–0.60   the DOCLINK wordmark sits under it
+    p 0.36–0.60   a one-line tagline sits under it
     p 0.60–1.00   the camera pushes into the gear and the mark fades
     p 0.78–0.95   the real product shot settles in (only once the file exists)
 
@@ -41,8 +42,22 @@ export default function Hero() {
 
         {/* Decorative: the brand is already named in the nav */}
         <div aria-hidden className="scroll-hero-logo">
-          {/* eslint-disable-next-line @next/next/no-img-element -- scaled far past its size by CSS; next/image adds nothing */}
-          <img src="/hero/doclink-mark.png" alt="" width={1280} height={1160} decoding="async" />
+          {/* Vector, so the camera push into the gear stays sharp. Mark on top, wordmark under it. */}
+          <svg viewBox="0 0 862 1000" className="text-white" focusable="false">
+            <MarkPaths />
+            <text
+              x="431"
+              y="965"
+              textAnchor="middle"
+              fill="currentColor"
+              className="font-display"
+              fontSize="140"
+              fontWeight="600"
+              letterSpacing="18"
+            >
+              DOCLINK
+            </text>
+          </svg>
         </div>
 
         <div className="scroll-hero-copy">
@@ -62,8 +77,7 @@ export default function Hero() {
                 className="enter mt-6 min-w-0 w-full max-w-[52ch] break-words text-lg text-on-navy-muted sm:mt-8 sm:text-xl"
                 style={{ ...delay(300), textWrap: "wrap" }}
               >
-                ERP, POS and custom software for Sri Lankan businesses moving off paper, Excel and WhatsApp, without a
-                six-month rollout.
+                ERP, POS and custom software for Sri Lankan businesses. First working version in 1 to 2 weeks.
               </p>
 
               <div
@@ -72,10 +86,10 @@ export default function Hero() {
               >
                 <div className="flex min-w-0 flex-wrap gap-3">
                   <Button href={primaryCta.href} variant="inverse" size="lg">
-                    {primaryCta.label}
+                    Book a free demo
                   </Button>
                   <Button href="/products" variant="inverseOutline" size="lg">
-                    View products
+                    See what we build
                   </Button>
                 </div>
                 <ul className="flex min-w-0 flex-col gap-2 text-sm text-on-navy-muted sm:flex-row sm:flex-wrap sm:gap-x-5 sm:gap-y-2">
@@ -91,10 +105,9 @@ export default function Hero() {
           </Container>
         </div>
 
-        {/* Sits under the mark once it reaches the centre. Decorative, like the mark. */}
+        {/* Sits under the logo once it reaches the centre. Decorative, like the logo. */}
         <div aria-hidden className="scroll-hero-brand">
-          <p className="font-display text-4xl font-semibold tracking-[0.32em] text-white lg:text-5xl">DOCLINK</p>
-          <p className="mt-3 text-sm tracking-wide text-on-navy-muted lg:text-base">
+          <p className="text-sm tracking-wide text-on-navy-muted lg:text-base">
             One system for orders, stock, invoices and payroll
           </p>
         </div>

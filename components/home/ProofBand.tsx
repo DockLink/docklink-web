@@ -6,7 +6,7 @@ import { featuredClients } from "@/data/clients";
 import { companyStats } from "@/data/company";
 import CountUp from "./CountUp";
 
-// [TBC] Figures are unverified (see TODO.md). They come from data/company.ts only.
+// Figures come from data/company.ts only; unverified ones show without counting up.
 const stats = [companyStats.projects, companyStats.clients, companyStats.countries];
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -54,7 +54,7 @@ export default function ProofBand() {
                 <dt className="sr-only">{s.label}</dt>
                 {/* Stat highlight: one of the three permitted uses of the brand gradient */}
                 <dd className="bg-gradient-brand bg-clip-text text-4xl font-semibold tracking-[-0.035em] text-transparent sm:text-5xl lg:text-6xl">
-                  <CountUp value={s.value} />
+                  {s.verified ? <CountUp value={s.value} /> : s.value}
                 </dd>
                 <dd aria-hidden className="mt-2 text-sm text-muted">
                   {s.label}

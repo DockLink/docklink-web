@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/components/home/FAQ";
+import type { FaqItem } from "@/data/faq";
 
 /**
  * Content for the case-study pages that isn't per-study (per-study text and facts live

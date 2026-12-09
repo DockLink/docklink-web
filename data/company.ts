@@ -1,21 +1,27 @@
 // Single source of truth for company facts shown across the site.
 // Update numbers here — every page reads from this file, so they stay consistent.
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://doclink.lk";
+// The address search engines should index: canonical links, sitemap, robots and schema
+// all use it. www is the live host (doclinkcare.com redirects to it), so this must
+// include www, or every canonical would point at a redirect. Deliberately not read from
+// an environment variable: a stale NEXT_PUBLIC_SITE_URL on Vercel can't break it.
+export const SITE_URL = "https://www.doclinkcare.com";
 
 export const company = {
   name: "DocLink Technologies",
   legalName: "DocLink Technologies (Pvt) Ltd",
   founded: 2019,
-  email: "hello@doclink.lk",
-  // TODO: replace with the real phone number before launch
-  phone: "+94 11 234 5678",
-  phoneHref: "tel:+94112345678",
+  email: "doclink308@gmail.com",
+  phone: "+94 76 567 2814",
+  phoneHref: "tel:+94765672814",
   address: {
     street: "42 Bauddhaloka Mawatha",
     city: "Colombo 07",
     country: "Sri Lanka",
   },
+  // [TBC] Set to true once the street address is confirmed (see TODO.md). Until then the
+  // address stays out of the structured data and there is no LocalBusiness schema.
+  addressConfirmed: false,
   mapsUrl: "https://maps.google.com/?q=Bauddhaloka+Mawatha+Colombo+7",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Bauddhaloka+Mawatha+Colombo+7",
   // [TBC] Office hours and reply time are unverified (see TODO.md)
@@ -52,10 +58,11 @@ export const milestones: { year?: string; title: string; sub: string; href?: str
   { year: "Today", title: "20+ projects delivered", sub: "Products and custom builds, run by the team that made them.", href: "/case-studies" },
 ];
 
+// `verified`: true once Thari confirms the figure (8 Dec 2026: projects, clients, countries). Only verified figures count up.
 export const companyStats = {
-  projects: { value: "20+", label: "Projects delivered" },
-  clients: { value: "15+", label: "Clients" },
-  countries: { value: "5", label: "Countries" },
+  projects: { value: "20+", label: "Projects delivered", verified: true },
+  clients: { value: "10+", label: "Clients", verified: true },
+  countries: { value: "2", label: "Countries", verified: true },
   years: { value: `${new Date().getFullYear() - company.founded}+`, label: "Years building software" },
   uptime: { value: "99.9%", label: "Uptime on hosted platforms" },
 } as const;

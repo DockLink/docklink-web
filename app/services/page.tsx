@@ -3,11 +3,12 @@ import Services from "@/components/pages/Services";
 import { listingFaq } from "@/data/servicePages";
 import { getPublishedServiceCaseStudies } from "@/lib/cms/caseStudies";
 import { getPublishedServiceSummaries, getServiceListing } from "@/lib/cms/services";
-import { ServiceJsonLd, serviceMetadata } from "@/lib/seo/services";
+import { ServiceJsonLd } from "@/lib/seo/services";
+import { seoMetadata } from "@/lib/seo/shared";
 
 export async function generateMetadata(): Promise<Metadata> {
   const listing = await getServiceListing();
-  return serviceMetadata({ title: listing.seoTitle, description: listing.seoDescription, path: "/services" });
+  return seoMetadata({ title: listing.seoTitle, description: listing.seoDescription, path: "/services" });
 }
 
 export default async function Page() {

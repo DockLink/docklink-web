@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Field";
 import { cmsPreviewPath } from "@/lib/cms/preview";
 import type { CaseStudyListing } from "@/lib/cms/types";
+import { seoDescriptionHint, seoTitleHint } from "@/lib/seo/limits";
 
 export default function CaseStudyListingEditor({ initial }: { initial: CaseStudyListing }) {
   const [form, setForm] = useState(initial);
@@ -70,10 +71,11 @@ export default function CaseStudyListingEditor({ initial }: { initial: CaseStudy
 
       <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
         <h2 className="font-display text-lg font-bold text-ink">SEO</h2>
-        <Input id="seoTitle" label="SEO title" value={form.seoTitle} onChange={(e) => patch("seoTitle", e.target.value)} />
+        <Input id="seoTitle" label="SEO title" value={form.seoTitle} hint={seoTitleHint(form.seoTitle)} onChange={(e) => patch("seoTitle", e.target.value)} />
         <Textarea
           id="seoDescription"
           label="SEO description"
+          hint={seoDescriptionHint(form.seoDescription)}
           rows={3}
           value={form.seoDescription}
           onChange={(e) => patch("seoDescription", e.target.value)}

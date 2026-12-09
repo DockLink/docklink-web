@@ -21,6 +21,7 @@ import { Input, Select, Textarea } from "@/components/ui/Field";
 import ProductShot from "@/components/ui/ProductShot";
 import { Container, Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
+import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Styleguide",
@@ -482,7 +483,7 @@ export default function StyleguidePage() {
           <div className="rounded-surface border border-line p-6">
             <p className="mb-4 text-sm font-medium text-ink">With icon, disabled</p>
             <div className="flex flex-wrap items-center gap-3">
-              <Button variant="secondary" iconStart={<Mail aria-hidden className="size-4" strokeWidth={1.75} />} href="mailto:hello@doclink.lk">
+              <Button variant="secondary" iconStart={<Mail aria-hidden className="size-4" strokeWidth={1.75} />} href={`mailto:${company.email}`}>
                 Email us
               </Button>
               <Button disabled>Sending…</Button>

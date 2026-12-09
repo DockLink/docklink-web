@@ -13,7 +13,6 @@ import {
   Smartphone,
   Stethoscope,
 } from "lucide-react";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { cn } from "@/components/ui/cn";
 
 const productNav = [
@@ -55,8 +54,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
 
   async function signOut() {
-    const supabase = createBrowserSupabaseClient();
-    await supabase?.auth.signOut();
+    await fetch("/api/admin/logout", { method: "POST" });
     router.push("/admin/login");
     router.refresh();
   }

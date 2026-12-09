@@ -27,7 +27,7 @@ export default function Services() {
               Need something custom?
             </Heading>
             <Text variant="lead" className="mt-4">
-              When none of our products fit, we design and build one around the way your business already runs.
+              We&rsquo;re a software company in Colombo. When none of our products fit, we design and build one around the way your business already runs.
             </Text>
 
             <div className="mt-8">

@@ -34,6 +34,8 @@ export default function ScrollHeroProgress() {
       if (Math.abs(target - shown) < 0.0005) shown = target;
       section.style.setProperty("--p", shown.toFixed(4));
       section.toggleAttribute("data-copy-hidden", shown > 0.25);
+      // Camera push into the gear: the mark's glow fades out first (globals.css, frame rate)
+      section.toggleAttribute("data-zooming", shown > 0.6);
 
       // Keep easing until we catch up; scroll events restart the loop after that
       if (shown !== target) raf = requestAnimationFrame(tick);
@@ -52,6 +54,7 @@ export default function ScrollHeroProgress() {
       if (!mq.matches) {
         section.style.removeProperty("--p");
         section.removeAttribute("data-copy-hidden");
+        section.removeAttribute("data-zooming");
         return;
       }
       run();

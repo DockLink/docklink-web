@@ -12,8 +12,8 @@ export const commitments: { icon: LucideIcon; title: string; sub: string; proof:
     icon: CalendarClock,
     title: "Weeks, not quarters",
     sub: "A first working version early, so you're using it while we build the rest.",
-    // Confirmed 4 Dec 2026 (services stats)
-    proof: "First version in 2 to 6 weeks",
+    // Confirmed by Thari, 8 Dec 2026
+    proof: "First version in 1 to 2 weeks",
   },
   {
     icon: Users,

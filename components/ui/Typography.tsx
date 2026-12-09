@@ -22,11 +22,13 @@ type HeadingProps = Omit<ComponentProps<"h2">, "children"> & {
   level: 1 | 2 | 3 | 4;
   size?: HeadingSize;
   onNavy?: boolean;
+  /** Render as <p> with the heading's look: for a visual copy of a heading that already exists in the HTML */
+  as?: "p";
   children: ReactNode;
 };
 
-export function Heading({ level, size, onNavy, className, children, ...rest }: HeadingProps) {
-  const Tag = `h${level}` as "h1" | "h2" | "h3" | "h4";
+export function Heading({ level, size, onNavy, as, className, children, ...rest }: HeadingProps) {
+  const Tag = as ?? (`h${level}` as "h1" | "h2" | "h3" | "h4");
   return (
     <Tag
       className={cn(

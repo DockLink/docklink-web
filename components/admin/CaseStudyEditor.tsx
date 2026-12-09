@@ -14,6 +14,7 @@ import {
   type CaseStudyStat,
   type CaseStudyTimelineStep,
 } from "@/lib/cms/types";
+import { seoDescriptionHint, seoTitleHint } from "@/lib/seo/limits";
 
 type Tab = "page" | "facts" | "stats" | "story";
 
@@ -155,10 +156,11 @@ function PageFields({
 
       <section className="space-y-4 rounded-[16px] border border-line bg-white p-6">
         <h2 className="font-display text-lg font-bold text-ink">SEO</h2>
-        <Input id="seoTitle" label="SEO title" value={form.seoTitle} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} />
+        <Input id="seoTitle" label="SEO title" value={form.seoTitle} hint={seoTitleHint(form.seoTitle)} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} />
         <Textarea
           id="seoDescription"
           label="SEO description"
+          hint={seoDescriptionHint(form.seoDescription)}
           rows={3}
           value={form.seoDescription}
           onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}

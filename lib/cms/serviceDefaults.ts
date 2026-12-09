@@ -1,13 +1,13 @@
+import { pageSeo } from "@/data/seo";
 import type { ServiceDocument, ServiceListing, ServiceSlug } from "./types";
 
 export const DEFAULT_SERVICE_LISTING: ServiceListing = {
-  seoTitle: "Services",
-  seoDescription:
-    "Custom business software, websites and mobile apps from DocLink Technologies in Sri Lanka. Scoped around how you work, priced in writing, built with weekly demos.",
+  seoTitle: pageSeo.services.title,
+  seoDescription: pageSeo.services.description,
   eyebrow: "Services",
   headline: "Software built around how you work",
   subhead:
-    "When a ready-made product doesn't fit, we design and build one that does: business systems, websites and mobile apps.",
+    "Software, web and mobile app development in Sri Lanka. When a ready-made product doesn't fit, we design and build one that does.",
   cta: {
     headline: "Tell us what you need to build",
     sub: "We'll come back with a scope, a timeline and a price.",
@@ -15,7 +15,7 @@ export const DEFAULT_SERVICE_LISTING: ServiceListing = {
     href: "/contact",
   },
   stats: [
-    { id: "10000000-0000-4000-8000-000000000001", value: "2–6 wks", label: "MVP delivery window", sortOrder: 1 },
+    { id: "10000000-0000-4000-8000-000000000001", value: "1–2 wks", label: "First working version", sortOrder: 1 },
     { id: "10000000-0000-4000-8000-000000000002", value: "20+", label: "Projects delivered", sortOrder: 2 },
     { id: "10000000-0000-4000-8000-000000000003", value: "7+", label: "Years building software", sortOrder: 3 },
     { id: "10000000-0000-4000-8000-000000000004", value: "99.9%", label: "Uptime on hosted platforms", sortOrder: 4 },
@@ -34,17 +34,16 @@ export const DEFAULT_SERVICES: Record<ServiceSlug, ServiceDocument> = {
     listingCta: "See software development",
     published: true,
     sortOrder: 1,
-    seoTitle: "Software Development",
-    seoDescription:
-      "Custom business software from DocLink in Sri Lanka: workflows, approvals, roles and integrations built around how your team works, with support after launch.",
+    seoTitle: pageSeo.software.title,
+    seoDescription: pageSeo.software.description,
     eyebrow: "Software Development",
     headline: "Software built around how you already work",
-    subhead: "We map your process first, then build the system to match it. Not a template with your logo on it.",
+    subhead: "Custom software development in Sri Lanka: we map your process first, then build the system to match it. Not a template with your logo on it.",
     primaryCtaLabel: "Get a quote",
     primaryCtaHref: "/contact",
     processEyebrow: "How it runs",
-    processHeadline: "A first working version in 2 to 6 weeks",
-    processSub: "From the first call to software your team uses every day, with nothing left to guesswork on either side.",
+    processHeadline: "First working version in 1 to 2 weeks",
+    processSub: "Bigger builds are shown in stages: you use the first part while we build the rest.",
     cta: {
       headline: "Let's build something that fits",
       sub: "Tell us how your team works and we'll design the system around it.",
@@ -148,17 +147,16 @@ export const DEFAULT_SERVICES: Record<ServiceSlug, ServiceDocument> = {
     listingCta: "See web development",
     published: true,
     sortOrder: 2,
-    seoTitle: "Web Development",
-    seoDescription:
-      "Websites for Sri Lankan businesses: fast on phones, set up for Google and built around one clear next step. Live in 2 to 6 weeks, from DocLink.",
+    seoTitle: pageSeo.web.title,
+    seoDescription: pageSeo.web.description,
     eyebrow: "Web Development",
     headline: "A website that brings in enquiries",
-    subhead: "Fast, easy to find on Google and built around one clear next step for every visitor.",
+    subhead: "Website development for Sri Lankan businesses: fast, easy to find on Google and built around one clear next step for every visitor.",
     primaryCtaLabel: "Get a quote",
     primaryCtaHref: "/contact",
     processEyebrow: "Timeline",
-    processHeadline: "Live in 2 to 6 weeks",
-    processSub: "It depends on the size: a landing page can be live in two weeks, a full site with booking in about six.",
+    processHeadline: "Live in 1 to 4 weeks",
+    processSub: "It depends on the size: a landing page can be live in a week, a full site with booking in three to four.",
     cta: {
       headline: "Is your website losing you customers?",
       sub: "We'll scope and price your new site in one call.",
@@ -221,17 +219,16 @@ export const DEFAULT_SERVICES: Record<ServiceSlug, ServiceDocument> = {
     listingCta: "See mobile app development",
     published: true,
     sortOrder: 3,
-    seoTitle: "Mobile App Development",
-    seoDescription:
-      "Mobile apps for iPhone and Android from one codebase. Offline-first for field teams, published to both stores and kept up to date by DocLink.",
+    seoTitle: pageSeo.mobile.title,
+    seoDescription: pageSeo.mobile.description,
     eyebrow: "Mobile App Development",
     headline: "Your business, in your customers' pockets",
-    subhead: "One app for iOS and Android, built to work without a signal and published to both stores by us.",
+    subhead: "Mobile app development in Sri Lanka: one app for iOS and Android, built to work without a signal and published to both stores by us.",
     primaryCtaLabel: "Get a quote",
     primaryCtaHref: "/contact",
     processEyebrow: "Timeline",
-    processHeadline: "In the stores in 6 to 12 weeks",
-    processSub: "From the first sketch to approval in the App Store and Google Play.",
+    processHeadline: "In the stores in 4 to 6 weeks",
+    processSub: "A first working version in 2 to 3 weeks, then approval in the App Store and Google Play.",
     cta: {
       headline: "Thinking about an app?",
       sub: "Tell us who it's for and we'll scope it, price it and build it.",

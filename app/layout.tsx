@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { company, SITE_URL } from "@/data/company";
+import { pageSeo } from "@/data/seo";
 import { Geist } from "next/font/google";
 import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
@@ -10,57 +11,32 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
+// Defaults for every page. Each page sets its own title, description and canonical
+// (data/seo.ts); the share image comes from the nearest opengraph-image file.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DocLink Technologies — ERP, POS & Custom Software in Sri Lanka",
-    template: "%s | DocLink Technologies",
+    default: pageSeo.home.title,
+    template: "%s | DocLink",
   },
-  description: company.description,
+  description: pageSeo.home.description,
   applicationName: company.name,
-  keywords: [
-    "ERP Sri Lanka",
-    "POS system Sri Lanka",
-    "custom software development",
-    "payroll software EPF ETF",
-    "web development Colombo",
-    "mobile app development Sri Lanka",
-  ],
   openGraph: {
     type: "website",
     siteName: company.name,
     locale: "en_LK",
-    title: "DocLink Technologies — ERP, POS & Custom Software",
-    description: company.description,
-    images: [{ url: "/doclink-logo.png", width: 1754, height: 1063, alt: "DocLink Technologies" }],
+    title: pageSeo.home.title,
+    description: pageSeo.home.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "DocLink Technologies — ERP, POS & Custom Software",
-    description: company.description,
-    images: ["/doclink-logo.png"],
+    title: pageSeo.home.title,
+    description: pageSeo.home.description,
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#1D4ED8",
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  legalName: company.legalName,
-  url: SITE_URL,
-  logo: `${SITE_URL}/doclink-logo.png`,
-  email: company.email,
-  foundingDate: String(company.founded),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressCountry: "LK",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -73,12 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`.reveal,.scroll-rise,.scroll-zoom{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

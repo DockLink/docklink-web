@@ -88,7 +88,6 @@ export default function ServiceWeb({ data }: { data: ServiceDocument }) {
       </Section>
 
       <ProcessTimeline eyebrow={data.processEyebrow} headline={data.processHeadline} sub={data.processSub} steps={data.processSteps}>
-        {/* [TBC] rough sizes: see data/servicePages.ts */}
         <div className="scroll-rise mt-14 rounded-surface border border-line bg-white p-6 sm:mt-16 sm:p-8">
           <h3 className="text-lg font-semibold text-ink">Roughly how long</h3>
           <dl className="mt-6 space-y-4">
@@ -98,7 +97,7 @@ export default function ServiceWeb({ data }: { data: ServiceDocument }) {
                 <dd className="flex items-center gap-3">
                   <span className="h-2.5 rounded-full bg-brand" style={{ width: `${(s.weeks / longest) * 100}%` }} />
                   <span className="shrink-0 text-sm font-medium text-ink tabular-nums">
-                    {s.weeks} weeks
+                    {s.text}
                   </span>
                 </dd>
               </div>

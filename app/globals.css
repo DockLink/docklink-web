@@ -246,17 +246,25 @@
     z-index: 1;
     width: var(--size);
     margin-left: calc(var(--size) / -2);
-    margin-top: calc(var(--size) * -0.453); /* half its height (1160 / 1280 / 2) */
-    transform-origin: 52.3% 51.3%;
+    margin-top: calc(var(--size) * -0.58); /* half its height (1000 / 862 / 2) */
+    transform-origin: 52.4% 39.5%; /* the gear's hole */
     transform:
       translateX(calc((1 - var(--move-eased)) * 23vw))
       translateY(calc(var(--move-eased) * -4vh))
       scale(calc(1 + var(--zoom) * var(--zoom) * var(--zoom) * 13));
     opacity: calc(1 - clamp(0, (var(--p) - 0.82) / 0.16, 1));
     filter: drop-shadow(0 0 2.5rem rgb(120 160 255 / 0.35));
-    will-change: transform, opacity;
+    transition: filter 300ms var(--ease-standard);
+    /* No will-change: transform here. It would freeze the SVG's raster at the
+       resting size and blur it during the zoom. */
   }
-  .scroll-hero-logo img {
+  /* The glow fades out as the camera push starts (ScrollHeroProgress sets
+     data-zooming at p 0.6). A drop-shadow redrawn over a mark scaled up to 14×
+     costs 100–150ms a frame on a mid-range tablet; without it the push holds 60fps. */
+  .scroll-hero[data-zooming] .scroll-hero-logo {
+    filter: none;
+  }
+  .scroll-hero-logo svg {
     display: block;
     width: 100%;
     height: auto;
@@ -288,7 +296,7 @@
     display: block;
     position: absolute;
     inset-inline: 0;
-    top: calc(50% - 4vh + var(--size) * 0.453 + 1.5rem);
+    top: calc(50% - 4vh + var(--size) * 0.58 + 1.5rem);
     z-index: 2;
     text-align: center;
     padding-left: 0.32em; /* balances the letter-spacing after the last letter */

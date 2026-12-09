@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudyDetail from "@/components/pages/CaseStudyDetail";
 import { getCaseStudyBySlug, getCaseStudyListing, getPublishedCaseStudySummaries, nextStudy } from "@/lib/cms/caseStudies";
-import { CaseStudyJsonLd, caseStudyMetadata } from "@/lib/seo/caseStudies";
+import { CaseStudyJsonLd } from "@/lib/seo/caseStudies";
+import { seoMetadata } from "@/lib/seo/shared";
 
 export const dynamicParams = true;
 
@@ -17,10 +18,11 @@ export async function generateMetadata({
   const { id } = await params;
   const cs = await getCaseStudyBySlug(id);
   if (!cs) return { title: "Case study" };
-  return caseStudyMetadata({
+  return seoMetadata({
     title: cs.seoTitle || cs.client,
     description: cs.seoDescription || cs.subhead,
     path: `/case-studies/${cs.slug}`,
+    type: "article",
   });
 }
 

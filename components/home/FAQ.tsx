@@ -6,37 +6,10 @@ import Button from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { Heading, Text } from "@/components/ui/Typography";
 import { cn } from "@/components/ui/cn";
+import { homeFaqs, type FaqItem } from "@/data/faq";
 import { primaryCta } from "@/data/navigation";
 
-export type FaqItem = { q: string; a: string };
-
-// [TBC] Timelines, warranty and countries are unverified (see TODO.md).
-const homeFaqs: FaqItem[] = [
-  {
-    q: "Do you build fully custom software?",
-    a: "Yes. Custom software is our core offering. We scope, design and build systems tailored to your exact processes. Nothing off the shelf.",
-  },
-  {
-    q: "How long does a typical project take?",
-    a: "A POS system typically takes 6–10 weeks. A full ERP rolls out in 4–6 months. We give you a fixed timeline in your proposal, and we hold to it.",
-  },
-  {
-    q: "Do you support us after launch?",
-    a: "Every project ships with a 30-day warranty. Most clients stay on a monthly retainer covering updates, bug fixes and ongoing feature work.",
-  },
-  {
-    q: "What's your pricing model?",
-    a: "We quote fixed-price projects for well-scoped work. For ongoing builds and retainers, we offer monthly plans. No time-and-materials surprises.",
-  },
-  {
-    q: "Can you integrate with our existing tools?",
-    a: "Yes. We regularly connect with accounting software, payment gateways, e-commerce platforms and legacy systems via REST and SOAP APIs.",
-  },
-  {
-    q: "Do you work with businesses outside Sri Lanka?",
-    a: "We do. We've delivered projects in the UAE, UK, Australia and Southeast Asia. Our team works async-first and across time zones.",
-  },
-];
+export type { FaqItem };
 
 /**
  * Questions as an accordion beside a sticky intro. The homepage uses the defaults;
