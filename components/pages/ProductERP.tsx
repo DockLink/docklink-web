@@ -51,10 +51,10 @@ export default function ProductERP({
         <Section tone="surface" aria-labelledby="modules-title">
           <div className="scroll-rise grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
             <Heading level={2} id="modules-title" className="max-w-[20ch] lg:col-span-7">
-              {moduleCount} modules, one set of books
+              {moduleCount} ERP modules, one set of books
             </Heading>
             <Text className="text-muted lg:col-span-5">
-              Start with the modules you need and switch on the rest as you grow. Pick one to see how it works.
+              Inventory management, HR and payroll with EPF and ETF, on the same books as your accounts. Start with the modules you need and switch on the rest as you grow. Pick one to see how it works.
             </Text>
           </div>
           <div className="mt-10 sm:mt-14">

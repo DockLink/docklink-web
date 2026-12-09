@@ -1,25 +1,25 @@
-import Image from "next/image";
+import DocLinkMark from "@/components/DocLinkMark";
 
 type LogoProps = {
   className?: string;
-  /** Display height in pixels; width scales from logo aspect ratio */
+  /** Display height of the mark in pixels; the wordmark scales with it */
   height?: number;
+  /** Kept for call sites; the logo is inline SVG and text, so there is nothing to preload */
   priority?: boolean;
 };
 
-/** Full DocLink mark (icon + wordmark). Source: public/doclink-logo-trim.png (transparent, trimmed) */
-export default function Logo({ className = "", height = 40, priority = false }: LogoProps) {
-  // Source asset is 769×413
-  const width = Math.round(height * (769 / 413));
-
+/** DocLink logo: vector mark and DOCLINK wordmark in solid brand blue, sharp at any size. */
+export default function Logo({ className = "", height = 40 }: LogoProps) {
   return (
-    <Image
-      src="/doclink-logo-trim.png"
-      alt="DocLink Technologies"
-      width={width}
-      height={height}
-      priority={priority}
-      className={`object-contain object-left ${className}`}
-    />
+    <span className={`inline-flex items-center text-brand ${className}`} style={{ gap: height * 0.28 }}>
+      <DocLinkMark height={height} width={Math.round(height * (862 / 775))} />
+      <span
+        className="font-display font-semibold leading-none tracking-[0.14em]"
+        style={{ fontSize: height * 0.56 }}
+      >
+        DOCLINK
+      </span>
+      <span className="sr-only"> Technologies</span>
+    </span>
   );
 }

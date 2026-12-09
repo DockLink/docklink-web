@@ -12,13 +12,29 @@ import { withContactContext } from "@/lib/contact";
 
 // Tells the contact page what the visitor came for (/contact?product=pos)
 const contactCtx = { product: "pos", from: "/products/pos" } as const;
-const pageCta = { label: demoCta.label, href: withContactContext(demoCta.href, contactCtx) };
+const pageCta = {
+  label: demoCta.label,
+  href: withContactContext(demoCta.href, contactCtx),
+};
 
 /**
  * POS: one sale followed from the counter to the day's close (the page's
  * signature: a numbered scroll story, because it really is a sequence),
  * then how the day's takings reach the ERP, proof and the close.
  */
+/** Section heading row; the pinned copy passes "p" so only one real h2 is in the HTML */
+const header = (as?: "p") => (
+  <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+    <Heading level={2} as={as} className="max-w-[18ch] lg:col-span-7">
+      One sale, followed through
+    </Heading>
+    <Text className="text-muted lg:col-span-5">
+      From the scan at the counter to the report at closing time, without anyone
+      re-typing a thing.
+    </Text>
+  </div>
+);
+
 export default function ProductPOS({
   data,
   relatedCaseStudy,
@@ -45,7 +61,10 @@ export default function ProductPOS({
         headline={data.headline}
         subhead={data.subhead}
         ctaLabel={demoCta.label}
-        ctaHref={withContactContext(data.primaryCtaHref || demoCta.href, contactCtx)}
+        ctaHref={withContactContext(
+          data.primaryCtaHref || demoCta.href,
+          contactCtx,
+        )}
         shot={heroShotFor(data.slug, data.name)}
         facts={extras.facts}
       />
@@ -54,16 +73,8 @@ export default function ProductPOS({
         <ScrollStory
           label="One sale, followed through"
           steps={steps}
-          header={
-            <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
-              <Heading level={2} className="max-w-[18ch] lg:col-span-7">
-                One sale, followed through
-              </Heading>
-              <Text className="text-muted lg:col-span-5">
-                From the scan at the counter to the report at closing time, without anyone re-typing a thing.
-              </Text>
-            </div>
-          }
+          header={header()}
+          pinnedHeader={header("p")}
         />
       )}
 
@@ -73,11 +84,22 @@ export default function ProductPOS({
         link={{ href: "/products/erp", label: "See the ERP" }}
       />
 
-      {relatedCaseStudy ? <CaseStudyCard study={relatedCaseStudy} tone="white" /> : null}
+      {relatedCaseStudy ? (
+        <CaseStudyCard study={relatedCaseStudy} tone="white" />
+      ) : null}
 
-      <FAQ items={extras.faq} title="Questions about the POS" intro="Something else on your mind? Ask us in a demo." cta={pageCta} />
+      <FAQ
+        items={extras.faq}
+        title="Questions about the POS"
+        intro="Something else on your mind? Ask us in a demo."
+        cta={pageCta}
+      />
 
-      <ClosingCTA headline={data.cta.headline} sub={data.cta.sub} cta={pageCta} />
+      <ClosingCTA
+        headline={data.cta.headline}
+        sub={data.cta.sub}
+        cta={pageCta}
+      />
     </>
   );
 }

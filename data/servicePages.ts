@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/components/home/FAQ";
+import type { FaqItem } from "@/data/faq";
 import type { ServiceProcessStep, ServiceSlug } from "@/lib/cms/types";
 
 /*
@@ -9,7 +9,9 @@ import type { ServiceProcessStep, ServiceSlug } from "@/lib/cms/types";
   [TBC] Anything a customer could hold us to is unverified until confirmed
   (see TODO.md, "Service pages"): pricing model, code ownership, timelines,
   hosting, what's included, security points and every FAQ answer.
-  The /services stats (2–6 wks, 20+, 7+, 99.9%) were confirmed on 4 Dec 2026.
+  The /services stats (20+, 7+, 99.9%) were confirmed on 4 Dec 2026. Timelines, fix period
+  and countries were confirmed by Thari on 8 Dec 2026: software 1–2 wks to a first version,
+  web 1 / 2 / 3–4 wks, mobile 2–3 wks first version and 4–6 wks to the stores, 60-day fixes.
 */
 
 /** One name for the service-page action, everywhere on these pages */
@@ -32,18 +34,16 @@ export type ServicePageExtras = {
 
 export const serviceExtras: Record<ServiceSlug, ServicePageExtras> = {
   software: {
-    // [TBC] "MVP in 2 to 6 weeks" matches the confirmed listing stat; confirm it applies to every software project
-    facts: ["Scoped to your workflow", "First version in 2 to 6 weeks", "Support after launch"],
+    facts: ["Scoped to your workflow", "First version in 1 to 2 weeks", "Support after launch"],
     points: [
       "A system mapped from how your team already works",
       "Roles, approvals and integrations with the tools you use",
       "Updates and new features after launch",
     ],
-    // [TBC] every answer
     faq: [
       {
         q: "Is it a fixed price?",
-        a: "For a well-scoped project, yes. After discovery you get the scope, the price and the timeline in writing before any build starts. Larger systems are split into phases, each priced on its own.",
+        a: "For well-scoped work, yes: you get the scope, the price and the timeline in writing before we start. For something that keeps growing, we agree a fixed price for the implementation, then a simple monthly plan for ongoing development.",
       },
       {
         q: "Who owns the code?",
@@ -51,11 +51,11 @@ export const serviceExtras: Record<ServiceSlug, ServicePageExtras> = {
       },
       {
         q: "What if we need changes halfway through?",
-        a: "You see working software every week, so changes come up early. Small ones fold into the build; bigger ones are scoped and priced before we start them, so there are no surprises on the invoice.",
+        a: "Just tell us. You see working software every week, so changes come early and small ones fold into the build. Bigger ones are scoped and priced before we start them.",
       },
       {
         q: "What happens after launch?",
-        a: "Every project has a warranty period for fixes. Most clients then move to a monthly support plan that covers updates, small improvements and help when something goes wrong.",
+        a: "Every project includes 60 days of free bug fixes on the delivered scope. New features and changes are quoted separately. After that, most clients move to a monthly support plan that covers updates, small improvements and help when something goes wrong.",
       },
       {
         q: "Can you take over a system someone else built?",
@@ -64,8 +64,7 @@ export const serviceExtras: Record<ServiceSlug, ServicePageExtras> = {
     ],
   },
   web: {
-    // [TBC] "Live in 2 to 6 weeks"
-    facts: ["Built mobile-first", "Set up for Google from day one", "Live in 2 to 6 weeks"],
+    facts: ["Built mobile-first", "Set up for Google from day one", "Live in 1 to 4 weeks"],
     points: [
       "A fast site that works on every phone",
       "Set up to be found on Google",
@@ -92,7 +91,7 @@ export const serviceExtras: Record<ServiceSlug, ServicePageExtras> = {
     ],
   },
   mobile: {
-    facts: ["iOS and Android from one codebase", "Works without a signal", "Published to both stores by us"],
+    facts: ["iOS and Android from one codebase", "Works without a signal", "In both stores in 4 to 6 weeks"],
     points: [
       "One app for iPhone and Android",
       "Keeps working when the signal drops",
@@ -189,7 +188,7 @@ export const listingFaq: FaqItem[] = [
   },
   {
     q: "What does support cost after launch?",
-    a: "Each project has a warranty period for fixes. After that, most clients choose a monthly plan sized to how much they expect to change. It's optional, and we quote it with the project.",
+    a: "Every project includes 60 days of free bug fixes on the delivered scope. New features and changes are quoted separately. After that, most clients choose a monthly plan sized to how much they expect to change. It's optional, and we quote it with the project.",
   },
   {
     q: "Can you work with the systems we already have?",
@@ -286,11 +285,11 @@ export const webIncluded = {
   extra: ["Copywriting and photography", "Online payments and bookings systems", "More languages (Sinhala, Tamil)"],
 };
 
-/** Rough sizes for the timeline's scope bar [TBC] */
+/** Rough sizes for the timeline's scope bar. `weeks` sizes the bar; `text` is what it says. */
 export const webScope = [
-  { label: "Landing page", weeks: 2 },
-  { label: "Business site, 5 to 8 pages", weeks: 4 },
-  { label: "Full site with admin and booking", weeks: 6 },
+  { label: "Landing page", weeks: 1, text: "1 week" },
+  { label: "Business site, 5 to 8 pages", weeks: 2, text: "2 weeks" },
+  { label: "Full site with admin and booking", weeks: 4, text: "3 to 4 weeks" },
 ];
 
 /* ── Mobile ───────────────────────────────────────────────────────── */

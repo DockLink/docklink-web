@@ -71,7 +71,7 @@ export default function About() {
         id="about-title"
         eyebrow="About DocLink"
         headline="Built for businesses where the owner is still the system"
-        subhead="We build ERP, POS and custom software for Sri Lankan SMEs, from an office in Colombo."
+        subhead={`A software company in Colombo, building ERP, POS and custom software for Sri Lankan SMEs since ${company.founded}.`}
         meta={[
           { icon: CalendarDays, label: "Founded", value: `Est. ${company.founded}` },
           { icon: MapPin, label: "Based in", value: `${company.address.city}, ${company.address.country}` },
@@ -279,7 +279,7 @@ export default function About() {
               style={rise(i)}
             >
               {member.photo ? (
-                <Image src={member.photo} alt="" width={112} height={112} className="size-14 rounded-full object-cover" />
+                <Image src={member.photo} alt={`Photo of ${member.name}`} width={112} height={112} className="size-14 rounded-full object-cover" />
               ) : (
                 <span
                   aria-hidden

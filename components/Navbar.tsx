@@ -262,8 +262,11 @@ export default function Navbar() {
         <Container className="space-y-8 py-6">
           {menus.map((menu) => (
             <div key={menu.key}>
-              <h2 className="px-2.5 text-sm font-medium text-muted">{menu.label}</h2>
-              <ul className="mt-2">
+              {/* A label, not a heading: the menu comes before the page's H1 in the HTML */}
+              <p id={`mobile-menu-${menu.key}`} className="px-2.5 text-sm font-medium text-muted">
+                {menu.label}
+              </p>
+              <ul className="mt-2" aria-labelledby={`mobile-menu-${menu.key}`}>
                 {menu.items.map((item) => (
                   <li key={item.href}>
                     <MenuItem item={item} />

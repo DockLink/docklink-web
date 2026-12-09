@@ -17,9 +17,9 @@ import { createClient } from "@supabase/supabase-js";
 import { DEFAULT_CASE_STUDIES, DEFAULT_CASE_STUDY_LISTING } from "../../lib/cms/caseStudyDefaults";
 
 const apply = process.argv.includes("--apply");
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SECRET_KEY;
-if (!url || !key) throw new Error("Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (run with --env-file=.env)");
+if (!url || !key) throw new Error("Needs SUPABASE_URL and SUPABASE_SECRET_KEY (run with --env-file=.env)");
 const sb = createClient(url, key, { auth: { persistSession: false } });
 
 type Patch = { table: string; id: string; values: Record<string, unknown> };

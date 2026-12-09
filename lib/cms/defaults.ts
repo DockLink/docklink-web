@@ -1,12 +1,12 @@
+import { pageSeo } from "@/data/seo";
 import type { ProductDocument, ProductListing, ProductSlug } from "./types";
 
 export const DEFAULT_LISTING: ProductListing = {
-  seoTitle: "Products",
-  seoDescription:
-    "DocLink ERP, POS and Doctor App: business software for Sri Lankan companies moving off paper, Excel and WhatsApp. See which one fits your business.",
+  seoTitle: pageSeo.products.title,
+  seoDescription: pageSeo.products.description,
   eyebrow: "Our products",
   headline: "Software for the way your business runs",
-  subhead: "Three products for businesses that have outgrown spreadsheets. Pick the one that fits how you work.",
+  subhead: "ERP software, a POS system and a Doctor App for businesses in Sri Lanka that have outgrown spreadsheets. Pick the one that fits how you work.",
   cta: {
     headline: "Not sure which product fits?",
     sub: "Tell us how you work and we'll point you to the right one in 20 minutes.",
@@ -27,12 +27,11 @@ export const DEFAULT_PRODUCTS: Record<ProductSlug, ProductDocument> = {
     listingBg: "from-blue-50 to-indigo-50/60",
     published: true,
     sortOrder: 1,
-    seoTitle: "ERP System",
-    seoDescription:
-      "DocLink ERP puts accounting, inventory, CRM, HR and payroll in one system, with LKR invoicing and EPF/ETF payroll built in for Sri Lankan businesses.",
+    seoTitle: pageSeo.erp.title,
+    seoDescription: pageSeo.erp.description,
     eyebrow: "ERP System",
     headline: "Accounting, stock and payroll in one place",
-    subhead: "One system for every department, so sales, stock, the books and payroll always agree.",
+    subhead: "ERP software for Sri Lankan businesses: one system for every department, so sales, stock, the books and payroll always agree.",
     primaryCtaLabel: "Book a demo",
     primaryCtaHref: "/contact",
     trustVariant: "default",
@@ -247,12 +246,11 @@ export const DEFAULT_PRODUCTS: Record<ProductSlug, ProductDocument> = {
     listingBg: "from-sky-50 to-blue-50/60",
     published: true,
     sortOrder: 2,
-    seoTitle: "POS System",
-    seoDescription:
-      "DocLink POS: barcode billing, card and LankaQR payments, live stock across every branch and end-of-day reports that write themselves.",
+    seoTitle: pageSeo.pos.title,
+    seoDescription: pageSeo.pos.description,
     eyebrow: "POS System",
     headline: "Bill fast, close the day in minutes",
-    subhead: "Barcode billing, live stock across branches and end-of-day reports that write themselves.",
+    subhead: "A POS system for Sri Lankan shops and restaurants: barcode billing, live stock across branches and end-of-day reports that write themselves.",
     primaryCtaLabel: "Book a demo",
     primaryCtaHref: "/contact",
     trustVariant: "default",
@@ -314,12 +312,11 @@ export const DEFAULT_PRODUCTS: Record<ProductSlug, ProductDocument> = {
     listingBg: "from-slate-50 to-blue-50/40",
     published: true,
     sortOrder: 3,
-    seoTitle: "Doctor App",
-    seoDescription:
-      "DocLink Doctor App puts patient records, appointments and prescriptions on your phone, built for clinics, private practice and ward rounds.",
+    seoTitle: pageSeo.doctor.title,
+    seoDescription: pageSeo.doctor.description,
     eyebrow: "Doctor App",
     headline: "Your practice, in your pocket",
-    subhead: "Patient records, appointments and prescriptions on your phone, from the clinic to the ward round.",
+    subhead: "A doctor app for clinics in Sri Lanka: patient records, appointments and prescriptions on your phone, from the clinic to the ward round.",
     primaryCtaLabel: "Book a demo",
     primaryCtaHref: "/contact",
     trustVariant: "security",

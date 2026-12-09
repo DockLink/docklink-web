@@ -91,13 +91,17 @@ function StoryShot({
 export default function ScrollStory({
   steps,
   header,
+  pinnedHeader,
   label,
   /** Height of scroll given to each step, in svh */
   stepHeight = 80,
 }: {
   steps: StoryStep[];
-  /** Heading row above the story, rendered once in whichever layout is showing */
+  /** Heading row above the story (stacked layout: the real heading) */
   header: ReactNode;
+  /** The same row for the pinned layout, with Heading `as="p"`. Both layouts are in the
+   *  HTML, so this keeps the page to one real heading instead of two. */
+  pinnedHeader: ReactNode;
   label: string;
   stepHeight?: number;
 }) {
@@ -158,7 +162,7 @@ export default function ScrollStory({
         style={{ height: `${count * stepHeight + 20}svh` }}
       >
         <div className="sticky top-0 flex h-svh flex-col justify-center gap-12">
-          {header}
+          {pinnedHeader}
           <div className="grid w-full grid-cols-12 items-center gap-12">
             <div className="col-span-5">
               {/* Where you are in the sequence; the list itself carries aria-current */}
@@ -196,14 +200,16 @@ export default function ScrollStory({
                         >
                           {s.marker}
                         </span>
-                        <h3
+                        {/* Text, not a heading: a heading can't sit inside a button, and this
+                            layout comes before the real h2 in the HTML (the stacked layout has the h3s) */}
+                        <span
                           className={cn(
                             "text-2xl font-semibold transition-colors duration-(--dur-base) ease-standard",
                             isActive ? "text-ink" : "text-subtle group-hover:text-ink group-active:text-ink",
                           )}
                         >
                           {s.title}
-                        </h3>
+                        </span>
                       </button>
                       <div className={cn("accordion-content", isActive && "open")} inert={!isActive}>
                         <div>

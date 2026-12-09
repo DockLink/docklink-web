@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/components/home/FAQ";
+import type { FaqItem } from "@/data/faq";
 import type { ProductSlug } from "@/lib/cms/types";
 
 /*

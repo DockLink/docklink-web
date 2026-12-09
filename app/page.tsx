@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
 import Home from "@/components/pages/Home";
+import { homeFaqs } from "@/data/faq";
+import { pageSeo } from "@/data/seo";
+import { HomeJsonLd, seoMetadata } from "@/lib/seo/pages";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  description:
-    "ERP, POS, and custom software that replaces the spreadsheets — built in Sri Lanka for growing businesses.",
-};
+export const metadata = seoMetadata({ ...pageSeo.home, path: "/" });
 
 export default function Page() {
-  return <Home />;
+  return (
+    <>
+      <HomeJsonLd faq={homeFaqs} />
+      <Home />
+    </>
+  );
 }

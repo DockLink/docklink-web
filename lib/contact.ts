@@ -68,7 +68,7 @@ export type ContactContext = {
 
 const DEFAULT_CONTEXT = {
   headline: "Tell us how you work today",
-  sub: "A short call to understand your business. No slides, no pressure.",
+  sub: "A short call with our software team in Colombo to understand your business. No slides, no pressure.",
   submitLabel: "Send",
 };
 

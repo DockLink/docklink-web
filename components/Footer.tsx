@@ -10,7 +10,7 @@ const linkClass = "text-sm text-muted transition-colors duration-(--dur-fast) ho
 function Column({ title, links }: { title: string; links: { name: string; href: string }[] }) {
   return (
     <div>
-      <h2 className="text-sm font-medium text-ink">{title}</h2>
+      <p className="text-sm font-medium text-ink">{title}</p>
       <ul className="mt-4 space-y-3">
         {links.map((l) => (
           <li key={l.href}>
@@ -58,7 +58,7 @@ export default function Footer() {
         <Column title="Company" links={companyLinks} />
 
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-          <h2 className="text-sm font-medium text-ink">Get in touch</h2>
+          <p className="text-sm font-medium text-ink">Get in touch</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li>
               <a href={`mailto:${company.email}`} className={`${linkClass} inline-flex items-center gap-2`}>

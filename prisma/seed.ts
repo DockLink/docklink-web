@@ -60,7 +60,10 @@ async function findUserByEmail(
 }
 
 async function seed() {
-  const url = requiredEnv("NEXT_PUBLIC_SUPABASE_URL", process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const url = requiredEnv(
+    "SUPABASE_URL",
+    process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL,
+  );
   const serviceRoleKey = requiredEnv(
     "SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY)",
     getServiceRoleKey(),
@@ -77,7 +80,7 @@ async function seed() {
   const keyRef = typeof claims?.ref === "string" ? claims.ref : null;
   if (keyRef && urlRef && keyRef !== urlRef) {
     throw new Error(
-      `SUPABASE_SERVICE_ROLE_KEY is for project "${keyRef}", but NEXT_PUBLIC_SUPABASE_URL is "${urlRef}". Copy the secret key (sb_secret_…) or service_role key from that same project: Dashboard → Project Settings → API Keys.`,
+      `SUPABASE_SERVICE_ROLE_KEY is for project "${keyRef}", but SUPABASE_URL is "${urlRef}". Copy the secret key (sb_secret_…) or service_role key from that same project: Dashboard → Project Settings → API Keys.`,
     );
   }
   if (claims?.role && claims.role !== "service_role") {

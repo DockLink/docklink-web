@@ -1,4 +1,4 @@
-import type { FaqItem } from "@/components/home/FAQ";
+import type { FaqItem } from "@/data/faq";
 import { company } from "@/data/company";
 
 /** What happens after the form, shown beside it and again once it's sent. [TBC] All three promises (see TODO.md) */
